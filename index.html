@@ -29,6 +29,33 @@ button,input,textarea,select{font:inherit;color:inherit}
 input[type="range"]{touch-action:pan-y;accent-color:var(--accent);width:100%}
 .hidden{display:none!important}
 
+/* ---------- IN-APP UPDATE BANNER ---------- */
+#noviUpdateBanner{
+position:fixed;
+top:calc(10px + env(safe-area-inset-top,0px));
+left:12px;
+right:12px;
+z-index:200;
+max-width:536px;
+margin:0 auto;
+padding:12px 14px;
+border-radius:16px;
+background:color-mix(in srgb,var(--card) 92%,#161826);
+border:1px solid var(--accent);
+box-shadow:0 12px 32px rgba(0,0,0,.55),0 0 18px color-mix(in srgb,var(--glow) 35%,transparent);
+backdrop-filter:blur(14px);
+-webkit-backdrop-filter:blur(14px);
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+}
+#noviUpdateBanner .upd-txt{font-size:12px;line-height:1.45;color:var(--text);font-weight:600}
+#noviUpdateBanner .upd-sub{font-size:11px;color:var(--sub);margin-top:2px}
+#noviUpdateBanner .upd-actions{display:flex;gap:6px;flex:none}
+#noviUpdateBanner .upd-go{border:0;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;color:#fff;background:var(--accent);cursor:pointer;white-space:nowrap}
+#noviUpdateBanner .upd-later{border:1px solid var(--border);border-radius:10px;padding:8px 9px;font-size:11px;color:var(--sub);background:transparent;cursor:pointer;white-space:nowrap}
+
 /* ---------- WALLPAPER CANVAS & LAYER ---------- */
 #bgCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
 #bgPhoto{position:fixed;inset:0;background:center/cover no-repeat;z-index:-3;pointer-events:none;opacity:0;transition:opacity .4s}
@@ -366,6 +393,17 @@ select.sm{width:auto;margin:0}
 </style>
 </head>
 <body>
+<div id="noviUpdateBanner" class="hidden" role="status" aria-live="polite">
+<div>
+<div class="upd-txt" id="noviUpdateMsg">新しいバージョンがあります。アプリをアップデートしてください。</div>
+<div class="upd-sub" id="noviUpdateVer"></div>
+</div>
+<div class="upd-actions">
+<button type="button" class="upd-go" id="noviUpdateNowBtn">更新する</button>
+<button type="button" class="upd-later" id="noviUpdateDismissBtn">あとで</button>
+</div>
+</div>
+
 <div id="bgPhoto"></div>
 <canvas id="bgCanvas"></canvas>
 
@@ -622,14 +660,14 @@ select.sm{width:auto;margin:0}
 </div>
 </div>
 
-<!-- メモ帳 ＆ カレンダー（上部タブで独立切替＋日付メモ＆逆算アラーム連動＆共有メモ） -->
+<!-- メモ帳 ＆ カレンダー -->
 <div class="view hidden" id="v-memo">
 <div class="tabs" id="mcMainTabs">
 <button type="button" data-mct="memo" class="on" data-i18n="tab_memo_only">📒 メモ帳</button>
 <button type="button" data-mct="calendar" data-i18n="tab_cal_only">📅 カレンダー</button>
 </div>
 
-<!-- ① 独立メモ帳画面（個人メモ ｜ 共有メモ） -->
+<!-- ① 独立メモ帳画面 -->
 <div id="mct-memo">
 <div class="tabs" id="memoSubTabs">
 <button type="button" data-mst="personal" class="on">📝 個人メモ</button>
@@ -658,7 +696,7 @@ select.sm{width:auto;margin:0}
 </div>
 </div>
 
-<!-- ② 独立カレンダー画面（予定登録＋逆算アラーム連動＋日付タップで日別メモ作成） -->
+<!-- ② 独立カレンダー画面 -->
 <div id="mct-calendar" class="hidden">
 <div class="sec">
 <h2>
@@ -727,7 +765,7 @@ select.sm{width:auto;margin:0}
 <div id="moodMsg" class="msg"></div>
 </div></div></div>
 
-<!-- 友だち・メッセージ一覧・申請（3タブにスッキリ整理） -->
+<!-- 友だち・メッセージ一覧・申請 -->
 <div class="view hidden" id="v-friends">
 <div class="tabs" id="fTabs">
 <button type="button" data-ft="friends" class="on" data-i18n="tab_friends">友だち</button>
@@ -738,7 +776,6 @@ select.sm{width:auto;margin:0}
 <div id="ft-friends">
 <div class="sec"><h2 data-i18n="tab_friends">友だち一覧</h2><div class="card" id="friendList"></div></div>
 
-<!-- 📳 振ってフレンド申請 -->
 <div class="sec">
 <h2><span>📳 振ってフレンド申請</span><button id="btnShakeToggle" class="refresh" type="button">始める</button></h2>
 <div class="card">
@@ -837,7 +874,7 @@ select.sm{width:auto;margin:0}
 <!-- 他ユーザープロフィール -->
 <div class="view hidden" id="v-uprof"><div class="sec"><h2><button id="upBack" class="refresh" type="button">← 戻る</button><span>プロフィール</span></h2></div><div id="upBody"></div></div>
 
-<!-- マイプロフィール（かっこいい着せ替えタイルUI＋設定） -->
+<!-- マイプロフィール -->
 <div class="view hidden" id="v-profile">
 <div class="tabs" id="pTabs">
 <button type="button" data-pt="show" class="on" data-i18n="pt_show">表示</button>
@@ -915,7 +952,7 @@ select.sm{width:auto;margin:0}
 <button type="button" data-st="admin" id="tabAdminMonitor" class="hidden" style="color:#FFD84D">👑 運営監視</button>
 </div>
 
-<!-- 設定サブ①：一般・プリセット・お問い合わせ（29項目リストは削除済み） -->
+<!-- 設定サブ① -->
 <div id="st-general">
 <div class="sec"><h2>クイック設定 ＆ プリセット</h2><div class="card">
 <div class="note" style="margin-bottom:8px">ワンタップ設定プリセット</div>
@@ -940,7 +977,7 @@ select.sm{width:auto;margin:0}
 </div></div>
 </div>
 
-<!-- 設定サブ②：グラフィック（背景24種＋リキッドグラス12色＆質感） -->
+<!-- 設定サブ② -->
 <div id="st-gfx" class="hidden">
 <div class="sec"><h2>表示とグラフィック</h2><div class="card">
 <div class="trow">
@@ -1035,7 +1072,7 @@ select.sm{width:auto;margin:0}
 </div></div>
 </div>
 
-<!-- 設定サブ③：テーマスタジオ（18種類プリセット＋カスタムカラー） -->
+<!-- 設定サブ③ -->
 <div id="st-theme" class="hidden">
 <div class="sec"><h2>テーマスタジオ</h2><div class="card">
 <div class="note" style="margin-bottom:10px">デザイナーズプリセット（全18種・ワンタップ適用）</div>
@@ -1055,7 +1092,7 @@ select.sm{width:auto;margin:0}
 <div class="sec"><h2>保存したテーマ（10個まで）</h2><div class="card" id="thList"></div></div>
 </div>
 
-<!-- 設定サブ④：安全 -->
+<!-- 設定サブ④ -->
 <div id="st-sec" class="hidden">
 <div class="sec"><h2>🔢 4桁パスコードロック（端末保護）</h2><div class="card">
 <div class="note" id="passcodeStatusTxt">オフ（アプリ起動時の4桁ロックを設定できます）</div>
@@ -1108,7 +1145,7 @@ select.sm{width:auto;margin:0}
 </div></div>
 </div>
 
-<!-- 設定サブ⑤：👑 運営監視パネル -->
+<!-- 設定サブ⑤ -->
 <div id="st-admin" class="hidden">
 <div class="sec">
 <h2><span>👑 運営監視ダッシュボード</span><button id="btnAdminReload" class="refresh" type="button">最新に更新</button></h2>
@@ -1147,7 +1184,7 @@ select.sm{width:auto;margin:0}
 <nav id="bottomNav"></nav>
 </section>
 
-<!-- ========== 個人メモ作成・編集モーダル（チェックリスト＆ピン留め＆タグ対応） ========== -->
+<!-- ========== 個人メモ作成・編集モーダル ========== -->
 <div id="memoModal" class="modal hidden"><div class="card">
 <div style="font-size:16px;font-weight:700;margin-bottom:6px" id="memoModalTitle">新しいメモ</div>
 <div class="note" id="memoDateBadge" style="color:var(--accent);margin-bottom:4px"></div>
@@ -1221,7 +1258,7 @@ select.sm{width:auto;margin:0}
 <button id="pcCloseBtn" class="logout" type="button">閉じる</button>
 </div></div>
 
-<!-- ========== お問い合わせモーダル（kr.official.jp@gmail.com 送信対応） ========== -->
+<!-- ========== お問い合わせモーダル ========== -->
 <div id="inqModal" class="modal hidden"><div class="card">
 <div style="font-size:16px;font-weight:700;margin-bottom:6px">📩 運営へのお問い合わせ</div>
 <div class="note" style="margin-bottom:6px">送信先：kr.official.jp@gmail.com（アプリ内記録＋メール送信）</div>
@@ -1287,7 +1324,7 @@ select.sm{width:auto;margin:0}
 <button id="cropCancel" class="logout" type="button">キャンセル</button>
 </div></div>
 
-<!-- ========== グループ作成・設定モーダル（24種の宇宙・ガラス系バッジ＋文字×グラデーション） ========== -->
+<!-- ========== グループ作成・設定モーダル ========== -->
 <div id="grpModal" class="modal hidden"><div class="card">
 <div style="font-size:16px;font-weight:600;margin-bottom:6px" id="grpModalTitle">グループを作成</div>
 <div style="display:flex;align-items:center;gap:12px;margin-top:8px">
@@ -1394,6 +1431,61 @@ select.sm{width:auto;margin:0}
 const SUPABASE_URL = "https://wnfcdvcxmcknngszqgby.supabase.co";
 const SUPABASE_KEY = "sb_publishable_lwUdAZRr69ZFUQxPVPVGgA_l9Z9eSLL";
 const ADMIN_EMAIL = "kr.official.jp@gmail.com";
+
+/* ---------- アプリ内アップデート検知（APK再インストール不要で最新表示へ誘導） ---------- */
+const APP_VERSION = "2.2.0";
+const VERSION_CHECK_URL = "https://novi-lyart-psi.vercel.app/version.json";
+let dismissedUpdateVersion = "";
+
+async function applyAppUpdate(){
+try{
+if ("caches" in window){
+const keys = await caches.keys();
+await Promise.all(keys.map(k => caches.delete(k)));
+}
+}catch(_){}
+const baseUrl = location.href.split("#")[0].split("?")[0];
+location.replace(baseUrl + "?v=" + Date.now());
+}
+
+async function checkRemoteAppVersion(){
+try{
+const sep = VERSION_CHECK_URL.includes("?") ? "&" : "?";
+const res = await fetch(`${VERSION_CHECK_URL}${sep}_t=${Date.now()}`, { cache: "no-store" });
+if (!res.ok) return;
+const data = await res.json();
+const remoteVer = String((data && data.version) || "").trim();
+if (!remoteVer || remoteVer === APP_VERSION || remoteVer === dismissedUpdateVersion) return;
+
+const banner = document.getElementById("noviUpdateBanner");
+const msgEl = document.getElementById("noviUpdateMsg");
+const verEl = document.getElementById("noviUpdateVer");
+if (!banner) return;
+
+if (msgEl) msgEl.textContent = (data && data.message) || "新しいバージョンがあります。アプリをアップデートしてください。";
+if (verEl) verEl.textContent = `現在 v${APP_VERSION} → 最新 v${remoteVer}`;
+banner.classList.remove("hidden");
+}catch(_){}
+}
+
+(function initUpdateChecker(){
+const nowBtn = document.getElementById("noviUpdateNowBtn");
+const disBtn = document.getElementById("noviUpdateDismissBtn");
+if (nowBtn) nowBtn.onclick = applyAppUpdate;
+if (disBtn) disBtn.onclick = () => {
+const verEl = document.getElementById("noviUpdateVer");
+if (verEl && verEl.textContent){
+const m = verEl.textContent.match(/最新\s+v([^\s]+)/);
+if (m && m[1]) dismissedUpdateVersion = m[1];
+}
+const banner = document.getElementById("noviUpdateBanner");
+if (banner) banner.classList.add("hidden");
+};
+checkRemoteAppVersion();
+document.addEventListener("visibilitychange", () => {
+if (document.visibilityState === "visible") checkRemoteAppVersion();
+});
+})();
 
 const $ = (id) => document.getElementById(id);
 let sb = null, mode = "login", me = null, currentUserEmail = "", selMood = null, addingAccount = false;
@@ -2121,7 +2213,7 @@ try{ await sb.auth.signOut({ scope: "local" }); }catch(_){}
 showAuth(); alert("アカウントを完全に削除しました。");
 }
 
-/* ---------- 全9言語UI辞書（完全対応） ---------- */
+/* ---------- 全9言語UI辞書 ---------- */
 const I18N = {
 ja:{ home:"ホーム",tools:"便利",memo:"メモ帳",calendar:"カレンダー",friends:"友だち",msgs:"メッセージ",reqs:"申請",alerts:"通知",profile:"プロフィール",global_mood:"世界のムード",your_mood:"今のムードを投稿",my_mood:"あなたのムード",nearby_moments:"近くのモーメント",post_btn:"投稿する",save_btn:"保存",logout_btn:"ログアウト",loading:"読み込み中...",reload:"更新",search_btn:"探す",public_moods:"みんなのムード（匿名）",mood_history:"ムード履歴",pt_show:"表示",pt_edit:"編集",pt_gfx:"グラフィック",pt_theme:"テーマ",pt_sec:"安全",pt_sys:"設定",st_general:"一般・サポート",tab_all:"すべて",tab_friends:"友だち",tab_msgs:"メッセージ",tab_react:"反応",tab_sys:"お知らせ",tab_reqs:"申請",tab_memo_only:"📒 メモ帳",tab_cal_only:"📅 カレンダー",tab_alarm:"🚃 逆算アラーム",tab_capsule:"⏳ カプセル",tab_animal:"🐾 動物と話す",moment_detail_btn:"＋ モーメント・詳細作成",mood_tl:"ムードタイムライン",moment_hint:"「現在地」を選ぶと位置情報の許可が必要です。許可しない場合は都道府県を選べます。",mood_ph:"ひとこと（任意・下書き自動保存）",vis_public:"公開",vis_friends:"フレンドのみ",vis_private:"非公開",archive_title:"アーカイブ（期限切れモーメント）",lock_title:"パスコードを入力",lock_sub:"アプリを開くには4桁のパスコードが必要です",m_happy:"うれしい",m_sad:"かなしい",m_angry:"いかり",m_calm:"おだやか",m_excited:"わくわく",m_confused:"もやもや",m_empty:"からっぽ" },
 ko:{ home:"홈",tools:"도구",memo:"메모장",calendar:"캘린더",friends:"친구",msgs:"메시지",reqs:"요청",alerts:"알림",profile:"프로필",global_mood:"세계의 무드",your_mood:"지금 무드 올리기",my_mood:"나의 무드",nearby_moments:"주변 모멘트",post_btn:"게시하기",save_btn:"저장",logout_btn:"로그아웃",loading:"불러오는 중...",reload:"새로고침",search_btn:"검색",public_moods:"모두의 무드 (익명)",mood_history:"무드 기록",pt_show:"보기",pt_edit:"편집",pt_gfx:"그래픽",pt_theme:"테마",pt_sec:"보안",pt_sys:"설정",st_general:"일반·지원",tab_all:"전체",tab_friends:"친구",tab_msgs:"메시지",tab_react:"반응",tab_sys:"공지",tab_reqs:"요청",tab_memo_only:"📒 메모장",tab_cal_only:"📅 캘린더",tab_alarm:"🚃 역산 알람",tab_capsule:"⏳ 캡슐",tab_animal:"🐾 동물과 대화",moment_detail_btn:"＋ 모멘트·상세 작성",mood_tl:"무드 타임라인",moment_hint:"위치 정보를 허용하거나 지역을 선택하세요.",mood_ph:"한마디 (선택사항)",vis_public:"공개",vis_friends:"친구만",vis_private:"비공개",archive_title:"아카이브 (만료된 모멘트)",lock_title:"암호 입력",lock_sub:"앱을 열려면 4자리 암호가 필요합니다",m_happy:"기쁨",m_sad:"슬픔",m_angry:"화남",m_calm:"평온",m_excited:"설렘",m_confused:"복잡미묘",m_empty:"공허함" },
@@ -2414,7 +2506,7 @@ hbTimer = setInterval(() => { if (me && document.visibilityState === "visible"){
 document.addEventListener("visibilitychange", () => { isOnlineNow = document.visibilityState === "visible"; updatePresenceUI(); });
 window.addEventListener("pagehide", () => { isOnlineNow = false; updatePresenceUI(); });
 
-/* ---------- かっこいい着せ替えタイルUI ---------- */
+/* ---------- 着せ替えタイルUI ---------- */
 const AV_FRAMES = [
 { id:"none", name:"スタンダード", cls:"", col:"#30333D" },
 { id:"cosmos", name:"宇宙オーラ", cls:"frame-cosmos", col:"#8B7CFF" },
@@ -3614,7 +3706,7 @@ if (!outs.length) empty(bo, "送った申請はありません。");
 outs.forEach(x => bo.appendChild(personRow(x, [["取り消し", async () => { await call("cancel_friend_request", { p_id: x.id }); loadReqs(); }]])));
 }
 
-/* ---------- グループ作成・設定モーダル（カスタムバッジ24種＋文字×グラデーション） ---------- */
+/* ---------- グループ作成・設定モーダル ---------- */
 let grpEditMode = null, grpIconMode = "badge", grpSelIconVal = "BADGE:g_cosmos", grpMonoGradIdx = 0;
 
 function renderGrpIconPreview(){
@@ -3998,7 +4090,6 @@ if ($("chText")) $("chText").addEventListener("input", saveDrafts);
 document.querySelectorAll("[data-quickphrase]").forEach(b => b.onclick = () => { if ($("hqText")){ $("hqText").value = ($("hqText").value ? $("hqText").value + " " : "") + b.dataset.quickphrase; saveDrafts(); } });
 document.querySelectorAll("[data-chatphrase]").forEach(b => b.onclick = () => { if ($("chText")){ $("chText").value = ($("chText").value ? $("chText").value + " " : "") + b.dataset.chatphrase; saveDrafts(); } });
 
-/* メモ帳＆カレンダー上部タブ切替・サブタブ・モーダル結線 */
 document.querySelectorAll("#mcMainTabs button").forEach(b => b.onclick = () => {
 const k = b.dataset.mct;
 document.querySelectorAll("#mcMainTabs button").forEach(x => x.classList.toggle("on", x === b));
@@ -4039,7 +4130,6 @@ document.querySelectorAll("#ceColorRow button").forEach(x => x.classList.toggle(
 if ($("ceSaveBtn")) $("ceSaveBtn").onclick = commitCalEventSave;
 if ($("ceCancelBtn")) $("ceCancelBtn").onclick = () => $("calEventModal").classList.add("hidden");
 
-/* グループアイコンモード切替 */
 document.querySelectorAll("#grpIconModeTabs button").forEach(b => b.onclick = () => {
 grpIconMode = b.dataset.gim;
 document.querySelectorAll("#grpIconModeTabs button").forEach(x => x.classList.toggle("on", x === b));
@@ -4057,7 +4147,6 @@ grpSelIconVal = `MONO:${grpMonoGradIdx}:${txt}`;
 renderGrpIconPreview();
 });
 
-/* お問い合わせ（kr.official.jp@gmail.com 宛メール起動＋DB保存） */
 if ($("btnOpenInquiry")) $("btnOpenInquiry").onclick = () => { $("inqBodyIn").value = ""; $("inqEmailIn").value = currentUserEmail || ""; $("inqModal").classList.remove("hidden"); };
 if ($("inqCloseBtn")) $("inqCloseBtn").onclick = () => $("inqModal").classList.add("hidden");
 if ($("inqSendBtn")) $("inqSendBtn").onclick = async () => {
@@ -4076,7 +4165,6 @@ if (IS_CORDOVA_APP && window.cordova && cordova.InAppBrowser) cordova.InAppBrows
 else window.location.href = mailUrl;
 };
 
-/* パスコード・振って申請・運営・便利ツール・グラフィック等 */
 if ($("btnShakeToggle")) $("btnShakeToggle").onclick = toggleShakeFriendMode;
 if ($("btnOpenPasscodeModal")) $("btnOpenPasscodeModal").onclick = () => { $("pcNewIn").value = ""; $("pcModal").classList.remove("hidden"); };
 if ($("pcSaveBtn")) $("pcSaveBtn").onclick = async () => {
