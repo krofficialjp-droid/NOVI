@@ -28,68 +28,10 @@ jobs:
       - name: Install Cordova
         run: npm install -g cordova@12
 
-      - name: Create Android App & Generate NOVI PNG Icon
+      - name: Create Android App & Apply NOVI Icon
         run: |
           cordova create novi-app com.krofficialjp.novi NOVI
           cp index.html novi-app/www/index.html
-
-          node -e '
-          const fs = require("fs");
-          const zlib = require("zlib");
-
-          const W = 1024, H = 1024;
-          const raw = Buffer.alloc((W * 4 + 1) * H);
-          for (let y = 0; y < H; y++) {
-            const rowStart = y * (W * 4 + 1);
-            raw[rowStart] = 0;
-            for (let x = 0; x < W; x++) {
-              const nx = x / W, ny = y / H;
-              const r = Math.min(255, Math.round(8 + nx * 34));
-              const g = Math.min(255, Math.round(9 + ny * 24));
-              const b = Math.min(255, Math.round(13 + (nx + ny) * 48));
-              const idx = rowStart + 1 + x * 4;
-              raw[idx] = r;
-              raw[idx + 1] = g;
-              raw[idx + 2] = b;
-              raw[idx + 3] = 255;
-            }
-          }
-
-          const crcTable = new Uint32Array(256);
-          for (let n = 0; n < 256; n++) {
-            let c = n;
-            for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
-            crcTable[n] = c >>> 0;
-          }
-          function crc32(buf) {
-            let c = 0xffffffff;
-            for (let i = 0; i < buf.length; i++) c = crcTable[(c ^ buf[i]) & 0xff] ^ (c >>> 8);
-            return (c ^ 0xffffffff) >>> 0;
-          }
-          function chunk(type, data) {
-            const len = Buffer.alloc(4);
-            len.writeUInt32BE(data.length, 0);
-            const t = Buffer.from(type, "ascii");
-            const crc = Buffer.alloc(4);
-            crc.writeUInt32BE(crc32(Buffer.concat([t, data])), 0);
-            return Buffer.concat([len, t, data, crc]);
-          }
-
-          const ihdr = Buffer.alloc(13);
-          ihdr.writeUInt32BE(W, 0);
-          ihdr.writeUInt32BE(H, 4);
-          ihdr[8] = 8;
-          ihdr[9] = 6;
-
-          const idat = zlib.deflateSync(raw);
-          const png = Buffer.concat([
-            Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
-            chunk("IHDR", ihdr),
-            chunk("IDAT", idat),
-            chunk("IEND", Buffer.alloc(0))
-          ]);
-          fs.writeFileSync("novi-app/novi-icon.png", png);
-          '
 
           cd novi-app
           cordova platform add android@13.0.0
@@ -98,11 +40,38 @@ jobs:
 
           node -e '
           const fs = require("fs");
+          const path = require("path");
+
+          // リポジトリ直下の .png 画像を自動で見つける（icon.png 優先）
+          const parentDir = path.resolve("..");
+          const pngFiles = fs.readdirSync(parentDir).filter(f => f.toLowerCase().endsWith(".png"));
+          const pickedPng = pngFiles.includes("icon.png") ? "icon.png" : pngFiles[0];
+          const repoIcon = pickedPng ? path.join(parentDir, pickedPng) : null;
+
+          if (repoIcon && fs.existsSync(repoIcon)) {
+            fs.copyFileSync(repoIcon, "novi-icon.png");
+
+            const resDir = "platforms/android/app/src/main/res";
+            if (fs.existsSync(resDir)) {
+              for (const entry of fs.readdirSync(resDir)) {
+                if (entry.startsWith("mipmap")) {
+                  const dirPath = path.join(resDir, entry);
+                  for (const fname of ["ic_launcher.png", "ic_launcher_foreground.png"]) {
+                    const targetFile = path.join(dirPath, fname);
+                    if (fs.existsSync(targetFile)) {
+                      fs.copyFileSync(repoIcon, targetFile);
+                    }
+                  }
+                }
+              }
+            }
+          }
+
           const cfgPath = "config.xml";
           let xml = fs.readFileSync(cfgPath, "utf8");
 
           const extraConfig = `
-          <icon src="novi-icon.png" />
+          ${fs.existsSync("novi-icon.png") ? `<icon src="novi-icon.png" />` : ""}
           <allow-intent href="https://*" />
           <allow-intent href="http://*" />
           <edit-config file="app/src/main/AndroidManifest.xml" mode="merge" target="/manifest" xmlns:android="http://schemas.android.com/apk/res/android">
