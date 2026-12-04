@@ -11,6 +11,7 @@
 <link id="pwaIcon" rel="apple-touch-icon" href="">
 <link id="pwaManifest" rel="manifest" href="">
 <title>NOVI — A NEW SOCIAL ERA.</title>
+<script src="cordova.js"></script>
 <style>
 :root{
 --bg:#08090D; --card:#151720; --text:#FFFFFF; --sub:#9297A5;
@@ -49,6 +50,15 @@ background:color-mix(in srgb,var(--card) var(--glass-alpha),var(--glass-tint));
 backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
 -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(var(--glass-sat));
 }
+
+/* ---------- PASSCODE LOCK SCREEN ---------- */
+#lockScreen{position:fixed;inset:0;background:var(--bg);z-index:120;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+.pin-dots{display:flex;gap:14px;margin:18px 0 24px}
+.pin-dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--sub);display:block;transition:.15s}
+.pin-dots i.on{background:var(--accent);border-color:var(--accent);box-shadow:0 0 10px var(--accent)}
+.pin-pad{display:grid;grid-template-columns:repeat(3,66px);gap:12px}
+.pin-btn{width:66px;height:66px;border-radius:50%;border:1px solid var(--border);background:var(--card);font-size:22px;font-weight:700;cursor:pointer;display:grid;place-items:center}
+.pin-btn:active{background:color-mix(in srgb,var(--accent) 25%,var(--card))}
 
 /* ---------- AUTH & ONBOARDING ---------- */
 #auth,#mfa{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:24px;max-width:420px;margin:0 auto}
@@ -202,12 +212,13 @@ select.sm{width:auto;margin:0}
 .bub .q{font-size:11px;opacity:.85;border-left:2px solid rgba(255,255,255,.5);padding-left:7px;margin-bottom:5px}
 .bub img{max-width:210px;max-height:240px;border-radius:12px;display:block;margin-top:4px;background:#000}
 .bub video{width:100%;max-width:340px;max-height:360px;border-radius:12px;display:block;margin-top:6px;background:#000}
+.bub audio{max-width:220px;height:36px;display:block;margin-top:4px}
 .msg-react-bar{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .msg-react-pill{font-size:11px;padding:2px 7px;border-radius:99px;background:var(--card);border:1px solid var(--border)}
 .msg-meta{font-size:10px;color:var(--sub);line-height:1.25;white-space:nowrap;text-align:left}
 .msg-row.me .msg-meta{text-align:right}
 .swipe-hint{position:absolute;left:-28px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--accent);opacity:0;transition:opacity .15s;pointer-events:none}
-.chatin{display:flex;gap:8px;align-items:flex-end;margin-top:8px}
+.chatin{display:flex;gap:6px;align-items:flex-end;margin-top:8px}
 .chatin textarea{margin:0;min-height:42px;max-height:110px;flex:1;border-radius:20px;padding:10px 14px}
 .reply-bar{display:flex;align-items:center;justify-content:space-between;background:color-mix(in srgb,var(--accent) 16%,var(--bg));border-left:3px solid var(--accent);padding:6px 10px;border-radius:8px;margin-top:8px;font-size:12px}
 
@@ -215,10 +226,10 @@ select.sm{width:auto;margin:0}
 .call-screen{position:fixed;inset:0;background:radial-gradient(circle at 50% 25%,color-mix(in srgb,var(--accent) 32%,#10131e),#06070b 80%);z-index:95;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:48px 24px calc(36px + env(safe-area-inset-bottom,0px))}
 .call-remote-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;background:#000}
 .call-local-vid{position:fixed;top:24px;right:18px;width:104px;height:146px;border-radius:14px;object-fit:cover;border:2px solid var(--accent);z-index:96;background:#111}
-.call-controls{display:flex;gap:18px;align-items:center;z-index:96}
-.call-btn{width:58px;height:58px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.15);backdrop-filter:blur(8px);color:#fff;font-size:22px;display:grid;place-items:center;cursor:pointer}
+.call-controls{display:flex;gap:16px;align-items:center;z-index:96}
+.call-btn{width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.15);backdrop-filter:blur(8px);color:#fff;font-size:21px;display:grid;place-items:center;cursor:pointer}
 .call-btn.on{background:#fff;color:#111}
-.call-btn.end{background:var(--danger);border-color:transparent;width:64px;height:64px}
+.call-btn.end{background:var(--danger);border-color:transparent;width:62px;height:62px}
 
 /* ---------- NOTIFICATIONS & BADGES ---------- */
 .badge{background:var(--danger);color:#fff;border-radius:99px;font-size:11px;padding:2px 7px;margin-left:6px}
@@ -306,7 +317,7 @@ select.sm{width:auto;margin:0}
 .acc-row:first-child{border-top:0;padding-top:0}
 .acc-cur{font-size:11px;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--accent) 25%,transparent);color:var(--accent);font-weight:600}
 
-/* ---------- TOOLS (逆算アラーム / タイムカプセル / 動物翻訳) ---------- */
+/* ---------- TOOLS & CALENDAR ---------- */
 .countdown-hero{text-align:center;padding:18px 12px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 22%,var(--bg)),var(--bg));border:1px solid color-mix(in srgb,var(--accent) 45%,var(--border));margin-top:12px}
 .countdown-big{font-size:30px;font-weight:700;color:var(--accent);letter-spacing:.04em}
 .animal-bubble{margin-top:12px;padding:14px;border-radius:16px;background:color-mix(in srgb,var(--accent) 14%,var(--bg));border:1px solid color-mix(in srgb,var(--accent) 40%,var(--border));font-size:15px;line-height:1.6}
@@ -316,6 +327,12 @@ select.sm{width:auto;margin:0}
 .ban-pill{font-size:10px;padding:2px 7px;border-radius:99px;background:rgba(255,107,122,.2);color:var(--danger);border:1px solid var(--danger);font-weight:600}
 .log-pill{font-size:11px;padding:8px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--border);margin-top:6px}
 .user-posts-box{margin-top:8px;padding:10px;border-radius:12px;background:var(--bg);border:1px solid var(--border)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.cal-cell{height:38px;border-radius:10px;border:1px solid transparent;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;cursor:pointer}
+.cal-cell.today{border-color:var(--accent);font-weight:700}
+.cal-cell.sel{background:var(--accent);color:#fff;font-weight:700}
+.cal-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);margin-top:2px}
+.cal-cell.sel .cal-dot{background:#fff}
 @keyframes popOpen{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
 .cap-opened-box{margin-top:8px;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--accent);font-size:13px;white-space:pre-wrap;animation:popOpen .28s ease}
 </style>
@@ -323,6 +340,16 @@ select.sm{width:auto;margin:0}
 <body>
 <div id="bgPhoto"></div>
 <canvas id="bgCanvas"></canvas>
+
+<!-- ========== 4桁パスコードロック画面 ========== -->
+<div id="lockScreen" class="hidden">
+<div class="logo" style="font-size:32px;margin-bottom:8px">NOVI</div>
+<div style="font-size:16px;font-weight:700">パスコードを入力</div>
+<div class="note" style="margin-top:4px">アプリを開くには4桁のパスコードが必要です</div>
+<div id="lockErr" class="msg err" style="min-height:18px;margin-top:8px"></div>
+<div class="pin-dots" id="lockDots"><i></i><i></i><i></i><i></i></div>
+<div class="pin-pad" id="lockPad"></div>
+</div>
 
 <!-- ========== ログイン / 新規登録 / パスワード再設定 ========== -->
 <section id="auth" class="hidden">
@@ -403,7 +430,7 @@ select.sm{width:auto;margin:0}
 </header>
 
 <main>
-<!-- ホーム（世界のムード＋ムード投稿＋みんなのムード＆履歴＋近くのモーメント＆アーカイブ完全統合） -->
+<!-- ホーム -->
 <div class="view" id="v-home">
 <div class="sec">
 <h2 data-i18n="global_mood">世界のムード</h2>
@@ -440,7 +467,6 @@ select.sm{width:auto;margin:0}
 <div class="card" id="myLatest"><div class="note" data-i18n="loading">読み込み中...</div></div>
 </div>
 
-<!-- ムード統合エリア（みんなのムード / 自分のムード履歴＋表示件数切替） -->
 <div class="sec">
 <h2>
 <span>ムードタイムライン</span>
@@ -461,7 +487,6 @@ select.sm{width:auto;margin:0}
 <div id="hmt-mine" class="hidden"><div class="card" id="myList"><div class="note">読み込み中...</div></div></div>
 </div>
 
-<!-- モーメント統合エリア（近くのモーメント検索＆表示＋アーカイブ） -->
 <div class="sec">
 <h2 data-i18n="nearby_moments">近くのモーメント</h2>
 <div class="card">
@@ -481,15 +506,16 @@ select.sm{width:auto;margin:0}
 </div>
 </div>
 
-<!-- 便利ツール（逆算アラーム / タイムカプセル / 動物と話せる機能） -->
+<!-- 便利ツール（逆算アラーム / タイムカプセル / 動物と話す / 📒 メモ帳＆カレンダー） -->
 <div class="view hidden" id="v-tools">
 <div class="tabs" id="toolTabs">
 <button type="button" data-tt="alarm" class="on">🚃 逆算アラーム</button>
-<button type="button" data-tt="capsule" id="tabCapsuleBtn">⏳ タイムカプセル<span id="capUnreadBadge" class="cap-unread-pill hidden">0</span></button>
+<button type="button" data-tt="capsule" id="tabCapsuleBtn">⏳ カプセル<span id="capUnreadBadge" class="cap-unread-pill hidden">0</span></button>
+<button type="button" data-tt="memo">📒 メモ帳</button>
 <button type="button" data-tt="animal">🐾 動物と話す</button>
 </div>
 
-<!-- ① 逆算アラーム（プリセット＆ブラウザ通知対応） -->
+<!-- ① 逆算アラーム -->
 <div id="tt-alarm">
 <div class="sec"><h2>🚃 逆算アラーム（出発カウントダウン）</h2><div class="card">
 <div class="note">電車の出発時刻や予定の時刻から、移動時間と準備時間を逆算して「あと何分で向かわないといけないか」をリアルタイムで教えます。</div>
@@ -516,7 +542,7 @@ select.sm{width:auto;margin:0}
 </div></div>
 </div>
 
-<!-- ② タイムカプセル機能（アプリ内到着・開封・未読バッジ・残り日数カウントダウン） -->
+<!-- ② タイムカプセル -->
 <div id="tt-capsule" class="hidden">
 <div class="sec"><h2>⏳ タイムカプセル（アプリ内で未来の自分に届く）</h2><div class="card">
 <div class="note">今の気持ちや目標を書いて封印すると、指定した年数後にNOVIアプリ内へ届きます。開封日になると中身を読めるようになります。</div>
@@ -536,7 +562,29 @@ select.sm{width:auto;margin:0}
 <div class="sec"><h2>アプリ内のタイムカプセル一覧</h2><div class="card" id="capList"></div></div>
 </div>
 
-<!-- ③ 動物と話せる機能（カスタム音源＋リアル声質合成） -->
+<!-- ③ メモ帳 ＆ カレンダー（Craft統合機能） -->
+<div id="tt-memo" class="hidden">
+<div class="sec">
+<h2><span>📒 個人メモ帳</span><button id="btnNewMemo" class="refresh" type="button">＋ 新しいメモ</button></h2>
+<div class="card" id="memoListBox"></div>
+</div>
+<div class="sec">
+<h2>
+<button id="calPrevBtn" class="refresh" type="button">‹ 前月</button>
+<span id="calMonthLabel">📅 カレンダー</span>
+<button id="calNextBtn" class="refresh" type="button">翌月 ›</button>
+</h2>
+<div class="card">
+<div class="cal-grid" style="text-align:center;font-size:11px;color:var(--sub);margin-top:0">
+<div style="color:#f87171">日</div><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div style="color:#60a5fa">土</div>
+</div>
+<div class="cal-grid" id="calDaysGrid"></div>
+<div id="calSelectedBox" class="note" style="margin-top:10px">日付をタップすると、その日のメモが見られます（●はメモのある日）</div>
+</div>
+</div>
+</div>
+
+<!-- ④ 動物と話せる機能 -->
 <div id="tt-animal" class="hidden">
 <div class="sec"><h2>🐾 動物と話せる機能（鳴き声翻訳＆再生）</h2><div class="card">
 <div class="note">動物に伝えたい言葉を入力すると、選んだ動物の鳴き声に翻訳して音で伝えます。自分の音声ファイル（MP3/WAVなど）をセットするとさらにリアルになります。</div>
@@ -608,7 +656,7 @@ select.sm{width:auto;margin:0}
 <div id="moodMsg" class="msg"></div>
 </div></div></div>
 
-<!-- 友だち・メッセージ一覧・検索＆QRコード -->
+<!-- 友だち・メッセージ一覧・検索＆QRコード＆振って申請 -->
 <div class="view hidden" id="v-friends">
 <div class="tabs" id="fTabs">
 <button type="button" data-ft="friends" class="on" data-i18n="tab_friends">友だち</button>
@@ -617,9 +665,17 @@ select.sm{width:auto;margin:0}
 <button type="button" data-ft="find" data-i18n="search_btn">検索</button>
 </div>
 
-<!-- 友だちタブ（友だち一覧＋検索・追加＋単一QRコード表示・更新・かざして申請） -->
 <div id="ft-friends">
 <div class="sec"><h2 data-i18n="tab_friends">友だち一覧</h2><div class="card" id="friendList"></div></div>
+
+<!-- 📳 振ってフレンド申請（Craft統合機能） -->
+<div class="sec">
+<h2><span>📳 振ってフレンド申請</span><button id="btnShakeToggle" class="refresh" type="button">始める</button></h2>
+<div class="card">
+<div class="note" id="shakeDesc">近くにいる人もこの画面を開いて「始める」を押し、スマホを振ると位置情報なしでここに相手が表示されます。</div>
+<div id="shakePeersList" style="margin-top:8px"></div>
+</div>
+</div>
 
 <div class="sec" id="friendQuickSearchSec">
 <h2>友だち検索・追加</h2>
@@ -666,7 +722,7 @@ select.sm{width:auto;margin:0}
 </div>
 </div>
 
-<!-- チャット画面 -->
+<!-- チャット画面（ボイスメッセージ録音対応） -->
 <div class="view hidden" id="v-chat"><div class="sec">
 <div class="chat-hdr">
 <button id="chBack" class="ico" type="button" aria-label="戻る" style="width:36px;height:36px">←</button>
@@ -695,13 +751,21 @@ select.sm{width:auto;margin:0}
 <button type="button" class="chip sm2" data-chatphrase="今向かってる🚃">今向かってる🚃</button>
 <button type="button" class="chip sm2" data-chatphrase="👍">👍</button>
 </div>
-<div class="chatin">
-<button id="chImgBtn" class="ico" type="button" title="写真送信" style="width:40px;height:40px;flex:none">🖼️</button>
-<button id="chVidBtn" class="ico" type="button" title="動画送信" style="width:40px;height:40px;flex:none">🎬</button>
+<div id="voiceRecBar" class="reply-bar hidden" style="border-left-color:var(--danger)">
+<span id="voiceRecTimer" style="color:var(--danger);font-weight:700">● 録音中 0:00</span>
+<div style="display:flex;gap:6px">
+<button type="button" id="voiceCancelBtn" class="del" style="padding:3px 9px">取消</button>
+<button type="button" id="voiceSendBtn" class="del" style="padding:3px 9px;border-color:var(--accent);color:var(--accent)">送信</button>
+</div>
+</div>
+<div class="chatin" id="chatInputRow">
+<button id="chImgBtn" class="ico" type="button" title="写真送信" style="width:38px;height:38px;flex:none">🖼️</button>
+<button id="chVidBtn" class="ico" type="button" title="動画送信" style="width:38px;height:38px;flex:none">🎬</button>
+<button id="chVoiceBtn" class="ico" type="button" title="ボイスメッセージ録音" style="width:38px;height:38px;flex:none">🎤</button>
 <input id="chImgFile" type="file" accept="image/jpeg,image/png,image/webp" class="hidden">
 <input id="chVidFile" type="file" accept="video/mp4,video/webm,video/quicktime" class="hidden">
-<textarea id="chText" maxlength="1000" placeholder="メッセージを入力（下書き保存・スワイプ/長押し返信）"></textarea>
-<button id="chSend" class="primary" type="button" style="width:auto;margin:0;padding:10px 14px;border-radius:18px;flex:none">送信</button>
+<textarea id="chText" maxlength="1000" placeholder="メッセージを入力（スワイプ/長押し返信）"></textarea>
+<button id="chSend" class="primary" type="button" style="width:auto;margin:0;padding:10px 13px;border-radius:18px;flex:none">送信</button>
 </div>
 </div>
 </div>
@@ -710,7 +774,7 @@ select.sm{width:auto;margin:0}
 <!-- 他ユーザープロフィール -->
 <div class="view hidden" id="v-uprof"><div class="sec"><h2><button id="upBack" class="refresh" type="button">← 戻る</button><span>プロフィール</span></h2></div><div id="upBody"></div></div>
 
-<!-- マイプロフィール（表示・編集・設定の3タブ：設定を押しても別画面に移動せずこの中で開く） -->
+<!-- マイプロフィール -->
 <div class="view hidden" id="v-profile">
 <div class="tabs" id="pTabs">
 <button type="button" data-pt="show" class="on" data-i18n="pt_show">表示</button>
@@ -718,7 +782,6 @@ select.sm{width:auto;margin:0}
 <button type="button" data-pt="sys" data-i18n="pt_sys">設定</button>
 </div>
 
-<!-- プロフィールタブ①：表示 -->
 <div id="pt-show">
 <div class="cover" id="pCover"></div>
 <div class="phead">
@@ -740,7 +803,6 @@ select.sm{width:auto;margin:0}
 <div class="wg" id="wgView"></div>
 </div>
 
-<!-- プロフィールタブ②：編集 -->
 <div id="pt-edit" class="hidden">
 <div class="sec"><h2>プロフィールを編集</h2><div class="card">
 <div class="note">名前（表示名・30文字まで）</div>
@@ -781,7 +843,6 @@ select.sm{width:auto;margin:0}
 <div class="sec"><h2>ウィジェットの並べ替え・編集</h2><div class="card" id="wgEdit"></div></div>
 </div>
 
-<!-- プロフィールタブ③：設定（画面遷移なし・インライン表示） -->
 <div id="pt-sys" class="hidden">
 <div class="tabs" id="sSubTabs">
 <button type="button" data-st="general" class="on">一般・29項目</button>
@@ -791,7 +852,7 @@ select.sm{width:auto;margin:0}
 <button type="button" data-st="admin" id="tabAdminMonitor" class="hidden" style="color:#FFD84D">👑 運営監視</button>
 </div>
 
-<!-- 設定サブ①：一般・クイック・29項目 -->
+<!-- 設定サブ①：一般・クイック・29項目・お問い合わせ -->
 <div id="st-general">
 <div class="sec"><h2>クイック設定 ＆ プリセット</h2><div class="card">
 <div class="note" style="margin-bottom:8px">ワンタップ設定プリセット</div>
@@ -813,14 +874,15 @@ select.sm{width:auto;margin:0}
 <div id="sysCatList"></div>
 </div></div>
 
-<div class="sec"><h2>データ管理 ＆ システム情報</h2><div class="card">
+<div class="sec"><h2>データ管理 ＆ お問い合わせ</h2><div class="card">
 <div class="note" style="color:#4DDB8A">● 認証 / データベース / ストレージ / リアルタイム通信：正常稼働中</div>
-<div class="note" style="margin-top:4px">NOVI マスタープラン v2.0（全29カテゴリー対応・無料・広告なし）</div>
-<button id="btnExportData" class="logout" type="button">📦 個人設定データをJSON形式で書き出す</button>
+<div class="note" style="margin-top:4px">NOVI 統合エディション v2.1（全29カテゴリー＋Craft機能統合版）</div>
+<button id="btnOpenInquiry" class="logout" type="button" style="border-color:var(--accent);color:var(--accent)">📩 運営へお問い合わせ・意見を送る</button>
+<button id="btnExportData" class="logout" type="button">📦 個人設定・メモデータをJSON形式で書き出す</button>
 </div></div>
 </div>
 
-<!-- 設定サブ②：グラフィック・FPS・リキッドグラス・多言語・バッテリーキャラ -->
+<!-- 設定サブ②：グラフィック -->
 <div id="st-gfx" class="hidden">
 <div class="sec"><h2>表示とグラフィック（初期は標準・オフ）</h2><div class="card">
 <div class="trow">
@@ -927,8 +989,13 @@ select.sm{width:auto;margin:0}
 <div class="sec"><h2>保存したテーマ（10個まで）</h2><div class="card" id="thList"></div></div>
 </div>
 
-<!-- 設定サブ④：安全・外部連携・アカウント切り替え・ログアウト＆アカウント削除集約 -->
+<!-- 設定サブ④：安全・4桁パスコード・外部連携・アカウント切り替え・ログアウト＆アカウント削除 -->
 <div id="st-sec" class="hidden">
+<div class="sec"><h2>🔢 4桁パスコードロック（端末保護）</h2><div class="card">
+<div class="note" id="passcodeStatusTxt">オフ（アプリ起動時の4桁ロックを設定できます）</div>
+<button id="btnOpenPasscodeModal" class="primary" type="button" style="margin-top:10px">パスコードを設定・変更する</button>
+</div></div>
+
 <div class="sec"><h2>外部アカウント連携（Google / Discord）</h2><div class="card">
 <div class="note" style="margin-bottom:10px">現在のアカウントに Google や Discord を紐づけると、次回からどちらの方法でも同じアカウントにログインできます。</div>
 
@@ -986,7 +1053,7 @@ select.sm{width:auto;margin:0}
 </div></div>
 </div>
 
-<!-- 設定サブ⑤：👑 運営監視パネル（絞り込み・ユーザー投稿確認＆削除・検索・停止/解除・全体お知らせ・通報＆投稿監視・運営ログ） -->
+<!-- 設定サブ⑤：👑 運営監視パネル -->
 <div id="st-admin" class="hidden">
 <div class="sec">
 <h2><span>👑 運営監視ダッシュボード</span><button id="btnAdminReload" class="refresh" type="button">最新に更新</button></h2>
@@ -1055,7 +1122,41 @@ select.sm{width:auto;margin:0}
 <nav id="bottomNav"></nav>
 </section>
 
-<!-- ========== アカウント削除確認モーダル（パスワード再認証＋「削除する」入力） ========== -->
+<!-- ========== メモ作成・編集モーダル ========== -->
+<div id="memoModal" class="modal hidden"><div class="card">
+<div style="font-size:16px;font-weight:700;margin-bottom:6px" id="memoModalTitle">新しいメモ</div>
+<input id="memoTitleIn" class="in" maxlength="50" placeholder="タイトル">
+<textarea id="memoBodyIn" maxlength="2000" placeholder="内容を入力..."></textarea>
+<button id="memoSaveBtn" class="primary" type="button">保存する</button>
+<button id="memoCancelBtn" class="logout" type="button">キャンセル</button>
+</div></div>
+
+<!-- ========== パスコード設定モーダル ========== -->
+<div id="pcModal" class="modal hidden"><div class="card" style="text-align:center">
+<div style="font-size:16px;font-weight:700;margin-bottom:6px">🔢 4桁パスコード設定</div>
+<div class="note">アプリ起動時に入力する4桁の数字を設定します（空欄のまま保存するとオフになります）。</div>
+<input id="pcNewIn" type="tel" inputmode="numeric" maxlength="4" class="in" style="text-align:center;font-size:22px;letter-spacing:.35em" placeholder="0000">
+<button id="pcSaveBtn" class="primary" type="button">パスコードを保存する</button>
+<button id="pcOffBtn" class="logout" type="button" style="color:var(--danger);border-color:var(--danger)">パスコードをオフにする</button>
+<button id="pcCloseBtn" class="logout" type="button">閉じる</button>
+</div></div>
+
+<!-- ========== お問い合わせモーダル ========== -->
+<div id="inqModal" class="modal hidden"><div class="card">
+<div style="font-size:16px;font-weight:700;margin-bottom:6px">📩 運営へのお問い合わせ</div>
+<select id="inqCatSel" class="in">
+<option value="不具合の報告">不具合の報告</option>
+<option value="要望">要望・アイデア</option>
+<option value="質問">質問</option>
+<option value="その他">その他</option>
+</select>
+<textarea id="inqBodyIn" maxlength="1000" placeholder="内容を入力してください..."></textarea>
+<input id="inqEmailIn" type="email" class="in" placeholder="返信先メールアドレス（任意）">
+<button id="inqSendBtn" class="primary" type="button">送信する</button>
+<button id="inqCloseBtn" class="logout" type="button">キャンセル</button>
+</div></div>
+
+<!-- ========== アカウント削除確認モーダル ========== -->
 <div id="delAccModal" class="modal hidden"><div class="card" style="border-color:var(--danger)">
 <div style="font-size:17px;font-weight:700;color:var(--danger);margin-bottom:8px">⚠️ アカウントの完全削除</div>
 <div class="note">本人確認のためパスワードを入力し、下の欄に <strong style="color:var(--text)">削除する</strong> と入力してください。元には戻せません。</div>
@@ -1173,7 +1274,7 @@ select.sm{width:auto;margin:0}
 </div>
 </div></div>
 
-<!-- ========== 音声・ビデオ通話オーバーレイ ========== -->
+<!-- ========== 音声・ビデオ通話オーバーレイ（画面共有対応） ========== -->
 <div id="callOverlay" class="call-screen hidden">
 <video id="callRemoteVid" class="call-remote-vid hidden" autoplay playsinline></video>
 <video id="callLocalVid" class="call-local-vid hidden" autoplay muted playsinline></video>
@@ -1188,6 +1289,7 @@ select.sm{width:auto;margin:0}
 <div class="call-controls">
 <button id="callMuteBtn" class="call-btn" type="button" title="マイクミュート">🎤</button>
 <button id="callCamBtn" class="call-btn" type="button" title="カメラ切替">📷</button>
+<button id="callShareBtn" class="call-btn" type="button" title="画面共有">🖥️</button>
 <button id="callEndBtn" class="call-btn end" type="button" title="通話終了">📵</button>
 </div>
 </div>
@@ -1206,6 +1308,234 @@ function isAdminUser(){
 return String(currentUserEmail || "").trim().toLowerCase() === ADMIN_EMAIL.toLowerCase();
 }
 
+/* ---------- 4桁パスコードロック（Craft統合機能） ---------- */
+let lockPinInput = "", isLockUnlocked = false;
+async function sha256Text(t){
+try{
+const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(t)));
+return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}catch(_){ return String(t); }
+}
+function updateLockDots(){
+const dots = $("lockDots") ? $("lockDots").querySelectorAll("i") : [];
+dots.forEach((d, idx) => d.classList.toggle("on", idx < lockPinInput.length));
+}
+function checkPasscodeLockOnBoot(){
+const savedHash = localStorage.getItem("novi_passcode_hash");
+if (!savedHash || isLockUnlocked){
+if ($("lockScreen")) $("lockScreen").classList.add("hidden");
+if ($("passcodeStatusTxt")) $("passcodeStatusTxt").textContent = savedHash ? "オン（起動時に4桁パスコードが必要）" : "オフ（アプリ起動時の4桁ロックを設定できます）";
+return;
+}
+if ($("passcodeStatusTxt")) $("passcodeStatusTxt").textContent = "オン（起動時に4桁パスコードが必要）";
+$("lockScreen").classList.remove("hidden");
+lockPinInput = ""; updateLockDots();
+}
+(function initLockPad(){
+const pad = $("lockPad"); if (!pad) return;
+["1","2","3","4","5","6","7","8","9","","0","⌫"].forEach(k => {
+if (!k){ pad.appendChild(mk("span")); return; }
+const b = mk("button", "pin-btn", k); b.type = "button";
+b.onclick = async () => {
+if (k === "⌫"){ lockPinInput = lockPinInput.slice(0, -1); updateLockDots(); return; }
+if (lockPinInput.length >= 4) return;
+lockPinInput += k; updateLockDots();
+if (lockPinInput.length === 4){
+const h = await sha256Text(lockPinInput);
+const saved = localStorage.getItem("novi_passcode_hash");
+if (h === saved){
+isLockUnlocked = true;
+$("lockScreen").classList.add("hidden");
+$("lockErr").textContent = "";
+} else {
+$("lockErr").textContent = "パスコードが違います";
+lockPinInput = ""; updateLockDots();
+}
+}
+};
+pad.appendChild(b);
+});
+})();
+
+/* ---------- メモ帳 ＆ カレンダー（Craft統合機能） ---------- */
+let calCursor = { y: new Date().getFullYear(), m: new Date().getMonth() };
+let calSelectedKey = null;
+let editingMemoId = null;
+
+function getMemos(){
+try{ return JSON.parse(localStorage.getItem("novi_memos_" + (me || "guest")) || "[]"); }catch(_){ return []; }
+}
+function saveMemos(list){
+localStorage.setItem("novi_memos_" + (me || "guest"), JSON.stringify(list));
+}
+function openMemoEditor(memo){
+editingMemoId = memo ? memo.id : null;
+$("memoModalTitle").textContent = memo ? "メモを編集" : "新しいメモ";
+$("memoTitleIn").value = memo ? memo.title : "";
+$("memoBodyIn").value = memo ? memo.body : "";
+$("memoModal").classList.remove("hidden");
+}
+function commitMemoSave(){
+const title = $("memoTitleIn").value.trim() || "無題のメモ";
+const body = $("memoBodyIn").value;
+const list = getMemos();
+const nowIso = new Date().toISOString();
+if (editingMemoId){
+const idx = list.findIndex(x => x.id === editingMemoId);
+if (idx >= 0) list[idx] = Object.assign({}, list[idx], { title, body, updatedAt: nowIso });
+} else {
+list.unshift({ id: Date.now().toString(36), title, body, updatedAt: nowIso });
+}
+saveMemos(list);
+$("memoModal").classList.add("hidden");
+renderMemosAndCalendar();
+}
+function renderMemosAndCalendar(){
+const box = $("memoListBox"); if (!box) return; box.textContent = "";
+const list = getMemos();
+if (!list.length){
+box.appendChild(mk("div", "note", "まだメモはありません。右上の「＋ 新しいメモ」から作成できます。"));
+} else {
+list.forEach(m => {
+const row = mk("div", "wrow");
+row.appendChild(mk("strong", "", m.title));
+if (m.body) row.appendChild(mk("div", "note", m.body.slice(0, 120)));
+row.appendChild(mk("div", "note", fmt(m.updatedAt)));
+const bt = mk("div", "bt");
+const ed = mk("button", "del", "編集"); ed.type = "button"; ed.onclick = () => openMemoEditor(m);
+const dl = mk("button", "del", "削除"); dl.type = "button"; dl.onclick = () => {
+if (!confirm("このメモを削除しますか？")) return;
+saveMemos(getMemos().filter(x => x.id !== m.id));
+renderMemosAndCalendar();
+};
+bt.append(ed, dl); row.appendChild(bt); box.appendChild(row);
+});
+}
+
+// カレンダー描画
+const grid = $("calDaysGrid"), lbl = $("calMonthLabel");
+if (!grid || !lbl) return;
+const { y, m } = calCursor;
+lbl.textContent = `📅 ${y}年${m + 1}月`;
+grid.textContent = "";
+const firstDow = new Date(y, m, 1).getDay();
+const lastDate = new Date(y, m + 1, 0).getDate();
+const now = new Date();
+const memoDayKeys = new Set(list.map(x => {
+const d = new Date(x.updatedAt);
+return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+}));
+
+for (let i = 0; i < firstDow; i++) grid.appendChild(mk("div"));
+for (let d = 1; d <= lastDate; d++){
+const key = `${y}-${m}-${d}`;
+const isToday = y === now.getFullYear() && m === now.getMonth() && d === now.getDate();
+const cell = mk("button", "cal-cell" + (isToday ? " today" : "") + (calSelectedKey === key ? " sel" : ""));
+cell.type = "button";
+cell.appendChild(mk("span", "", String(d)));
+if (memoDayKeys.has(key)) cell.appendChild(mk("span", "cal-dot"));
+cell.onclick = () => {
+calSelectedKey = calSelectedKey === key ? null : key;
+renderMemosAndCalendar();
+};
+grid.appendChild(cell);
+}
+
+const selBox = $("calSelectedBox");
+if (selBox){
+selBox.textContent = "";
+if (!calSelectedKey){
+selBox.textContent = "日付をタップすると、その日のメモが見られます（●はメモのある日）";
+} else {
+const matched = list.filter(x => {
+const d = new Date(x.updatedAt);
+return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}` === calSelectedKey;
+});
+if (!matched.length) selBox.textContent = "この日のメモはありません。";
+else matched.forEach(mm => {
+const b = mk("button", "del", `📝 ${mm.title}`); b.type = "button"; b.style.marginRight = "6px";
+b.onclick = () => openMemoEditor(mm);
+selBox.appendChild(b);
+});
+}
+}
+}
+
+/* ---------- 📳 振ってフレンド申請（Craft統合機能・Supabase Realtime使用） ---------- */
+let shakeActive = false, shakeChannel = null, shakeBeatTimer = null, shakePeersMap = {};
+
+function renderShakePeers(){
+const box = $("shakePeersList"); if (!box) return; box.textContent = "";
+if (!shakeActive) return;
+const now = Date.now();
+const peers = Object.values(shakePeersMap).filter(p => p.uid !== me && now - p.at < 25000);
+if (!peers.length){
+box.appendChild(mk("div", "note", "📡 探しています…スマホを軽く振ると相手の画面にあなたが現れます。"));
+return;
+}
+peers.forEach(p => {
+const row = personRow({ user_id: p.uid, username: p.name, novi_id: p.novi_id, avatar_url: p.avatar_url, online_status: true }, [
+["フレンド申請", async () => {
+const res = await call("send_friend_request", { p_novi_id: p.novi_id });
+if (res.ok){
+alert(res.data === "accepted" ? `${p.name} さんと友だちになりました！` : `${p.name} さんに申請を送りました！`);
+loadFriendList();
+}
+}]
+]);
+box.appendChild(row);
+});
+}
+
+function broadcastShakeSignal(){
+if (!shakeChannel || !me || !prof.novi_id) return;
+shakeChannel.send({
+type: "broadcast",
+event: "shake_ping",
+payload: { uid: me, name: prof.username || "NOVIユーザー", novi_id: prof.novi_id, avatar_url: prof.avatar_url || null, at: Date.now() }
+});
+}
+
+function handleDeviceMotionShake(e){
+if (!shakeActive) return;
+const a = e.accelerationIncludingGravity; if (!a) return;
+const mag = Math.abs(a.x || 0) + Math.abs(a.y || 0) + Math.abs(a.z || 0);
+if (mag > 26){
+if (navigator.vibrate) navigator.vibrate(40);
+broadcastShakeSignal();
+}
+}
+
+async function toggleShakeFriendMode(){
+const btn = $("btnShakeToggle");
+if (shakeActive){
+shakeActive = false;
+if (btn) btn.textContent = "始める";
+if (shakeBeatTimer){ clearInterval(shakeBeatTimer); shakeBeatTimer = null; }
+if (shakeChannel){ sb.removeChannel(shakeChannel); shakeChannel = null; }
+window.removeEventListener("devicemotion", handleDeviceMotionShake);
+shakePeersMap = {};
+renderShakePeers();
+return;
+}
+if (window.DeviceMotionEvent && typeof window.DeviceMotionEvent.requestPermission === "function"){
+try{ await window.DeviceMotionEvent.requestPermission(); }catch(_){}
+}
+shakeActive = true;
+if (btn) btn.textContent = "やめる";
+shakeChannel = sb.channel("novi-shake-radar", { config: { broadcast: { self: false } } });
+shakeChannel.on("broadcast", { event: "shake_ping" }, ({ payload }) => {
+if (!payload || !payload.uid || payload.uid === me) return;
+shakePeersMap[payload.uid] = Object.assign({}, payload, { at: Date.now() });
+renderShakePeers();
+}).subscribe(() => {
+broadcastShakeSignal();
+});
+window.addEventListener("devicemotion", handleDeviceMotionShake);
+shakeBeatTimer = setInterval(() => { broadcastShakeSignal(); renderShakePeers(); }, 4000);
+renderShakePeers();
+}
+
 /* ---------- 連投・スパム防止（レート制限） ---------- */
 let lastMoodPostAt = 0, lastChatSendAt = 0;
 function canPostMoodNow(){
@@ -1221,7 +1551,7 @@ lastChatSendAt = now;
 return true;
 }
 
-/* ---------- 👑 運営監視パネル（絞り込み・ユーザー投稿確認＆削除・検索・停止/解除・全体お知らせ・通報＆投稿監視・運営ログ） ---------- */
+/* ---------- 👑 運営監視パネル ---------- */
 let admUserFilter = "all";
 let lastAdminData = null;
 
@@ -1367,7 +1697,6 @@ $("admBannedUsers").textContent = `${Number(data.banned_users || 0)} / ${reports
 
 renderAdminUsersList(data.users);
 
-// 通報一覧
 const rBox = $("admReportList"); rBox.textContent = "";
 if (!reports.length){
 rBox.appendChild(mk("div", "note", "現在、未処理の通報はありません。"));
@@ -1401,7 +1730,6 @@ rBox.appendChild(row);
 });
 }
 
-// 最新ムード一覧
 const mBox = $("admMoodList"); mBox.textContent = "";
 const moods = Array.isArray(data.moods) ? data.moods : [];
 if (!moods.length){
@@ -1425,7 +1753,6 @@ mBox.appendChild(row);
 });
 }
 
-// 最新モーメント一覧
 const moBox = $("admMomentList"); moBox.textContent = "";
 const moments = Array.isArray(data.moments) ? data.moments : [];
 if (!moments.length){
@@ -1449,7 +1776,6 @@ moBox.appendChild(row);
 });
 }
 
-// 運営アクションログ一覧
 const lBox = $("admLogList"); if (lBox){
 lBox.textContent = "";
 const logs = Array.isArray(data.logs) ? data.logs : [];
@@ -1480,8 +1806,44 @@ alert("全ユーザーへ運営お知らせを配信しました！");
 loadAdminDashboard();
 }
 
-/* ---------- OAuth（Google / Discord）ログイン＆既存アカウント連携 ---------- */
+/* ---------- OAuth（Google / Discord）＆ Cordova ディープリンク対応 ---------- */
+const IS_CORDOVA_APP = !!(window.cordova || location.protocol === "file:" || navigator.userAgent.includes("wv"));
+const APP_REDIRECT_URL = "com.krofficialjp.novi://callback";
 let linkedIdentitiesCache = [];
+
+function getOAuthRedirectUrl(){
+return IS_CORDOVA_APP ? APP_REDIRECT_URL : location.origin;
+}
+
+window.handleOpenURL = function(url){
+setTimeout(async () => {
+try{
+if (!sb || !url) return;
+const u = new URL(url);
+const code = u.searchParams.get("code");
+if (code){
+const { data, error } = await sb.auth.exchangeCodeForSession(code);
+if (!error && data && data.session){
+handleSession(data.session);
+return;
+}
+}
+if (u.hash && u.hash.includes("access_token=")){
+const params = new URLSearchParams(u.hash.replace(/^#/, ""));
+const access_token = params.get("access_token");
+const refresh_token = params.get("refresh_token");
+if (access_token && refresh_token){
+const { data, error } = await sb.auth.setSession({ access_token, refresh_token });
+if (!error && data && data.session){
+handleSession(data.session);
+}
+}
+}
+}catch(e){
+console.warn("OAuth callback error:", e);
+}
+}, 100);
+};
 
 function setLinkMsg(text, isErr){
 const m = $("linkMsg");
@@ -1579,7 +1941,10 @@ return;
 
 const { data, error } = await sb.auth.linkIdentity({
 provider,
-options: { redirectTo: location.origin }
+options: {
+redirectTo: getOAuthRedirectUrl(),
+skipBrowserRedirect: IS_CORDOVA_APP
+}
 });
 if (error){
 const msg = error.message || "";
@@ -1593,15 +1958,19 @@ setLinkMsg("連携できませんでした：" + msg, true);
 return;
 }
 if (data && data.url){
-location.href = data.url;
+if (IS_CORDOVA_APP) window.open(data.url, "_system");
+else location.href = data.url;
 }
 }
 
 async function signInWithProvider(provider){
 if (!sb) return;
-const { error } = await sb.auth.signInWithOAuth({
+const { data, error } = await sb.auth.signInWithOAuth({
 provider,
-options: { redirectTo: location.origin }
+options: {
+redirectTo: getOAuthRedirectUrl(),
+skipBrowserRedirect: IS_CORDOVA_APP
+}
 });
 if (error){
 const msg = $("authMsg");
@@ -1611,6 +1980,10 @@ msg.className = "msg err";
 } else {
 alert("連携ログインに失敗しました：" + error.message);
 }
+return;
+}
+if (IS_CORDOVA_APP && data && data.url){
+window.open(data.url, "_system");
 }
 }
 
@@ -1805,74 +2178,6 @@ mood_ph:"Add a note (optional)",vis_public:"Public",vis_friends:"Friends Only",v
 tab_all:"All",tab_friends:"Friends",tab_msgs:"Messages",tab_react:"Activity",tab_sys:"System",tab_reqs:"Requests",
 pt_show:"View",pt_edit:"Edit",pt_gfx:"Graphics",pt_theme:"Theme",pt_sec:"Security",pt_sys:"Settings",
 m_happy:"Happy",m_sad:"Sad",m_angry:"Angry",m_calm:"Calm",m_excited:"Excited",m_confused:"Confused",m_empty:"Empty"
-},
-"zh-CN":{
-home:"首页",mood:"心情",moment:"瞬间",tools:"工具",alerts:"通知",profile:"个人资料",friends:"好友",search:"搜索",
-global_mood:"世界心情",your_mood:"发布心情",my_mood:"你的心情",nearby_moments:"附近瞬间",
-post_btn:"发布",save_btn:"保存",logout_btn:"退出登录",loading:"加载中...",reload:"刷新",search_btn:"搜索",
-create_btn:"＋ 创建心情或瞬间",public_moods:"大家的心情（匿名）",mood_history:"心情历史",
-archive_title:"归档（已过期瞬间）",see_nearby:"查看附近",
-moment_hint:"允许定位或选择地区即可查看附近动态。",
-mood_ph:"说点什么（可选）",vis_public:"公开",vis_friends:"仅好友",vis_private:"私密",
-tab_all:"全部",tab_friends:"好友",tab_msgs:"消息",tab_react:"互动",tab_sys:"系统",tab_reqs:"申请",
-pt_show:"展示",pt_edit:"编辑",pt_gfx:"画质",pt_theme:"主题",pt_sec:"安全",pt_sys:"设置",
-m_happy:"开心",m_sad:"难过",m_angry:"生气",m_calm:"平静",m_excited:"兴奋",m_confused:"迷茫",m_empty:"放空"
-},
-"zh-TW":{
-home:"首頁",mood:"心情",moment:"瞬間",tools:"工具",alerts:"通知",profile:"個人檔案",friends:"好友",search:"搜尋",
-global_mood:"世界心情",your_mood:"發布心情",my_mood:"你的心情",nearby_moments:"附近瞬間",
-post_btn:"發布",save_btn:"儲存",logout_btn:"登出",loading:"載入中...",reload:"重新整理",search_btn:"搜尋",
-create_btn:"＋ 建立心情或瞬間",public_moods:"大家的心情（匿名）",mood_history:"心情紀錄",
-archive_title:"典藏（已過期瞬間）",see_nearby:"查看附近",
-moment_hint:"允許定位或選擇地區即可查看附近貼文。",
-mood_ph:"說點什麼（選填）",vis_public:"公開",vis_friends:"僅好友",vis_private:"私人",
-tab_all:"全部",tab_friends:"好友",tab_msgs:"訊息",tab_react:"互動",tab_sys:"公告",tab_reqs:"申請",
-pt_show:"顯示",pt_edit:"編輯",pt_gfx:"畫質",pt_theme:"主題",pt_sec:"安全",pt_sys:"設定",
-m_happy:"開心",m_sad:"難過",m_angry:"生氣",m_calm:"平靜",m_excited:"興奮",m_confused:"迷惘",m_empty:"放空"
-},
-es:{
-home:"Inicio",mood:"Ánimo",moment:"Momento",tools:"Utilidades",alerts:"Alertas",profile:"Perfil",friends:"Amigos",search:"Buscar",
-global_mood:"Ánimo Global",your_mood:"Publicar Ánimo",my_mood:"Tu Ánimo",nearby_moments:"Momentos Cercanos",
-post_btn:"Publicar",save_btn:"Guardar",logout_btn:"Cerrar sesión",loading:"Cargando...",reload:"Actualizar",search_btn:"Buscar",
-create_btn:"+ Crear Ánimo o Momento",public_moods:"Ánimos Públicos",mood_history:"Historial",
-archive_title:"Archivo",see_nearby:"Ver cercanos",moment_hint:"Permite ubicación o elige un área.",
-mood_ph:"Nota (opcional)",vis_public:"Público",vis_friends:"Amigos",vis_private:"Privado",
-tab_all:"Todo",tab_friends:"Amigos",tab_msgs:"Mensajes",tab_react:"Actividad",tab_sys:"Sistema",tab_reqs:"Solicitudes",
-pt_show:"Ver",pt_edit:"Editar",pt_gfx:"Gráficos",pt_theme:"Tema",pt_sec:"Seguridad",pt_sys:"Ajustes",
-m_happy:"Feliz",m_sad:"Triste",m_angry:"Enojado",m_calm:"Calmado",m_excited:"Emocionado",m_confused:"Confundido",m_empty:"Vacío"
-},
-fr:{
-home:"Accueil",mood:"Humeur",moment:"Moment",tools:"Outils",alerts:"Alertes",profile:"Profil",friends:"Amis",search:"Recherche",
-global_mood:"Humeur Mondiale",your_mood:"Publier Humeur",my_mood:"Votre Humeur",nearby_moments:"Moments Proches",
-post_btn:"Publier",save_btn:"Enregistrer",logout_btn:"Déconnexion",loading:"Chargement...",reload:"Actualiser",search_btn:"Rechercher",
-create_btn:"+ Créer",public_moods:"Humeurs Publiques",mood_history:"Historique",
-archive_title:"Archives",see_nearby:"Voir à proximité",moment_hint:"Autorisez la localisation.",
-mood_ph:"Un mot (optionnel)",vis_public:"Public",vis_friends:"Amis",vis_private:"Privé",
-tab_all:"Tout",tab_friends:"Amis",tab_msgs:"Messages",tab_react:"Activité",tab_sys:"Système",tab_reqs:"Demandes",
-pt_show:"Profil",pt_edit:"Modifier",pt_gfx:"Graphismes",pt_theme:"Thème",pt_sec:"Sécurité",pt_sys:"Paramètres",
-m_happy:"Heureux",m_sad:"Triste",m_angry:"En colère",m_calm:"Calme",m_excited:"Excité",m_confused:"Confus",m_empty:"Vide"
-},
-de:{
-home:"Start",mood:"Stimmung",moment:"Moment",tools:"Tools",alerts:"Mitteilungen",profile:"Profil",friends:"Freunde",search:"Suche",
-global_mood:"Weltstimmung",your_mood:"Stimmung teilen",my_mood:"Deine Stimmung",nearby_moments:"Momente in der Nähe",
-post_btn:"Posten",save_btn:"Speichern",logout_btn:"Abmelden",loading:"Laden...",reload:"Aktualisieren",search_btn:"Suchen",
-create_btn:"+ Erstellen",public_moods:"Öffentliche Stimmungen",mood_history:"Verlauf",
-archive_title:"Archiv",see_nearby:"In der Nähe",moment_hint:"Standort erlauben.",
-mood_ph:"Notiz (optional)",vis_public:"Öffentlich",vis_friends:"Freunde",vis_private:"Privat",
-tab_all:"Alle",tab_friends:"Freunde",tab_msgs:"Nachrichten",tab_react:"Aktivität",tab_sys:"System",tab_reqs:"Anfragen",
-pt_show:"Ansicht",pt_edit:"Bearbeiten",pt_gfx:"Grafik",pt_theme:"Theme",pt_sec:"Sicherheit",pt_sys:"Einstellungen",
-m_happy:"Glücklich",m_sad:"Traurig",m_angry:"Wütend",m_calm:"Ruhig",m_excited:"Aufgeregt",m_confused:"Verwirrt",m_empty:"Leer"
-},
-pt:{
-home:"Início",mood:"Humor",moment:"Momento",tools:"Ferramentas",alerts:"Alertas",profile:"Perfil",friends:"Amigos",search:"Buscar",
-global_mood:"Humor Global",your_mood:"Postar Humor",my_mood:"Seu Humor",nearby_moments:"Momentos Próximos",
-post_btn:"Postar",save_btn:"Salvar",logout_btn:"Sair",loading:"Carregando...",reload:"Atualizar",search_btn:"Buscar",
-create_btn:"+ Criar",public_moods:"Humores Públicos",mood_history:"Histórico",
-archive_title:"Arquivo",see_nearby:"Ver próximos",moment_hint:"Permita localização.",
-mood_ph:"Nota (opcional)",vis_public:"Público",vis_friends:"Amigos",vis_private:"Privado",
-tab_all:"Tudo",tab_friends:"Amigos",tab_msgs:"Mensagens",tab_react:"Atividade",tab_sys:"Sistema",tab_reqs:"Pedidos",
-pt_show:"Perfil",pt_edit:"Editar",pt_gfx:"Gráficos",pt_theme:"Tema",pt_sec:"Segurança",pt_sys:"Configurações",
-m_happy:"Feliz",m_sad:"Triste",m_angry:"Bravo",m_calm:"Calmo",m_excited:"Animado",m_confused:"Confuso",m_empty:"Vazio"
 }
 };
 
@@ -2247,6 +2552,7 @@ $("pName").textContent = prof.username;
 if ($("secCurEmail")) $("secCurEmail").textContent = currentUserEmail || "未取得";
 if ($("tabAdminMonitor")) $("tabAdminMonitor").classList.toggle("hidden", !isAdminUser());
 me = user.id; isOnlineNow = true;
+checkPasscodeLockOnBoot();
 applyLanguage(gfx.lang);
 go("home");
 loadDesign(); loadProfile().then(async () => {
@@ -2276,6 +2582,7 @@ restoreSavedAlarm();
 restoreDrafts();
 checkDueCapsulesAndNotify();
 renderCapsules();
+renderMemosAndCalendar();
 }
 function go(view){
 if (view === "mood" || view === "moment" || view === "search"){
@@ -2292,7 +2599,7 @@ document.querySelector("main").scrollTop = 0;
 if (view === "friends") ftab("friends");
 if (view === "alerts"){ loadNotifs(); loadPrefs(); }
 if (view === "home"){ loadGlobal(); loadMine(); loadHomeFeed(); loadMoments(false); }
-if (view === "tools"){ checkDueCapsulesAndNotify(); renderCapsules(); }
+if (view === "tools"){ checkDueCapsulesAndNotify(); renderCapsules(); renderMemosAndCalendar(); }
 }
 function errText(e){
 const t = (e && e.message || "").toLowerCase();
@@ -2404,7 +2711,7 @@ if ($("chText") && dCh) $("chText").value = dCh;
 }catch(_){}
 }
 
-/* ---------- 便利ツール①：逆算アラーム（サウンド＋バイブ＋ブラウザ通知） ---------- */
+/* ---------- 便利ツール①：逆算アラーム ---------- */
 let alarmInterval = null, alarmFired = false;
 
 function fireBrowserAlarmNotification(title, body){
@@ -2519,7 +2826,7 @@ alarmInterval = setInterval(updateReverseAlarmTick, 1000);
 }catch(_){}
 }
 
-/* ---------- 便利ツール②：タイムカプセル機能（未読バッジ＆開封演出＆残り日数カウントダウン） ---------- */
+/* ---------- 便利ツール②：タイムカプセル機能 ---------- */
 function getCapsules(){
 try{ return JSON.parse(localStorage.getItem("novi_capsules_" + (me || "guest")) || "[]"); }catch(_){ return []; }
 }
@@ -3024,7 +3331,7 @@ if (error){ alert("削除できませんでした：" + error.message); return; 
 await loadMine(); loadGlobal(); loadHomeFeed();
 }
 
-/* ---------- みんなのムード（ホームに統合表示） ---------- */
+/* ---------- みんなのムード ---------- */
 function renderMoodListInto(box, data, error, reloadFn){
 box.textContent = "";
 if (error){ box.appendChild(mk("div", "note", "読み込めませんでした：" + error.message)); return; }
@@ -3102,7 +3409,7 @@ box.appendChild(b);
 });
 }
 
-/* ---------- モーメント（ホーム画面に統合表示） ---------- */
+/* ---------- モーメント ---------- */
 let pos = null;
 function getPos(){
 return new Promise((res, rej) => {
@@ -3963,7 +4270,7 @@ const row = personRow({ username: g.name, avatar_url: isUrl, emoji: isUrl ? null
 const info = row.querySelector(".pinfo");
 const gUn = grpUnreadMap[g.group_id] || 0;
 if (gUn > 0) info.firstChild.appendChild(mk("span", "badge", String(gUn)));
-const cleanLast = (g.last_content || "").replace(/\[NOVI_(IMG|VIDEO)\]:\S+/g, "[メディア]");
+const cleanLast = (g.last_content || "").replace(/\[NOVI_(IMG|VIDEO|AUDIO)\]:\S+/g, "[メディア]");
 if (cleanLast) info.appendChild(mk("div", "meta", cleanLast.slice(0, 38)));
 box.appendChild(row);
 });
@@ -3976,7 +4283,7 @@ r.data.forEach(c => {
 const row = personRow(c, [["開く", () => openChat(c.conversation_id, c.username, c.can_send, c.avatar_url, false, null, c.online_status, c.user_id)]]);
 const info = row.querySelector(".pinfo");
 if (Number(c.unread) > 0) info.firstChild.appendChild(mk("span", "badge", String(c.unread)));
-const cleanLast = (c.last_content || "").replace(/\[NOVI_(IMG|VIDEO)\]:\S+/g, "[メディア]");
+const cleanLast = (c.last_content || "").replace(/\[NOVI_(IMG|VIDEO|AUDIO)\]:\S+/g, "[メディア]");
 info.appendChild(mk("div", "meta", cleanLast ? cleanLast.slice(0, 38) : "（メッセージなし）"));
 box.appendChild(row);
 });
@@ -4085,13 +4392,67 @@ openChat(newGrp.id, newGrp.name, true, newGrp.iconUrl, true, newGrp, true, null)
 }
 }
 
-/* ---------- 普通チャット（動画拡大＋再生終了時に先頭へ戻す） ---------- */
+/* ---------- 普通チャット（ボイスメッセージ録音対応＋動画再生戻し） ---------- */
 let activeMsgTarget = null;
+let voiceRecorder = null, voiceChunks = [], voiceStream = null, voiceTimer = null, voiceSec = 0;
+
+async function startVoiceRecord(){
+if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined"){
+return alert("この環境ではボイスメッセージ録音に対応していません。");
+}
+try{
+voiceStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+voiceChunks = []; voiceSec = 0;
+voiceRecorder = new MediaRecorder(voiceStream);
+voiceRecorder.ondataavailable = e => { if (e.data && e.data.size > 0) voiceChunks.push(e.data); };
+voiceRecorder.start(250);
+$("voiceRecTimer").textContent = "● 録音中 0:00";
+$("voiceRecBar").classList.remove("hidden");
+$("chatInputRow").classList.add("hidden");
+voiceTimer = setInterval(() => {
+voiceSec++;
+const m = Math.floor(voiceSec / 60), s = String(voiceSec % 60).padStart(2, "0");
+$("voiceRecTimer").textContent = `● 録音中 ${m}:${s}`;
+if (voiceSec >= 60) finishVoiceRecord(true);
+}, 1000);
+}catch(e){
+alert("マイクの使用が許可されませんでした：" + e.message);
+}
+}
+
+function finishVoiceRecord(shouldSend){
+if (voiceTimer){ clearInterval(voiceTimer); voiceTimer = null; }
+$("voiceRecBar").classList.add("hidden");
+$("chatInputRow").classList.remove("hidden");
+if (!voiceRecorder) return;
+const rec = voiceRecorder;
+voiceRecorder = null;
+rec.onstop = async () => {
+if (voiceStream){ voiceStream.getTracks().forEach(t => t.stop()); voiceStream = null; }
+if (!shouldSend || !voiceChunks.length) return;
+const blob = new Blob(voiceChunks, { type: rec.mimeType || "audio/webm" });
+const prog = $("chUpProg");
+prog.textContent = "ボイスメッセージを送信中...";
+try{
+const path = me + "/voice-" + Date.now().toString(36) + ".webm";
+const up = await sb.storage.from("moment-photos").upload(path, blob, { contentType: blob.type || "audio/webm", upsert: false });
+if (up.error) throw up.error;
+const url = sb.storage.from("moment-photos").getPublicUrl(path).data.publicUrl;
+prog.textContent = "";
+await chatSend(`[NOVI_AUDIO]:${url}`);
+}catch(e){
+prog.textContent = "";
+alert("送信できませんでした：" + e.message);
+}
+};
+if (rec.state !== "inactive") rec.stop();
+}
+
 function setReply(m){
 chat.reply = m ? m.id : null;
 const e = $("chReply");
 e.classList.toggle("hidden", !m);
-if (m) $("chReplyTxt").textContent = "↩️ 返信：" + m.content.replace(/\[NOVI_(IMG|VIDEO)\]:\S+/g, "[メディア]").slice(0, 28);
+if (m) $("chReplyTxt").textContent = "↩️ 返信：" + m.content.replace(/\[NOVI_(IMG|VIDEO|AUDIO)\]:\S+/g, "[メディア]").slice(0, 28);
 }
 function openChat(id, name, canSend, avatarUrl, isGroup, groupObj, isOnline, peerUserId){
 chat = { id, peerId: peerUserId || null, name, avatar: avatarUrl, canSend, reply: null, isGroup: !!isGroup, groupObj: groupObj || null, online: !!isOnline };
@@ -4123,7 +4484,8 @@ chatTimer = setInterval(() => loadChat(false), 5000);
 function renderMessageContent(bub, text){
 const imgMatch = text.match(/\[NOVI_IMG\]:(https?:\/\/\S+)/);
 const vidMatch = text.match(/\[NOVI_VIDEO\]:(https?:\/\/\S+)/);
-const cleanText = text.replace(/\[NOVI_(IMG|VIDEO)\]:\S+/g, "").trim();
+const audMatch = text.match(/\[NOVI_AUDIO\]:(https?:\/\/\S+)/);
+const cleanText = text.replace(/\[NOVI_(IMG|VIDEO|AUDIO)\]:\S+/g, "").trim();
 if (cleanText) bub.appendChild(mk("div", "", cleanText));
 if (imgMatch){
 const im = new Image(); im.src = imgMatch[1]; im.alt = "送信画像";
@@ -4136,10 +4498,15 @@ vd.src = vidMatch[1];
 vd.controls = true;
 vd.playsInline = true;
 vd.preload = "metadata";
-vd.addEventListener("ended", () => {
-vd.currentTime = 0;
-});
+vd.addEventListener("ended", () => { vd.currentTime = 0; });
 bub.appendChild(vd);
+}
+if (audMatch){
+const au = document.createElement("audio");
+au.src = audMatch[1];
+au.controls = true;
+au.preload = "metadata";
+bub.appendChild(au);
 }
 }
 
@@ -4170,7 +4537,7 @@ row.addEventListener("contextmenu", e => { e.preventDefault(); openMsgActionModa
 
 function openMsgActionModal(m){
 activeMsgTarget = m;
-$("msgActPreview").textContent = m.content.replace(/\[NOVI_(IMG|VIDEO)\]:\S+/g, "[メディア]").slice(0, 60);
+$("msgActPreview").textContent = m.content.replace(/\[NOVI_(IMG|VIDEO|AUDIO)\]:\S+/g, "[メディア]").slice(0, 60);
 $("actUnsendBtn").classList.toggle("hidden", !m.mine);
 $("actReportBtn").classList.toggle("hidden", m.mine);
 $("msgActModal").classList.remove("hidden");
@@ -4212,7 +4579,7 @@ const col = mk("div", "msg-col");
 if (!m.mine) col.appendChild(mk("div", "msg-sender", m.sender_name || chat.name));
 const wrap = mk("div", "msg-bub-wrap");
 const bub = mk("div", "bub");
-if (m.reply_to) bub.appendChild(mk("div", "q", (m.reply_content || "（取り消されたメッセージ）").replace(/\[NOVI_(IMG|VIDEO)\]:\S+/g, "[メディア]")));
+if (m.reply_to) bub.appendChild(mk("div", "q", (m.reply_content || "（取り消されたメッセージ）").replace(/\[NOVI_(IMG|VIDEO|AUDIO)\]:\S+/g, "[メディア]")));
 renderMessageContent(bub, m.content);
 const meta = mk("div", "msg-meta");
 meta.innerHTML = (!chat.isGroup && m.mine && m.is_read ? "既読<br>" : "") + fmtTime(m.created_at);
@@ -4268,9 +4635,9 @@ alert("送信できませんでした：" + e.message);
 }
 }
 
-/* ---------- リアル音声・ビデオ通話 ---------- */
-let callChannel = null, pc = null, callInterval = null, callSeconds = 0, callStream = null;
-let isMuted = false, isCamOn = false, activeCallTarget = null, pendingOffer = null, ringInterval = null;
+/* ---------- リアル音声・ビデオ通話（画面共有対応） ---------- */
+let callChannel = null, pc = null, callInterval = null, callSeconds = 0, callStream = null, screenStream = null;
+let isMuted = false, isCamOn = false, isScreenSharing = false, activeCallTarget = null, pendingOffer = null, ringInterval = null;
 const ICE_SERVERS = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] };
 
 function playRingtone(){
@@ -4358,6 +4725,37 @@ return false;
 }
 }
 
+async function toggleCallScreenShare(){
+if (!pc || !callStream) return;
+const sender = pc.getSenders().find(s => s.track && s.track.kind === "video");
+if (!sender) return alert("画面共有はビデオ通話中に使えます。");
+
+if (isScreenSharing){
+if (screenStream){ screenStream.getTracks().forEach(t => t.stop()); screenStream = null; }
+const camTrack = callStream.getVideoTracks()[0];
+if (camTrack){
+await sender.replaceTrack(camTrack);
+$("callLocalVid").srcObject = callStream;
+}
+isScreenSharing = false;
+$("callShareBtn").classList.remove("on");
+return;
+}
+
+if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia){
+return alert("この端末のブラウザでは画面共有に対応していません。");
+}
+try{
+screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
+const sTrack = screenStream.getVideoTracks()[0];
+await sender.replaceTrack(sTrack);
+$("callLocalVid").srcObject = screenStream;
+isScreenSharing = true;
+$("callShareBtn").classList.add("on");
+sTrack.onended = () => { if (isScreenSharing) toggleCallScreenShare(); };
+}catch(_){}
+}
+
 function startCallTimer(){
 if (callInterval) clearInterval(callInterval);
 callSeconds = 0;
@@ -4371,7 +4769,7 @@ $("callTimer").textContent = `通話中 ${mm}:${ss}`;
 }
 
 async function startCall(isVideo){
-isMuted = false; isCamOn = isVideo; callSeconds = 0;
+isMuted = false; isCamOn = isVideo; isScreenSharing = false; callSeconds = 0;
 const otherMember = chat.isGroup && chat.groupObj && Array.isArray(chat.groupObj.memberIds)
 ? chat.groupObj.memberIds.find(uid => uid !== me) : null;
 activeCallTarget = chat.peerId || otherMember;
@@ -4389,6 +4787,7 @@ else av.textContent = chat.groupObj.icon;
 } else { const a = safeImg(chat.avatar); if (a) av.style.backgroundImage = 'url("' + a + '")'; else av.textContent = "👤"; }
 $("callMuteBtn").classList.remove("on");
 $("callCamBtn").classList.toggle("on", isVideo);
+$("callShareBtn").classList.remove("on");
 $("callTimer").textContent = "呼び出し中...";
 $("callOverlay").classList.remove("hidden");
 
@@ -4405,12 +4804,13 @@ stopRingtone();
 $("incomingCallModal").classList.add("hidden");
 if (!pendingOffer) return;
 const isVideo = !!pendingOffer.isVideo;
-isMuted = false; isCamOn = isVideo;
+isMuted = false; isCamOn = isVideo; isScreenSharing = false;
 $("callTypeBadge").textContent = isVideo ? "ビデオ通話中" : "音声通話中";
 $("callPeerName").textContent = pendingOffer.callerName || "通話相手";
 $("callPeerAv").textContent = "👤";
 $("callMuteBtn").classList.remove("on");
 $("callCamBtn").classList.toggle("on", isVideo);
+$("callShareBtn").classList.remove("on");
 $("callOverlay").classList.remove("hidden");
 
 const ok = await setupMediaAndPeer(isVideo);
@@ -4427,8 +4827,10 @@ pendingOffer = null;
 function cleanupCallUI(msg){
 stopRingtone();
 if (callInterval){ clearInterval(callInterval); callInterval = null; }
+if (screenStream){ screenStream.getTracks().forEach(t => t.stop()); screenStream = null; }
 if (callStream){ callStream.getTracks().forEach(t => t.stop()); callStream = null; }
 if (pc){ pc.close(); pc = null; }
+isScreenSharing = false;
 $("callLocalVid").classList.add("hidden");
 $("callRemoteVid").classList.add("hidden");
 $("callOverlay").classList.add("hidden");
@@ -4462,7 +4864,7 @@ if (error){ m.textContent = error.code === "23505" ? "このログインIDはす
 Object.assign(prof, f); renderProfile(); updatePresenceUI(); m.textContent = "保存しました。"; m.className = "msg ok";
 }
 
-/* ---------- 通知（サーバー通知＋アプリ内タイムカプセル到着通知） ---------- */
+/* ---------- 通知 ---------- */
 let notifTimer = null, notifFilter = "all", notifs = [];
 const NK = { friend_request:["👥", "friends"], friend_accepted:["🤝", "friends"], message:["✉️", "messages"], reaction:["♥", "activity"], comment:["💬", "activity"], moment_reaction:["♥", "activity"], moment_comment:["💬", "activity"], system:["⚙️", "system"] };
 const PREF = { nPrefFriends:"pref_friends", nPrefMessages:"pref_messages", nPrefActivity:"pref_activity", nPrefSystem:"pref_system" };
@@ -4538,7 +4940,7 @@ await call("mark_notifications_read", { p_id: n.id });
 if (n.fromCapsule){
 go("tools");
 document.querySelectorAll("#toolTabs button").forEach(b => b.classList.toggle("on", b.dataset.tt === "capsule"));
-["alarm", "capsule", "animal"].forEach(name => $("tt-" + name).classList.toggle("hidden", name !== "capsule"));
+["alarm", "capsule", "memo", "animal"].forEach(name => $("tt-" + name).classList.toggle("hidden", name !== "capsule"));
 renderCapsules();
 }
 else if (n.kind === "friend_request"){ go("friends"); ftab("reqs"); }
@@ -4713,7 +5115,7 @@ $("rptSend").disabled = false;
 if (r.ok){ $("rptBox").classList.add("hidden"); rptTarget = null; alert("通報しました。"); }
 }
 
-/* ---------- メッセージのバッジ（個人＋グループ合計） ---------- */
+/* ---------- メッセージのバッジ ---------- */
 async function refreshMsgBadge(){
 const r = await sb.rpc("get_conversations");
 const dmUnread = (!r.error && Array.isArray(r.data)) ? r.data.reduce((a, c) => a + Number(c.unread), 0) : 0;
@@ -4782,7 +5184,7 @@ if (g.children.length) box.appendChild(g);
 /* ---------- プロフィール内設定（全29カテゴリー） ---------- */
 const CATS_29 = [
 { id:"01", title:"01 アカウント設定・切り替え・削除", sub:"Google/Discord連携・アカウント切替・完全削除", action:"st_sec" },
-{ id:"02", title:"02 セキュリティセンター", sub:"2段階認証・パスワード変更・ログイン履歴・端末管理", action:"st_sec" },
+{ id:"02", title:"02 セキュリティセンター", sub:"4桁パスコード・2段階認証・パスワード変更・ログイン履歴", action:"st_sec" },
 { id:"03", title:"03 プライバシー管理", sub:"プロフィール・ムード・オンライン状態の公開範囲", action:"st_sec" },
 { id:"04", title:"04 パーソナライズ", sub:"テーマカラー・感情の色スタジオ", action:"st_theme" },
 { id:"05", title:"05 表示・グラフィック設定", sub:"ダークモード・FPS・リキッドグラス・背景テーマ", action:"st_gfx" },
@@ -4792,12 +5194,12 @@ const CATS_29 = [
 { id:"09", title:"09 ムード設定", sub:"ムード履歴・公開範囲・共有設定", toggle:"mood_sharing", label:"ムードの外部共有" },
 { id:"10", title:"10 モーメント設定", sub:"表示期限・位置情報精度・アーカイブ", action:"home" },
 { id:"11", title:"11 検索・おすすめ設定", sub:"検索結果への表示・検索履歴削除", toggle:"discoverable", label:"検索・おすすめに表示" },
-{ id:"12", title:"12 言語と翻訳", sub:"アプリ表示言語（9言語即時切替）", action:"st_gfx" },
-{ id:"13", title:"13 データ管理", sub:"設定データのJSON形式書き出し", action:"export" },
+{ id:"12", title:"12 言語と翻訳", sub:"アプリ表示言語（即時切替）", action:"st_gfx" },
+{ id:"13", title:"13 データ管理", sub:"設定・メモデータのJSON形式書き出し", action:"export" },
 { id:"14", title:"14 デジタルウェルビーイング", sub:"連続利用時間の確認・おやすみモード", toggle:"dnd", label:"おやすみモード（通知抑制）" },
 { id:"15", title:"15 アクセシビリティ", sub:"文字サイズ拡大・アニメーション軽減", toggle:"large_text", label:"文字サイズ拡大（18px）" },
-{ id:"16", title:"16 ヘルプ・サポート", sub:"ヘルプガイド・運営への通報について", info:"困ったときは各投稿・メッセージの「通報」から運営へ連絡できます。" },
-{ id:"17", title:"17 NOVI について", sub:"バージョン情報・運営ポリシー", info:"NOVI v2.0 — 広告なし・基本無料で使える次世代SNS。" },
+{ id:"16", title:"16 ヘルプ・お問い合わせ", sub:"運営へのお問い合わせ・通報について", info:"画面下の「運営へお問い合わせ・意見を送る」または各投稿の通報から連絡できます。" },
+{ id:"17", title:"17 NOVI について", sub:"バージョン情報・運営ポリシー", info:"NOVI v2.1（Craft機能統合版）— 広告なし・基本無料で使える次世代SNS。" },
 { id:"18", title:"18 コンテンツ管理", sub:"不快コンテンツの非表示・ブロック", action:"friends" },
 { id:"19", title:"19 リアクション・交流設定", sub:"コメント・共感リアクション設定", toggle:"mood_sharing", label:"ムードへのリアクション許可" },
 { id:"20", title:"20 クリエイター表現設定", sub:"ウィジェット配置・プロフィール表現", action:"profile_edit" },
@@ -4897,7 +5299,7 @@ setInterval(() => { mins++; if ($("wellbeingTime")) $("wellbeingTime").textConte
 if ($("hqText")) $("hqText").addEventListener("input", saveDrafts);
 if ($("chText")) $("chText").addEventListener("input", saveDrafts);
 
-/* クイックフレーズ挿入（ムード投稿・チャット） */
+/* クイックフレーズ挿入 */
 document.querySelectorAll("[data-quickphrase]").forEach(b => b.onclick = () => {
 if (!$("hqText")) return;
 $("hqText").value = ($("hqText").value ? $("hqText").value + " " : "") + b.dataset.quickphrase;
@@ -4909,7 +5311,81 @@ $("chText").value = ($("chText").value ? $("chText").value + " " : "") + b.datas
 saveDrafts();
 });
 
-/* 👑 運営監視パネル（更新・検索・一斉お知らせ・ユーザー絞り込み） */
+/* メモ帳 ＆ カレンダー結線 */
+if ($("btnNewMemo")) $("btnNewMemo").onclick = () => openMemoEditor(null);
+if ($("memoSaveBtn")) $("memoSaveBtn").onclick = commitMemoSave;
+if ($("memoCancelBtn")) $("memoCancelBtn").onclick = () => $("memoModal").classList.add("hidden");
+if ($("calPrevBtn")) $("calPrevBtn").onclick = () => {
+const d = new Date(calCursor.y, calCursor.m - 1, 1);
+calCursor = { y: d.getFullYear(), m: d.getMonth() };
+renderMemosAndCalendar();
+};
+if ($("calNextBtn")) $("calNextBtn").onclick = () => {
+const d = new Date(calCursor.y, calCursor.m + 1, 1);
+calCursor = { y: d.getFullYear(), m: d.getMonth() };
+renderMemosAndCalendar();
+};
+
+/* 振ってフレンド申請結線 */
+if ($("btnShakeToggle")) $("btnShakeToggle").onclick = toggleShakeFriendMode;
+
+/* パスコード設定モーダル結線 */
+if ($("btnOpenPasscodeModal")) $("btnOpenPasscodeModal").onclick = () => {
+$("pcNewIn").value = "";
+$("pcModal").classList.remove("hidden");
+};
+if ($("pcSaveBtn")) $("pcSaveBtn").onclick = async () => {
+const val = $("pcNewIn").value.trim();
+if (!val){
+localStorage.removeItem("novi_passcode_hash");
+isLockUnlocked = false;
+checkPasscodeLockOnBoot();
+$("pcModal").classList.add("hidden");
+return;
+}
+if (!/^\d{4}$/.test(val)) return alert("4桁の数字を入力してください。");
+const h = await sha256Text(val);
+localStorage.setItem("novi_passcode_hash", h);
+isLockUnlocked = true;
+checkPasscodeLockOnBoot();
+$("pcModal").classList.add("hidden");
+alert("4桁パスコードを設定しました。次回起動時から有効になります。");
+};
+if ($("pcOffBtn")) $("pcOffBtn").onclick = () => {
+localStorage.removeItem("novi_passcode_hash");
+isLockUnlocked = false;
+checkPasscodeLockOnBoot();
+$("pcModal").classList.add("hidden");
+alert("パスコードをオフにしました。");
+};
+if ($("pcCloseBtn")) $("pcCloseBtn").onclick = () => $("pcModal").classList.add("hidden");
+
+/* お問い合わせモーダル結線 */
+if ($("btnOpenInquiry")) $("btnOpenInquiry").onclick = () => {
+$("inqBodyIn").value = "";
+$("inqEmailIn").value = currentUserEmail || "";
+$("inqModal").classList.remove("hidden");
+};
+if ($("inqCloseBtn")) $("inqCloseBtn").onclick = () => $("inqModal").classList.add("hidden");
+if ($("inqSendBtn")) $("inqSendBtn").onclick = async () => {
+const body = $("inqBodyIn").value.trim();
+if (!body) return alert("お問い合わせ内容を入力してください。");
+$("inqSendBtn").disabled = true;
+const { error } = await sb.from("inquiries").insert({
+user_id: me,
+username: prof.username || "NOVIユーザー",
+novi_id: prof.novi_id || "",
+category: $("inqCatSel").value,
+body,
+contact_email: $("inqEmailIn").value.trim() || null
+});
+$("inqSendBtn").disabled = false;
+if (error) return alert("送信できませんでした：" + error.message);
+$("inqModal").classList.add("hidden");
+alert("お問い合わせを送信しました。ありがとうございます！");
+};
+
+/* 👑 運営監視パネル */
 if ($("btnAdminReload")) $("btnAdminReload").onclick = loadAdminDashboard;
 if ($("btnAdmSearch")) $("btnAdmSearch").onclick = loadAdminDashboard;
 if ($("admSearchIn")) $("admSearchIn").addEventListener("keydown", e => { if (e.key === "Enter") loadAdminDashboard(); });
@@ -4928,7 +5404,7 @@ else if (p === "outing"){ $("alTravelMin").value = 25; $("alPrepMin").value = 15
 else if (p === "rush"){ $("alTravelMin").value = 5; $("alPrepMin").value = 3; }
 });
 
-/* ホーム内のムードタイムライン（みんなのムード / ムード履歴＋表示件数切替）タブ切替 */
+/* ホーム内のムードタイムライン */
 document.querySelectorAll("#homeMoodTabs button").forEach(b => b.onclick = () => {
 const k = b.dataset.hmt;
 document.querySelectorAll("#homeMoodTabs button").forEach(x => x.classList.toggle("on", x === b));
@@ -4940,7 +5416,7 @@ else loadMine();
 if ($("homeFeedLimit")) $("homeFeedLimit").onchange = () => loadHomeFeed();
 if ($("homeFeedReload")) $("homeFeedReload").onclick = () => { loadHomeFeed(); loadMine(); };
 
-/* 友だち画面内の検索・追加・単一QRコード表示・更新・かざして/画像で申請 */
+/* 友だち画面内の検索・QR */
 if ($("quickFindGo")) $("quickFindGo").onclick = quickFindAndAdd;
 if ($("quickFindId")) $("quickFindId").addEventListener("keydown", e => { if (e.key === "Enter") quickFindAndAdd(); });
 if ($("btnRefreshQr")) $("btnRefreshQr").onclick = () => renderQuickMyQr(true);
@@ -4953,12 +5429,13 @@ $("qrImgFileIn").onchange = e => { const f = e.target.files && e.target.files[0]
 if ($("ftFindGo")) $("ftFindGo").onclick = runCombinedSearchInFriends;
 if ($("ftFindQuery")) $("ftFindQuery").addEventListener("keydown", e => { if (e.key === "Enter") runCombinedSearchInFriends(); });
 
-/* 便利ツール（逆算アラーム / タイムカプセル / 動物と話せる機能） */
+/* 便利ツールタブ切替 */
 document.querySelectorAll("#toolTabs button").forEach(b => b.onclick = () => {
 const k = b.dataset.tt;
 document.querySelectorAll("#toolTabs button").forEach(x => x.classList.toggle("on", x === b));
-["alarm", "capsule", "animal"].forEach(name => $("tt-" + name).classList.toggle("hidden", name !== k));
+["alarm", "capsule", "memo", "animal"].forEach(name => $("tt-" + name).classList.toggle("hidden", name !== k));
 if (k === "capsule") renderCapsules();
+if (k === "memo") renderMemosAndCalendar();
 });
 $("alSetBtn").onclick = setReverseAlarm;
 $("alStopBtn").onclick = stopReverseAlarm;
@@ -5024,7 +5501,7 @@ bindEye("toggleDelEye", "delAccPassIn", "delEyeIcon");
 $("forgotPwBtn").onclick = sendPasswordReset;
 $("recSaveBtn").onclick = saveRecoveredPassword;
 
-/* Google / Discord ログイン・既存アカウント連携 */
+/* Google / Discord ログイン・連携 */
 $("btnOAuthGoogle").onclick = () => signInWithProvider("google");
 $("btnOAuthDiscord").onclick = () => signInWithProvider("discord");
 $("btnSetOAuthGoogle").onclick = () => handleProviderLinkOrUnlink("google");
@@ -5056,7 +5533,7 @@ $("delAccModal").classList.remove("hidden");
 $("delAccCancelBtn").onclick = () => $("delAccModal").classList.add("hidden");
 $("delAccExecBtn").onclick = executeDeleteAccount;
 
-/* 設定サブタブ（プロフィール画面内） */
+/* 設定サブタブ */
 document.querySelectorAll("#sSubTabs button").forEach(b => b.onclick = () => switchSettingsTab(b.dataset.st));
 
 /* グラフィック・リキッドグラス・背景モーダル */
@@ -5129,7 +5606,7 @@ $("cropY").oninput = e => { cropState.oy = Number(e.target.value); drawCropCanva
 $("cropApply").onclick = commitCropUpload;
 $("cropCancel").onclick = () => $("cropModal").classList.add("hidden");
 
-/* グループ作成・設定・写真アイコン・チャットメディア・長押しリアクション・タイピング・通話 */
+/* グループ作成・設定・チャットメディア・ボイス録音・通話・画面共有 */
 $("grpNewBtn").onclick = () => openGroupModal(null);
 $("grpPhotoBtn").onclick = () => $("grpPhotoIn").click();
 $("grpPhotoIn").onchange = e => { uploadGroupIconPhoto(e.target.files[0]); e.target.value = ""; };
@@ -5139,6 +5616,9 @@ $("grpCloseBtn").onclick = () => $("grpModal").classList.add("hidden");
 $("chReplyCancel").onclick = () => setReply(null);
 $("chImgBtn").onclick = () => $("chImgFile").click();
 $("chVidBtn").onclick = () => $("chVidFile").click();
+if ($("chVoiceBtn")) $("chVoiceBtn").onclick = startVoiceRecord;
+if ($("voiceCancelBtn")) $("voiceCancelBtn").onclick = () => finishVoiceRecord(false);
+if ($("voiceSendBtn")) $("voiceSendBtn").onclick = () => finishVoiceRecord(true);
 $("chImgFile").onchange = e => { uploadChatMedia(e.target.files[0], false); e.target.value = ""; };
 $("chVidFile").onchange = e => { uploadChatMedia(e.target.files[0], true); e.target.value = ""; };
 $("chText").addEventListener("input", notifyTyping);
@@ -5175,6 +5655,7 @@ $("callCamBtn").onclick = () => {
 isCamOn = !isCamOn; $("callCamBtn").classList.toggle("on", isCamOn);
 if (callStream) callStream.getVideoTracks().forEach(t => t.enabled = isCamOn);
 };
+if ($("callShareBtn")) $("callShareBtn").onclick = toggleCallScreenShare;
 $("callEndBtn").onclick = endCall;
 
 /* ステータス＆プロフィール内設定 */
@@ -5189,7 +5670,7 @@ $("sysQuickOnline").onchange = e => { $("eOnline").checked = e.target.checked; s
 $("sysQuickRead").onchange = e => { $("eRead").checked = e.target.checked; saveSettings(); };
 $("sysSearch").oninput = e => renderSysCategories(e.target.value);
 $("btnExportData").onclick = () => {
-const blob = new Blob([JSON.stringify({ profile: prof, theme, gfx }, null, 2)], { type:"application/json" });
+const blob = new Blob([JSON.stringify({ profile: prof, theme, gfx, memos: getMemos(), capsules: getCapsules() }, null, 2)], { type:"application/json" });
 const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "novi_export.json"; a.click();
 };
 document.querySelectorAll("[data-preset]").forEach(b => b.onclick = () => {
@@ -5222,7 +5703,6 @@ $("chBack").onclick = () => { go("friends"); ftab("msgs"); };
 buildThemeUI();
 Object.keys(WT).forEach(k => { const b = mk("button", "chip", WT[k]); b.type = "button"; b.style.setProperty("--c", "#8B7CFF"); b.onclick = () => wAdd(k); $("wgAdd").appendChild(b); });
 
-/* プロフィール内の「表示 / 編集 / 設定」タブ切替 */
 document.querySelectorAll("#pTabs button").forEach(b => b.onclick = () => {
 switchProfileTab(b.dataset.pt);
 });
