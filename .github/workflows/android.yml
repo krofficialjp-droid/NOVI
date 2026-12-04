@@ -29,6 +29,8 @@ jobs:
         run: npm install -g cordova@12
 
       - name: Create Android App & Apply NOVI Icon
+        env:
+          BUILD_NUM: ${{ github.run_number }}
         run: |
           cordova create novi-app com.krofficialjp.novi NOVI
           cp index.html novi-app/www/index.html
@@ -70,6 +72,10 @@ jobs:
           const cfgPath = "config.xml";
           let xml = fs.readFileSync(cfgPath, "utf8");
 
+          // ビルド回数に応じてバージョンを自動更新 (1.0.BUILD_NUM)
+          const buildNum = process.env.BUILD_NUM || "1";
+          xml = xml.replace(/version="1\.0\.0"/, `version="1.0.${buildNum}"`);
+
           const extraConfig = `
           ${fs.existsSync("novi-icon.png") ? `<icon src="novi-icon.png" />` : ""}
           <allow-intent href="https://*" />
@@ -88,8 +94,8 @@ jobs:
 
           if (!xml.includes("android.permission.CAMERA")) {
             xml = xml.replace("</widget>", extraConfig + "\n</widget>");
-            fs.writeFileSync(cfgPath, xml, "utf8");
           }
+          fs.writeFileSync(cfgPath, xml, "utf8");
 
           const mainActPath = "platforms/android/app/src/main/java/com/krofficialjp/novi/MainActivity.java";
           if (fs.existsSync(mainActPath)) {
