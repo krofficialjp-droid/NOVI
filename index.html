@@ -1805,7 +1805,7 @@ alert("全ユーザーへ運営お知らせを配信しました！");
 loadAdminDashboard();
 }
 
-/* ---------- OAuth（Google / Discord）＆ InAppBrowser + ディープリンク対応 ---------- */
+/* ---------- OAuth（Google / Discord）＆ ディープリンク対応 ---------- */
 const IS_CORDOVA_APP = !!(window.cordova || location.protocol === "file:" || navigator.userAgent.includes("wv"));
 const APP_REDIRECT_URL = "com.krofficialjp.novi://callback";
 let linkedIdentitiesCache = [];
@@ -1816,15 +1816,7 @@ return IS_CORDOVA_APP ? APP_REDIRECT_URL : location.origin;
 
 function openExternalAuthUrl(url){
 if (IS_CORDOVA_APP && window.cordova && cordova.InAppBrowser){
-const ref = cordova.InAppBrowser.open(url, "_blank", "location=yes,clearcache=no,clearsessioncache=no,zoom=no");
-if (ref && ref.addEventListener){
-ref.addEventListener("loadstart", (ev) => {
-if (ev && ev.url && ev.url.startsWith(APP_REDIRECT_URL)){
-window.handleOpenURL(ev.url);
-ref.close();
-}
-});
-}
+cordova.InAppBrowser.open(url, "_system");
 } else {
 window.open(url, "_blank");
 }
