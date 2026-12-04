@@ -81,6 +81,7 @@ jobs:
           <allow-intent href="https://*" />
           <allow-intent href="http://*" />
           <edit-config file="app/src/main/AndroidManifest.xml" mode="merge" target="/manifest" xmlns:android="http://schemas.android.com/apk/res/android">
+            <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
             <uses-permission android:name="android.permission.CAMERA" />
             <uses-permission android:name="android.permission.RECORD_AUDIO" />
             <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
@@ -92,7 +93,7 @@ jobs:
           </edit-config>
           `;
 
-          if (!xml.includes("android.permission.CAMERA")) {
+          if (!xml.includes("android.permission.POST_NOTIFICATIONS")) {
             xml = xml.replace("</widget>", extraConfig + "\n</widget>");
           }
           fs.writeFileSync(cfgPath, xml, "utf8");
@@ -101,15 +102,19 @@ jobs:
           if (fs.existsSync(mainActPath)) {
             let javaCode = fs.readFileSync(mainActPath, "utf8");
             if (!javaCode.includes("onPermissionRequest")) {
-              const permImport = `import android.webkit.PermissionRequest;\nimport android.webkit.WebChromeClient;\nimport android.Manifest;\nimport androidx.core.app.ActivityCompat;\n`;
+              const permImport = `import android.webkit.PermissionRequest;\nimport android.webkit.WebChromeClient;\nimport android.Manifest;\nimport android.os.Build;\nimport androidx.core.app.ActivityCompat;\n`;
               javaCode = javaCode.replace("import android.os.Bundle;", "import android.os.Bundle;\n" + permImport);
 
               const hookCode = `
-                ActivityCompat.requestPermissions(this, new String[]{
+                java.util.List<String> perms = new java.util.ArrayList<>(java.util.Arrays.asList(
                   Manifest.permission.CAMERA,
                   Manifest.permission.RECORD_AUDIO,
                   Manifest.permission.ACCESS_FINE_LOCATION
-                }, 1001);
+                ));
+                if (Build.VERSION.SDK_INT >= 33) {
+                  perms.add("android.permission.POST_NOTIFICATIONS");
+                }
+                ActivityCompat.requestPermissions(this, perms.toArray(new String[0]), 1001);
                 if (appView != null && appView.getView() instanceof android.webkit.WebView) {
                   android.webkit.WebView wv = (android.webkit.WebView) appView.getView();
                   wv.setWebChromeClient(new WebChromeClient() {
