@@ -113,18 +113,19 @@ body.anim-off .orb,body.anim-off .pv .bg,body.anim-off .pv i,body.anim-off .ncar
 @media(prefers-reduced-motion:reduce){.orb,.pv .bg,.pv i,.ncard{animation:none!important}}
 .orbcap{text-align:center;font-size:12px;color:var(--sub);margin-top:12px}
 
-/* ---------- FLOATING FUTURISTIC NAV (5 ITEMS) ---------- */
-nav{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));
+/* ---------- FLOATING FUTURISTIC NAV (6 ITEMS) ---------- */
+nav{position:fixed;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));
 background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
 border:1px solid color-mix(in srgb,var(--accent) 32%,var(--border));
 border-radius:28px;display:flex;justify-content:space-around;align-items:center;
-padding:7px 8px;max-width:532px;margin:0 auto;z-index:20;
+padding:7px 4px;max-width:540px;margin:0 auto;z-index:20;
 box-shadow:0 12px 36px rgba(0,0,0,.55),0 0 24px color-mix(in srgb,var(--glow) 18%,transparent)}
-nav button{flex:1;background:none;border:0;color:var(--sub);font-size:10px;font-weight:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px 4px;border-radius:20px;position:relative;cursor:pointer;transition:all .22s}
-nav button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .22s,filter .22s}
+nav button{flex:1;background:none;border:0;color:var(--sub);font-size:9px;font-weight:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px 2px;border-radius:20px;position:relative;cursor:pointer;transition:all .22s;min-width:0}
+nav button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+nav button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .22s,filter .22s}
 nav button.on{color:var(--text);font-weight:600;background:color-mix(in srgb,var(--accent) 22%,transparent)}
 nav button.on svg{stroke:var(--accent);transform:translateY(-1px);filter:drop-shadow(0 0 8px var(--glow))}
-nav button.on::after{content:"";position:absolute;bottom:3px;width:18px;height:3px;border-radius:99px;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+nav button.on::after{content:"";position:absolute;bottom:3px;width:16px;height:3px;border-radius:99px;background:var(--accent);box-shadow:0 0 8px var(--accent)}
 
 .create{position:fixed;right:18px;bottom:calc(90px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;
 border:1px solid rgba(255,255,255,.22);background:linear-gradient(135deg,var(--btn),color-mix(in srgb,var(--btn) 65%,#000));color:#fff;font-size:26px;
@@ -506,12 +507,11 @@ select.sm{width:auto;margin:0}
 </div>
 </div>
 
-<!-- 便利ツール（逆算アラーム / タイムカプセル / 動物と話す / 📒 メモ帳＆カレンダー） -->
+<!-- 便利ツール（逆算アラーム / タイムカプセル / 動物と話す） -->
 <div class="view hidden" id="v-tools">
 <div class="tabs" id="toolTabs">
 <button type="button" data-tt="alarm" class="on">🚃 逆算アラーム</button>
 <button type="button" data-tt="capsule" id="tabCapsuleBtn">⏳ カプセル<span id="capUnreadBadge" class="cap-unread-pill hidden">0</span></button>
-<button type="button" data-tt="memo">📒 メモ帳</button>
 <button type="button" data-tt="animal">🐾 動物と話す</button>
 </div>
 
@@ -562,29 +562,7 @@ select.sm{width:auto;margin:0}
 <div class="sec"><h2>アプリ内のタイムカプセル一覧</h2><div class="card" id="capList"></div></div>
 </div>
 
-<!-- ③ メモ帳 ＆ カレンダー（Craft統合機能） -->
-<div id="tt-memo" class="hidden">
-<div class="sec">
-<h2><span>📒 個人メモ帳</span><button id="btnNewMemo" class="refresh" type="button">＋ 新しいメモ</button></h2>
-<div class="card" id="memoListBox"></div>
-</div>
-<div class="sec">
-<h2>
-<button id="calPrevBtn" class="refresh" type="button">‹ 前月</button>
-<span id="calMonthLabel">📅 カレンダー</span>
-<button id="calNextBtn" class="refresh" type="button">翌月 ›</button>
-</h2>
-<div class="card">
-<div class="cal-grid" style="text-align:center;font-size:11px;color:var(--sub);margin-top:0">
-<div style="color:#f87171">日</div><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div style="color:#60a5fa">土</div>
-</div>
-<div class="cal-grid" id="calDaysGrid"></div>
-<div id="calSelectedBox" class="note" style="margin-top:10px">日付をタップすると、その日のメモが見られます（●はメモのある日）</div>
-</div>
-</div>
-</div>
-
-<!-- ④ 動物と話せる機能 -->
+<!-- ③ 動物と話せる機能 -->
 <div id="tt-animal" class="hidden">
 <div class="sec"><h2>🐾 動物と話せる機能（鳴き声翻訳＆再生）</h2><div class="card">
 <div class="note">動物に伝えたい言葉を入力すると、選んだ動物の鳴き声に翻訳して音で伝えます。自分の音声ファイル（MP3/WAVなど）をセットするとさらにリアルになります。</div>
@@ -614,6 +592,28 @@ select.sm{width:auto;margin:0}
 <button id="anReplayBtn" class="del" type="button" style="margin-top:10px">🔁 もういちど鳴き声を再生</button>
 </div>
 </div></div>
+</div>
+</div>
+
+<!-- メモ帳 ＆ カレンダー（下部バー独立タブ） -->
+<div class="view hidden" id="v-memo">
+<div class="sec">
+<h2><span>📒 個人メモ帳</span><button id="btnNewMemo" class="refresh" type="button">＋ 新しいメモ</button></h2>
+<div class="card" id="memoListBox"></div>
+</div>
+<div class="sec">
+<h2>
+<button id="calPrevBtn" class="refresh" type="button">‹ 前月</button>
+<span id="calMonthLabel">📅 カレンダー</span>
+<button id="calNextBtn" class="refresh" type="button">翌月 ›</button>
+</h2>
+<div class="card">
+<div class="cal-grid" style="text-align:center;font-size:11px;color:var(--sub);margin-top:0">
+<div style="color:#f87171">日</div><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div style="color:#60a5fa">土</div>
+</div>
+<div class="cal-grid" id="calDaysGrid"></div>
+<div id="calSelectedBox" class="note" style="margin-top:10px">日付をタップすると、その日のメモが見られます（●はメモのある日）</div>
+</div>
 </div>
 </div>
 
@@ -1357,7 +1357,7 @@ pad.appendChild(b);
 });
 })();
 
-/* ---------- メモ帳 ＆ カレンダー（Craft統合機能） ---------- */
+/* ---------- メモ帳 ＆ カレンダー（下部バー独立タブ） ---------- */
 let calCursor = { y: new Date().getFullYear(), m: new Date().getMonth() };
 let calSelectedKey = null;
 let editingMemoId = null;
@@ -1412,7 +1412,6 @@ bt.append(ed, dl); row.appendChild(bt); box.appendChild(row);
 });
 }
 
-// カレンダー描画
 const grid = $("calDaysGrid"), lbl = $("calMonthLabel");
 if (!grid || !lbl) return;
 const { y, m } = calCursor;
@@ -1806,13 +1805,29 @@ alert("全ユーザーへ運営お知らせを配信しました！");
 loadAdminDashboard();
 }
 
-/* ---------- OAuth（Google / Discord）＆ Cordova ディープリンク対応 ---------- */
+/* ---------- OAuth（Google / Discord）＆ InAppBrowser + ディープリンク対応 ---------- */
 const IS_CORDOVA_APP = !!(window.cordova || location.protocol === "file:" || navigator.userAgent.includes("wv"));
 const APP_REDIRECT_URL = "com.krofficialjp.novi://callback";
 let linkedIdentitiesCache = [];
 
 function getOAuthRedirectUrl(){
 return IS_CORDOVA_APP ? APP_REDIRECT_URL : location.origin;
+}
+
+function openExternalAuthUrl(url){
+if (IS_CORDOVA_APP && window.cordova && cordova.InAppBrowser){
+const ref = cordova.InAppBrowser.open(url, "_blank", "location=yes,clearcache=no,clearsessioncache=no,zoom=no");
+if (ref && ref.addEventListener){
+ref.addEventListener("loadstart", (ev) => {
+if (ev && ev.url && ev.url.startsWith(APP_REDIRECT_URL)){
+window.handleOpenURL(ev.url);
+ref.close();
+}
+});
+}
+} else {
+window.open(url, "_blank");
+}
 }
 
 window.handleOpenURL = function(url){
@@ -1828,16 +1843,22 @@ handleSession(data.session);
 return;
 }
 }
-if (u.hash && u.hash.includes("access_token=")){
-const params = new URLSearchParams(u.hash.replace(/^#/, ""));
+const hashStr = (u.hash || "").replace(/^#/, "");
+if (hashStr){
+const params = new URLSearchParams(hashStr);
 const access_token = params.get("access_token");
 const refresh_token = params.get("refresh_token");
 if (access_token && refresh_token){
 const { data, error } = await sb.auth.setSession({ access_token, refresh_token });
 if (!error && data && data.session){
 handleSession(data.session);
+return;
 }
 }
+}
+const { data: cur } = await sb.auth.getSession();
+if (cur && cur.session){
+handleSession(cur.session);
 }
 }catch(e){
 console.warn("OAuth callback error:", e);
@@ -1958,8 +1979,7 @@ setLinkMsg("連携できませんでした：" + msg, true);
 return;
 }
 if (data && data.url){
-if (IS_CORDOVA_APP) window.open(data.url, "_system");
-else location.href = data.url;
+openExternalAuthUrl(data.url);
 }
 }
 
@@ -1982,8 +2002,8 @@ alert("連携ログインに失敗しました：" + error.message);
 }
 return;
 }
-if (IS_CORDOVA_APP && data && data.url){
-window.open(data.url, "_system");
+if (data && data.url){
+openExternalAuthUrl(data.url);
 }
 }
 
@@ -2144,7 +2164,7 @@ alert("アカウントを完全に削除しました。");
 /* ---------- 多言語UI辞書 ---------- */
 const I18N = {
 ja:{
-home:"ホーム",mood:"ムード",moment:"モーメント",tools:"便利",alerts:"通知",profile:"プロフィール",friends:"友だち",search:"検索",
+home:"ホーム",mood:"ムード",moment:"モーメント",tools:"便利",memo:"メモ帳",alerts:"通知",profile:"プロフィール",friends:"友だち",search:"検索",
 global_mood:"世界のムード",your_mood:"今のムードを投稿",my_mood:"あなたのムード",nearby_moments:"近くのモーメント",
 post_btn:"投稿する",save_btn:"保存",logout_btn:"ログアウト",loading:"読み込み中...",reload:"更新",search_btn:"探す",
 create_btn:"＋ ムードやモーメントを作る",public_moods:"みんなのムード（匿名）",mood_history:"ムード履歴",
@@ -2156,7 +2176,7 @@ pt_show:"表示",pt_edit:"編集",pt_gfx:"グラフィック",pt_theme:"テー�
 m_happy:"うれしい",m_sad:"かなしい",m_angry:"いかり",m_calm:"おだやか",m_excited:"わくわく",m_confused:"もやもや",m_empty:"からっぽ"
 },
 ko:{
-home:"홈",mood:"무드",moment:"모멘트",tools:"도구",alerts:"알림",profile:"프로필",friends:"친구",search:"검색",
+home:"홈",mood:"무드",moment:"모멘트",tools:"도구",memo:"메모",alerts:"알림",profile:"프로필",friends:"친구",search:"검색",
 global_mood:"세계의 무드",your_mood:"지금 무드 올리기",my_mood:"나의 무드",nearby_moments:"주변 모멘트",
 post_btn:"게시하기",save_btn:"저장",logout_btn:"로그아웃",loading:"불러오는 중...",reload:"새로고침",search_btn:"검색",
 create_btn:"＋ 무드나 모멘트 만들기",public_moods:"모두의 무드 (익명)",mood_history:"무드 기록",
@@ -2168,7 +2188,7 @@ pt_show:"보기",pt_edit:"편집",pt_gfx:"그래픽",pt_theme:"테마",pt_sec:"�
 m_happy:"기쁨",m_sad:"슬픔",m_angry:"화남",m_calm:"평온",m_excited:"설렘",m_confused:"복잡미묘",m_empty:"공허함"
 },
 en:{
-home:"Home",mood:"Mood",moment:"Moment",tools:"Tools",alerts:"Alerts",profile:"Profile",friends:"Friends",search:"Search",
+home:"Home",mood:"Mood",moment:"Moment",tools:"Tools",memo:"Memo",alerts:"Alerts",profile:"Profile",friends:"Friends",search:"Search",
 global_mood:"Global Mood",your_mood:"Post Your Mood",my_mood:"Your Mood",nearby_moments:"Nearby Moments",
 post_btn:"Post",save_btn:"Save",logout_btn:"Log Out",loading:"Loading...",reload:"Refresh",search_btn:"Search",
 create_btn:"+ Create Mood or Moment",public_moods:"Public Moods (Anonymous)",mood_history:"Mood History",
@@ -2204,10 +2224,11 @@ if (typeof buildMcRows === "function"){ buildMcRows(); syncMcRows(); }
 renderBottomNav();
 }
 
-/* ---------- 下部ナビゲーション（5つに統合） ---------- */
+/* ---------- 下部ナビゲーション（6項目：メモ帳を追加） ---------- */
 const NAV_ITEMS = [
 { id:"home", key:"home", svg:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>' },
 { id:"tools", key:"tools", svg:'<path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/>' },
+{ id:"memo", key:"memo", svg:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>' },
 { id:"friends", key:"friends", svg:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>' },
 { id:"alerts", key:"alerts", svg:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>' },
 { id:"profile", key:"profile", svg:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>' }
@@ -2219,7 +2240,7 @@ const d = I18N[gfx.lang] || I18N.ja;
 NAV_ITEMS.forEach(item => {
 const btn = document.createElement("button"); btn.type = "button"; btn.dataset.go = item.id;
 if (curView === item.id) btn.classList.add("on");
-const label = item.id === "friends" ? "友だち/検索" : (d[item.key] || item.id);
+const label = item.id === "friends" ? "友だち" : (d[item.key] || item.id);
 btn.innerHTML = `<svg viewBox="0 0 24 24">${item.svg}</svg><span>${label}</span>`;
 if (item.id === "alerts") btn.appendChild(mk("span", "ubadge hidden", "0"));
 if (item.id === "friends") btn.appendChild(mk("span", "mbadge hidden", "0"));
@@ -2599,7 +2620,8 @@ document.querySelector("main").scrollTop = 0;
 if (view === "friends") ftab("friends");
 if (view === "alerts"){ loadNotifs(); loadPrefs(); }
 if (view === "home"){ loadGlobal(); loadMine(); loadHomeFeed(); loadMoments(false); }
-if (view === "tools"){ checkDueCapsulesAndNotify(); renderCapsules(); renderMemosAndCalendar(); }
+if (view === "tools"){ checkDueCapsulesAndNotify(); renderCapsules(); }
+if (view === "memo"){ renderMemosAndCalendar(); }
 }
 function errText(e){
 const t = (e && e.message || "").toLowerCase();
@@ -4940,7 +4962,7 @@ await call("mark_notifications_read", { p_id: n.id });
 if (n.fromCapsule){
 go("tools");
 document.querySelectorAll("#toolTabs button").forEach(b => b.classList.toggle("on", b.dataset.tt === "capsule"));
-["alarm", "capsule", "memo", "animal"].forEach(name => $("tt-" + name).classList.toggle("hidden", name !== "capsule"));
+["alarm", "capsule", "animal"].forEach(name => $("tt-" + name).classList.toggle("hidden", name !== "capsule"));
 renderCapsules();
 }
 else if (n.kind === "friend_request"){ go("friends"); ftab("reqs"); }
@@ -5433,9 +5455,8 @@ if ($("ftFindQuery")) $("ftFindQuery").addEventListener("keydown", e => { if (e.
 document.querySelectorAll("#toolTabs button").forEach(b => b.onclick = () => {
 const k = b.dataset.tt;
 document.querySelectorAll("#toolTabs button").forEach(x => x.classList.toggle("on", x === b));
-["alarm", "capsule", "memo", "animal"].forEach(name => $("tt-" + name).classList.toggle("hidden", name !== k));
+["alarm", "capsule", "animal"].forEach(name => $("tt-" + name).classList.toggle("hidden", name !== k));
 if (k === "capsule") renderCapsules();
-if (k === "memo") renderMemosAndCalendar();
 });
 $("alSetBtn").onclick = setReverseAlarm;
 $("alStopBtn").onclick = stopReverseAlarm;
