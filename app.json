@@ -3,10 +3,20 @@
     "name": "NOVI",
     "slug": "novi-08",
     "owner": "novi-08",
-    "version": "1.0.0",
+    "version": "1.0.2",
     "orientation": "portrait",
+    "icon": "./file_0000000083508209a1ec3fd10eae4f60.png",
+    "splash": {
+      "image": "./file_0000000083508209a1ec3fd10eae4f60.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#08090D"
+    },
     "android": {
       "package": "com.krofficialjp.novi",
+      "adaptiveIcon": {
+        "foregroundImage": "./file_0000000083508209a1ec3fd10eae4f60.png",
+        "backgroundColor": "#08090D"
+      },
       "permissions": [
         "CAMERA",
         "RECORD_AUDIO",
