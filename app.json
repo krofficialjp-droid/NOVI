@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "NOVI",
+    "slug": "novi",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "android": {
+      "package": "com.krofficialjp.novi",
+      "permissions": [
+        "CAMERA",
+        "RECORD_AUDIO",
+        "MODIFY_AUDIO_SETTINGS",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "POST_NOTIFICATIONS"
+      ]
+    },
+    "extra": {
+      "eas": {
+        "projectId": ""
+      }
+    }
+  }
+}
