@@ -160,7 +160,6 @@ border:1px solid color-mix(in srgb,var(--accent) 32%,var(--border));
 border-radius:28px;display:flex;justify-content:space-around;align-items:center;
 padding:7px 4px;max-width:540px;margin:0 auto;z-index:20;
 box-shadow:0 12px 36px rgba(0,0,0,.55),0 0 24px color-mix(in srgb,var(--glow) 18%,transparent)}
-body.in-chat nav{display:none!important}
 nav button{flex:1;background:none;border:0;color:var(--sub);font-size:9px;font-weight:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px 2px;border-radius:20px;position:relative;cursor:pointer;transition:all .22s;min-width:0}
 nav button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 nav button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .22s,filter .22s}
@@ -257,49 +256,6 @@ select.sm{width:auto;margin:0}
 .chat-peer-name{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chat-peer-sub{font-size:11px;color:var(--sub);display:flex;align-items:center;gap:5px}
 .chatbox{display:flex;flex-direction:column;gap:10px;height:52dvh;overflow-y:auto;padding:8px 4px;-webkit-overflow-scrolling:touch}
-body.in-chat .top,
-body.in-chat nav,
-body.in-chat .create{display:none!important}
-body.in-chat main{
-padding:10px 14px calc(10px + var(--kb-offset,0px))!important;
-overflow:hidden!important;
-display:flex;
-flex-direction:column;
-}
-#v-chat{
-display:flex;
-flex-direction:column;
-flex:1;
-min-height:0;
-}
-#v-chat .sec{
-display:flex;
-flex-direction:column;
-flex:1;
-min-height:0;
-margin-bottom:0;
-}
-#v-chat .chat-hdr{
-flex:none;
-margin-bottom:8px;
-padding:8px 12px;
-border-radius:16px;
-}
-#v-chat > .sec > .card{
-flex:1;
-min-height:0;
-display:flex;
-flex-direction:column;
-padding:10px 12px;
-border-radius:20px;
-}
-#v-chat .chatbox{
-flex:1;
-min-height:0;
-height:auto!important;
-max-height:none!important;
-padding:6px 4px 10px;
-}
 .msg-row{display:flex;align-items:flex-end;gap:8px;max-width:88%;position:relative;touch-action:pan-y;transition:transform .15s ease-out;user-select:none}
 .msg-row.me{align-self:flex-end;flex-direction:row-reverse}
 .msg-row.them{align-self:flex-start}
@@ -322,48 +278,6 @@ padding:6px 4px 10px;
 .msg-row.me .msg-meta{text-align:right}
 .swipe-hint{position:absolute;left:-28px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--accent);opacity:0;transition:opacity .15s;pointer-events:none}
 .chatin{display:flex;gap:6px;align-items:flex-end;margin-top:8px}
-#v-chat .chatin{
-position:static!important;
-flex:none;
-display:flex;
-align-items:center;
-gap:8px;
-margin-top:8px;
-padding:6px 8px;
-border-radius:22px;
-background:transparent;
-border:0;
-box-shadow:none;
-}
-#v-chat .chatin .ico{
-width:36px;
-height:36px;
-min-width:36px;
-border-radius:50%;
-font-size:15px;
-}
-#v-chat .chatin textarea{
-flex:1;
-min-width:0;
-height:40px;
-min-height:40px;
-max-height:96px;
-margin:0;
-padding:9px 14px;
-border-radius:20px;
-line-height:1.35;
-resize:none;
-}
-#v-chat .chatin #chSend{
-width:auto;
-min-width:58px;
-height:40px;
-margin:0;
-padding:0 16px;
-border-radius:20px;
-flex:none;
-white-space:nowrap;
-}
 .reply-bar{display:flex;align-items:center;justify-content:space-between;background:color-mix(in srgb,var(--accent) 16%,var(--bg));border-left:3px solid var(--accent);padding:6px 10px;border-radius:8px;margin-top:8px;font-size:12px}
 
 /* ---------- CALL OVERLAY ---------- */
@@ -477,6 +391,101 @@ white-space:nowrap;
 .chk-item.done span{text-decoration:line-through;opacity:.55}
 @keyframes popOpen{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
 .cap-opened-box{margin-top:8px;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--accent);font-size:13px;white-space:pre-wrap;animation:popOpen .28s ease}
+
+/* ---------- FINAL CHAT & IN-CHAT OVERRIDES ---------- */
+body.in-chat .top,
+body.in-chat nav,
+body.in-chat .create{display:none!important}
+body.in-chat main{
+padding:10px 12px calc(10px + var(--kb-offset,0px))!important;
+overflow:hidden!important;
+display:flex!important;
+flex-direction:column!important;
+}
+#v-chat{
+display:flex!important;
+flex-direction:column!important;
+flex:1 1 auto!important;
+min-height:0!important;
+}
+#v-chat > .sec{
+display:flex!important;
+flex-direction:column!important;
+flex:1 1 auto!important;
+min-height:0!important;
+margin-bottom:0!important;
+}
+#v-chat .chat-hdr{
+flex:0 0 auto!important;
+margin-bottom:8px!important;
+padding:8px 10px!important;
+border-radius:16px!important;
+}
+#v-chat > .sec > .card{
+flex:1 1 auto!important;
+min-height:0!important;
+display:flex!important;
+flex-direction:column!important;
+padding:10px!important;
+border-radius:20px!important;
+}
+#v-chat .chatbox{
+flex:1 1 auto!important;
+min-height:0!important;
+height:auto!important;
+max-height:none!important;
+padding:6px 4px 10px!important;
+}
+#v-chat .chatin{
+position:static!important;
+flex:0 0 auto!important;
+display:flex!important;
+flex-direction:row!important;
+align-items:center!important;
+gap:6px!important;
+margin-top:8px!important;
+padding:4px 0 0!important;
+background:transparent!important;
+border:0!important;
+box-shadow:none!important;
+width:100%!important;
+}
+#v-chat .chatin .ico{
+width:34px!important;
+height:34px!important;
+min-width:34px!important;
+border-radius:50%!important;
+font-size:14px!important;
+padding:0!important;
+}
+#v-chat .chatin textarea{
+flex:1 1 auto!important;
+width:auto!important;
+min-width:0!important;
+height:38px!important;
+min-height:38px!important;
+max-height:38px!important;
+margin:0!important;
+padding:9px 12px!important;
+border-radius:999px!important;
+font-size:13px!important;
+line-height:20px!important;
+resize:none!important;
+overflow-x:auto!important;
+overflow-y:hidden!important;
+white-space:nowrap!important;
+}
+#v-chat .chatin #chSend{
+width:auto!important;
+min-width:52px!important;
+height:38px!important;
+margin:0!important;
+padding:0 12px!important;
+border-radius:999px!important;
+font-size:12px!important;
+flex:0 0 auto!important;
+white-space:nowrap!important;
+}
 </style>
 </head>
 <body>
@@ -1441,6 +1450,7 @@ white-space:nowrap;
 <div class="note" style="margin-top:12px" id="grpMemLabel">参加する友だちを選択</div>
 <div id="grpMemberList" style="max-height:160px;overflow-y:auto;margin-top:6px"></div>
 <button id="grpSaveBtn" class="primary" type="button">作成する</button>
+<button id="grpLeaveBtn" class="logout hidden" type="button" style="color:var(--danger);border-color:var(--danger)">グループを退会する</button>
 <button id="grpCloseBtn" class="logout" type="button">キャンセル</button>
 </div></div>
 
@@ -1519,20 +1529,27 @@ const SUPABASE_URL = "https://wnfcdvcxmcknngszqgby.supabase.co";
 const SUPABASE_KEY = "sb_publishable_lwUdAZRr69ZFUQxPVPVGgA_l9Z9eSLL";
 const ADMIN_EMAIL = "kr.official.jp@gmail.com";
 
-/* ---------- アプリ内アップデート検知（APK再インストール不要で最新表示へ誘導） ---------- */
-const APP_VERSION = "2.2.0";
+/* ---------- アプリ内アップデート検知 ---------- */
+const APP_VERSION = "2.2.1";
 const VERSION_CHECK_URL = "https://novi-lyart-psi.vercel.app/version.json";
 let dismissedUpdateVersion = "";
 
 async function applyAppUpdate(){
+const banner = document.getElementById("noviUpdateBanner");
+const nowBtn = document.getElementById("noviUpdateNowBtn");
+if (nowBtn){
+nowBtn.disabled = true;
+nowBtn.textContent = "更新中...";
+}
 try{
 if ("caches" in window){
 const keys = await caches.keys();
 await Promise.all(keys.map(k => caches.delete(k)));
 }
 }catch(_){}
+if (banner) banner.classList.add("hidden");
 const baseUrl = location.href.split("#")[0].split("?")[0];
-location.replace(baseUrl + "?v=" + Date.now());
+location.replace(`${baseUrl}?v=${Date.now()}`);
 }
 
 async function checkRemoteAppVersion(){
@@ -2148,17 +2165,56 @@ row.appendChild(bt); uBox.appendChild(row);
 });
 }
 
+function renderAdminSimpleList(boxId, items, formatter, emptyText){
+const box = $(boxId); if (!box) return; box.textContent = "";
+if (!Array.isArray(items) || !items.length){
+box.appendChild(mk("div", "note", emptyText || "データはありません。"));
+return;
+}
+items.forEach(item => {
+const row = mk("div", "wrow");
+row.appendChild(mk("div", "", formatter(item)));
+box.appendChild(row);
+});
+}
+
 async function loadAdminDashboard(){
-if (!isAdminUser() || !sb) return;
+const msgEl = $("admMsg");
+if (!sb){
+if (msgEl){ msgEl.textContent = "通信クライアントが未初期化です。"; msgEl.className = "msg err"; }
+return;
+}
+if (!isAdminUser()){
+if (msgEl){ msgEl.textContent = "管理者アカウント（kr.official.jp@gmail.com）でログインしてください。"; msgEl.className = "msg err"; }
+return;
+}
+if (msgEl){ msgEl.textContent = "読み込み中..."; msgEl.className = "msg"; }
+
 const q = ($("admSearchIn") ? $("admSearchIn").value : "").trim();
 const { data, error } = await sb.rpc("admin_get_dashboard", { p_search: q || null });
-if (error || !data) return;
+if (error || !data){
+if (msgEl){
+msgEl.textContent = "取得エラー：" + (error ? error.message : "データが返りませんでした");
+msgEl.className = "msg err";
+}
+["admUserList", "admReportList", "admMoodList", "admMomentList", "admLogList"].forEach(id => {
+const el = $(id);
+if (el && el.textContent.includes("読み込み中")) el.textContent = "取得できませんでした。";
+});
+return;
+}
+
+if (msgEl){ msgEl.textContent = "最新データに更新しました。"; msgEl.className = "msg ok"; }
 lastAdminData = data;
 const reports = Array.isArray(data.reports) ? data.reports : [];
 $("admTotalUsers").textContent = Number(data.total_users || 0);
 $("admOnlineUsers").textContent = Number(data.online_users || 0);
 $("admBannedUsers").textContent = `${Number(data.banned_users || 0)} / ${reports.length}`;
 renderAdminUsersList(data.users);
+renderAdminSimpleList("admReportList", reports, r => `[${r.target_type || "通報"}] ${r.reason || ""} ${r.detail ? "：" + r.detail : ""}`, "通報はありません。");
+renderAdminSimpleList("admMoodList", data.moods, m => `${moodLabel(m.mood)}：${m.content || "（なし）"}`, "最新ムードはありません。");
+renderAdminSimpleList("admMomentList", data.moments, mo => `${(mo.content || "").replace(/\[NOVI_VIDEO\]:\S+/g, "[動画]")}`, "最新モーメントはありません。");
+renderAdminSimpleList("admLogList", data.logs, l => `${l.action || "操作"}：${l.target_id || ""}`, "運営ログはありません。");
 }
 
 async function sendAdminBroadcast(){
@@ -3838,7 +3894,7 @@ if (!outs.length) empty(bo, "送った申請はありません。");
 outs.forEach(x => bo.appendChild(personRow(x, [["取り消し", async () => { await call("cancel_friend_request", { p_id: x.id }); loadReqs(); }]])));
 }
 
-/* ---------- グループ作成・設定モーダル ---------- */
+/* ---------- グループ作成・設定・退会モーダル ---------- */
 let grpEditMode = null, grpIconMode = "badge", grpSelIconVal = "BADGE:g_cosmos", grpMonoGradIdx = 0;
 
 function renderGrpIconPreview(){
@@ -3851,6 +3907,7 @@ grpEditMode = existingGrp || null;
 grpSelIconVal = existingGrp ? (existingGrp.iconVal || "BADGE:g_cosmos") : "BADGE:g_cosmos";
 $("grpModalTitle").textContent = existingGrp ? "グループ設定" : "新規グループ作成";
 $("grpSaveBtn").textContent = existingGrp ? "変更を保存" : "グループを作成";
+if ($("grpLeaveBtn")) $("grpLeaveBtn").classList.toggle("hidden", !existingGrp);
 $("grpNameIn").value = existingGrp ? existingGrp.name : "";
 renderGrpIconPreview();
 
@@ -3892,6 +3949,24 @@ row.innerHTML = `<span>${f.username} (@${f.novi_id})</span><input type="checkbox
 ml.appendChild(row);
 });
 $("grpModal").classList.remove("hidden");
+}
+
+async function leaveCurrentGroup(){
+if (!grpEditMode || !grpEditMode.id) return;
+if (!confirm("このグループから退会しますか？")) return;
+const { error } = await sb
+.from("group_members")
+.delete()
+.eq("group_id", grpEditMode.id)
+.eq("user_id", me);
+if (error){
+alert("退会できませんでした：" + error.message);
+return;
+}
+$("grpModal").classList.add("hidden");
+go("friends");
+ftab("msgs");
+loadConvs();
 }
 
 async function uploadGroupIconPhoto(file){
@@ -4029,6 +4104,10 @@ let callChannel = null, pc = null, callInterval = null, callSeconds = 0, callStr
 let isMuted = false, isCamOn = false, isScreenSharing = false, activeCallTarget = null, pendingOffer = null;
 const ICE_SERVERS = { iceServers: [{ urls: "stun:stun.l.google.com:19302" }] };
 
+function setCallErr(msg){
+const el = $("callErrNote");
+if (el) el.textContent = msg || "";
+}
 function initCallSignaling(){
 if (!sb || !me) return;
 if (callChannel) sb.removeChannel(callChannel);
@@ -4038,6 +4117,7 @@ if (!payload || payload.to !== me) return;
 if (payload.type === "offer"){
 activeCallTarget = payload.from; pendingOffer = payload;
 $("incCallerName").textContent = payload.callerName || "友だち";
+$("incCallType").textContent = payload.isVideo ? "ビデオ通話の着信があります" : "音声通話の着信があります";
 $("incomingCallModal").classList.remove("hidden");
 } else if (payload.type === "answer" && pc){ await pc.setRemoteDescription(new RTCSessionDescription(payload.sdp)); startCallTimer(); }
 else if (payload.type === "ice" && pc && payload.candidate){ try{ await pc.addIceCandidate(new RTCIceCandidate(payload.candidate)); }catch(_){} }
@@ -4046,6 +4126,7 @@ else if (payload.type === "hangup"){ $("incomingCallModal").classList.add("hidde
 }
 function sendSignal(data){ if (callChannel && activeCallTarget) callChannel.send({ type: "broadcast", event: "signal", payload: Object.assign({ from: me, to: activeCallTarget }, data) }); }
 async function setupMediaAndPeer(isVideo){
+setCallErr("");
 try{
 callStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: isVideo });
 if (isVideo){ const lv = $("callLocalVid"); lv.srcObject = callStream; lv.classList.remove("hidden"); }
@@ -4054,7 +4135,10 @@ callStream.getTracks().forEach(track => pc.addTrack(track, callStream));
 pc.onicecandidate = e => { if (e.candidate) sendSignal({ type: "ice", candidate: e.candidate }); };
 pc.ontrack = e => { if (isVideo){ const rv = $("callRemoteVid"); rv.srcObject = e.streams[0]; rv.classList.remove("hidden"); } else $("callRemoteAudio").srcObject = e.streams[0]; };
 return true;
-}catch(_){ return false; }
+}catch(e){
+setCallErr("マイクまたはカメラの権限・接続を確認してください：" + (e && e.message ? e.message : "利用できません"));
+return false;
+}
 }
 async function toggleCallScreenShare(){
 if (!pc || !callStream || !navigator.mediaDevices.getDisplayMedia) return;
@@ -4068,19 +4152,28 @@ callInterval = setInterval(() => { callSeconds++; $("callTimer").textContent = `
 }
 async function startCall(isVideo){
 activeCallTarget = chat.peerId; if (!activeCallTarget) return alert("通話相手を選択してください。");
-$("callPeerName").textContent = chat.name; $("callOverlay").classList.remove("hidden");
+$("callTypeBadge").textContent = isVideo ? "ビデオ通話" : "音声通話";
+$("callPeerName").textContent = chat.name; $("callTimer").textContent = "呼び出し中...";
+$("callOverlay").classList.remove("hidden");
 if (await setupMediaAndPeer(isVideo)){ const offer = await pc.createOffer(); await pc.setLocalDescription(offer); sendSignal({ type: "offer", sdp: offer, isVideo, callerName: prof.username }); }
 }
 async function acceptIncomingCall(){
 $("incomingCallModal").classList.add("hidden"); if (!pendingOffer) return;
+const isVideo = !!pendingOffer.isVideo;
+$("callTypeBadge").textContent = isVideo ? "ビデオ通話" : "音声通話";
+$("callPeerName").textContent = pendingOffer.callerName || "友だち"; $("callTimer").textContent = "接続中...";
 $("callOverlay").classList.remove("hidden");
-if (await setupMediaAndPeer(!!pendingOffer.isVideo)){ await pc.setRemoteDescription(new RTCSessionDescription(pendingOffer.sdp)); const ans = await pc.createAnswer(); await pc.setLocalDescription(ans); sendSignal({ type: "answer", sdp: ans }); startCallTimer(); }
+if (await setupMediaAndPeer(isVideo)){ await pc.setRemoteDescription(new RTCSessionDescription(pendingOffer.sdp)); const ans = await pc.createAnswer(); await pc.setLocalDescription(ans); sendSignal({ type: "answer", sdp: ans }); startCallTimer(); }
 pendingOffer = null;
 }
 function cleanupCallUI(msg){
 if (callInterval){ clearInterval(callInterval); callInterval = null; }
 if (callStream){ callStream.getTracks().forEach(t => t.stop()); callStream = null; }
+if (screenStream){ screenStream.getTracks().forEach(t => t.stop()); screenStream = null; }
 if (pc){ pc.close(); pc = null; }
+if ($("callLocalVid")) $("callLocalVid").classList.add("hidden");
+if ($("callRemoteVid")) $("callRemoteVid").classList.add("hidden");
+setCallErr("");
 $("callOverlay").classList.add("hidden"); if (msg) alert(msg);
 }
 async function endCall(){ sendSignal({ type: "hangup" }); cleanupCallUI(); }
@@ -4453,7 +4546,9 @@ $("grpNewBtn").onclick = () => openGroupModal(null);
 $("grpPhotoBtn").onclick = () => $("grpPhotoIn").click();
 $("grpPhotoIn").onchange = e => { uploadGroupIconPhoto(e.target.files[0]); e.target.value = ""; };
 $("chGrpSet").onclick = () => { if (chat.isGroup && chat.groupObj) openGroupModal(chat.groupObj); };
-$("grpSaveBtn").onclick = saveGroupModal; $("grpCloseBtn").onclick = () => $("grpModal").classList.add("hidden");
+$("grpSaveBtn").onclick = saveGroupModal;
+if ($("grpLeaveBtn")) $("grpLeaveBtn").onclick = leaveCurrentGroup;
+$("grpCloseBtn").onclick = () => $("grpModal").classList.add("hidden");
 $("chReplyCancel").onclick = () => setReply(null);
 $("chImgBtn").onclick = () => $("chImgFile").click(); $("chVidBtn").onclick = () => $("chVidFile").click();
 if ($("chVoiceBtn")) $("chVoiceBtn").onclick = startVoiceRecord;
