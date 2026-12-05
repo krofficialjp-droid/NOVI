@@ -1,12 +1,44 @@
-import React from "react";
-import { StyleSheet, Text, View } from "react-native";
+import React, { useRef, useState } from "react";
+import { StyleSheet, View, Text, TouchableOpacity } from "react-native";
 import { StatusBar } from "expo-status-bar";
+import { WebView } from "react-native-webview";
+
+const NOVI_URL = "https://novi-social.vercel.app/";
 
 export default function App() {
+  const webViewRef = useRef(null);
+  const [hasError, setHasError] = useState(false);
+
   return (
     <View style={styles.container}>
       <StatusBar style="light" />
-      <Text style={styles.text}>NOVI 起動テストOK</Text>
+      {hasError ? (
+        <View style={styles.errorBox}>
+          <Text style={styles.errorText}>読み込みエラーが発生しました</Text>
+          <TouchableOpacity
+            style={styles.retryBtn}
+            onPress={() => {
+              setHasError(false);
+              webViewRef.current?.reload();
+            }}
+          >
+            <Text style={styles.retryText}>再読み込み</Text>
+          </TouchableOpacity>
+        </View>
+      ) : (
+        <WebView
+          ref={webViewRef}
+          source={{ uri: NOVI_URL }}
+          style={styles.webview}
+          javaScriptEnabled={true}
+          domStorageEnabled={true}
+          startInLoadingState={true}
+          mediaPlaybackRequiresUserAction={false}
+          allowsInlineMediaPlayback={true}
+          onError={() => setHasError(true)}
+          onHttpError={() => setHasError(true)}
+        />
+      )}
     </View>
   );
 }
@@ -15,12 +47,31 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#08090D",
+  },
+  webview: {
+    flex: 1,
+    backgroundColor: "#08090D",
+  },
+  errorBox: {
+    flex: 1,
+    backgroundColor: "#08090D",
     alignItems: "center",
     justifyContent: "center",
+    padding: 24,
   },
-  text: {
+  errorText: {
     color: "#FFFFFF",
-    fontSize: 20,
+    fontSize: 16,
+    marginBottom: 16,
+  },
+  retryBtn: {
+    backgroundColor: "#3B82F6",
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+    borderRadius: 8,
+  },
+  retryText: {
+    color: "#FFFFFF",
     fontWeight: "bold",
   },
 });
