@@ -2,6 +2,7 @@
   "expo": {
     "name": "NOVI",
     "slug": "novi",
+    "owner": "novi-08",
     "version": "1.0.0",
     "orientation": "portrait",
     "android": {
