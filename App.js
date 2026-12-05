@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { BackHandler, SafeAreaView, StyleSheet } from "react-native";
+import { BackHandler, StyleSheet, View } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { WebView } from "react-native-webview";
 
@@ -21,7 +21,7 @@ export default function App() {
   }, [canGoBack]);
 
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={styles.container}>
       <StatusBar style="light" />
       <WebView
         ref={webViewRef}
@@ -33,7 +33,7 @@ export default function App() {
         allowsInlineMediaPlayback={true}
         onNavigationStateChange={(navState) => setCanGoBack(navState.canGoBack)}
       />
-    </SafeAreaView>
+    </View>
   );
 }
 
