@@ -3,8 +3,11 @@
     "name": "NOVI",
     "slug": "novi-08",
     "owner": "novi-08",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "orientation": "portrait",
+    "plugins": [
+      "react-native-webview"
+    ],
     "android": {
       "package": "com.krofficialjp.novi",
       "permissions": [
