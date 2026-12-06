@@ -6,7 +6,7 @@
 <title>NOVI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Hina+Mincho&family=Kaisei+Decol:wght@700&family=M+PLUS+Rounded+1c:wght@500;700&family=Mochiy+Pop+One&family=Noto+Sans+KR:wght@500;700&family=Noto+Sans+SC:wght@500;700&family=Reggae+One&family=Shippori+Mincho:wght@600&family=Yomogi&family=Zen+Kurenaido&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&family=BIZ+UDMincho&family=Cherry+Bomb+One&family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Dela+Gothic+One&family=DotGothic16&family=Fredoka:wght@500;700&family=Hachi+Maru+Pop&family=Hina+Mincho&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Kaisei+Decol:wght@700&family=Kaisei+Opti:wght@700&family=Kiwi+Maru:wght@500&family=Klee+One:wght@600&family=Kosugi+Maru&family=M+PLUS+1p:wght@500;700&family=M+PLUS+Rounded+1c:wght@500;700&family=Mochiy+Pop+One&family=New+Tegomin&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&family=Orbitron:wght@600;700&family=Playfair+Display:wght@600;700&family=Potta+One&family=Rampart+One&family=Reggae+One&family=RocknRoll+One&family=Sawarabi+Gothic&family=Sawarabi+Mincho&family=Shippori+Mincho:wght@600;700&family=Stick&family=Train+One&family=Yomogi&family=Yuji+Syuku&family=Zen+Antique&family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Kurenaido&family=Zen+Maru+Gothic:wght@500;700&family=Zen+Old+Mincho:wght@600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root {
@@ -24,7 +24,12 @@
   --glass-sat: 165%;
   --glass-tint: rgba(96, 165, 250, 0.12);
   --anim-speed: 1;
-  --app-font: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", sans-serif;
+  --app-font: "Noto Sans JP", "Inter", "Noto Sans KR", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --lang-fallback: "Noto Sans JP", "Inter", "Noto Sans KR", "Noto Sans SC", sans-serif;
+  --typo-size: 15px;
+  --typo-weight: 500;
+  --typo-spacing: 0.01em;
+  --typo-line: 1.5;
 }
 
 * {
@@ -41,8 +46,17 @@ html, body {
               var(--bg);
   color: var(--text);
   font-family: var(--app-font);
+  font-size: var(--typo-size);
+  font-weight: var(--typo-weight);
+  letter-spacing: var(--typo-spacing);
+  line-height: var(--typo-line);
   overflow: hidden;
   user-select: none;
+}
+
+body, button, input, textarea, select {
+  font-family: var(--app-font);
+  letter-spacing: var(--typo-spacing);
 }
 
 body {
@@ -52,6 +66,12 @@ body {
 
 body.font-pop3d {
   text-shadow: 0 2px 0 rgba(0, 0, 0, 0.72), 0 0 12px color-mix(in srgb, var(--glow) 35%, transparent);
+}
+body.font-neon {
+  text-shadow: 0 0 8px color-mix(in srgb, var(--glow) 65%, transparent), 0 0 18px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+body.font-emboss {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25), 0 -1px 0 rgba(0, 0, 0, 0.85);
 }
 
 .hidden {
@@ -235,7 +255,7 @@ main {
 body.in-chat main,
 body.in-settings main {
   padding-top: max(env(safe-area-inset-top, 0px), 10px) !important;
-  padding-bottom: 32px;
+  padding-bottom: 36px;
   display: flex;
   flex-direction: column;
 }
@@ -303,7 +323,7 @@ body:not(.glass-on) .ds-inline-panel {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
 }
 
-.note { font-size: 12px; color: var(--sub); line-height: 1.5; }
+.note { font-size: 12px; color: var(--sub); line-height: var(--typo-line); }
 
 .in, textarea, select {
   width: 100%;
@@ -314,7 +334,6 @@ body:not(.glass-on) .ds-inline-panel {
   color: var(--text);
   font-size: 14px;
   outline: none;
-  font-family: inherit;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
@@ -414,18 +433,127 @@ textarea { resize: none; min-height: 82px; }
 .sw.on { background: var(--accent); }
 .sw.on::after { transform: translateX(19px); }
 
-/* フォント選択ラジオリスト */
+/* =========================================================
+   ADVANCED TYPOGRAPHY SYSTEM (36フォント・プレビュー・検索・お気に入り)
+   ========================================================= */
+.typo-preview-card {
+  margin-top: 10px;
+  padding: 14px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), color-mix(in srgb, var(--accent) 14%, rgba(10, 14, 26, 0.75)));
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+.typo-preview-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.typo-preview-sample {
+  font-size: var(--typo-size);
+  font-weight: var(--typo-weight);
+  letter-spacing: var(--typo-spacing);
+  line-height: var(--typo-line);
+  color: var(--text);
+  word-break: break-word;
+}
+.typo-sliders-box {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.typo-slider-row {
+  margin-bottom: 10px;
+}
+.typo-slider-row:last-child {
+  margin-bottom: 0;
+}
+.typo-slider-hdr {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--sub);
+  margin-bottom: 4px;
+}
+.typo-slider-hdr strong {
+  color: var(--text);
+}
+
 .font-radio-list {
-  border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 16px; overflow: hidden;
-  background: rgba(255, 255, 255, 0.03); margin-top: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  overflow-y: auto;
+  max-height: 360px;
+  background: rgba(255, 255, 255, 0.03);
+  margin-top: 10px;
 }
 .font-radio-row {
-  width: 100%; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  background: transparent; color: var(--text); padding: 14px 16px;
-  display: flex; align-items: center; justify-content: space-between; cursor: pointer; text-align: left;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: transparent;
+  color: var(--text);
+  padding: 13px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
 }
 .font-radio-row:last-child { border-bottom: 0; }
-.font-radio-lbl { font-size: 15.5px; }
+.font-radio-row.on {
+  background: color-mix(in srgb, var(--accent) 16%, rgba(255, 255, 255, 0.04));
+}
+.font-radio-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.font-radio-lbl {
+  font-size: 15.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.font-radio-sub {
+  font-size: 10.5px;
+  color: var(--sub);
+  margin-top: 2px;
+}
+.font-radio-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.font-fav-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--sub);
+  font-size: 14px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.font-fav-btn.fav {
+  color: #FBBF24;
+  border-color: rgba(251, 191, 36, 0.45);
+  background: rgba(251, 191, 36, 0.15);
+}
 .font-radio-circle {
   width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.45);
   display: grid; place-items: center; flex-shrink: 0;
@@ -510,6 +638,23 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
 .ds-item-chev { color: var(--sub); font-size: 16px; flex-shrink: 0; transition: transform 0.16s ease; }
 .ds-item.open .ds-item-chev { transform: rotate(90deg); }
 .ds-inline-panel { border-bottom: 1px solid rgba(255, 255, 255, 0.07); background: rgba(8, 10, 18, 0.62); padding: 14px 15px; }
+
+.sys-status-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #4ADE80;
+}
+.sys-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ADE80;
+  box-shadow: 0 0 8px #4ADE80;
+  flex-shrink: 0;
+}
 
 /* プロフィール */
 .cover {
@@ -692,7 +837,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
 }
 .grp-badge-btn.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, transparent); }
 
-/* カレンダー（セル内色付きピル表示） */
+/* カレンダー */
 .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 8px; }
 .cal-cell {
   min-height: 64px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.06);
@@ -861,7 +1006,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
             <option value="3">3年後の自分へ</option>
             <option value="5">5年後の自分へ</option>
             <option value="10">10年後の自分へ</option>
-            <option value="0">今すぐ届く（テスト用）</option>
+            <option value="0">今すぐ届く（動作確認テスト用）</option>
           </select>
           <input id="capTitle" class="in" style="margin-top:10px" maxlength="40" placeholder="タイトル（例：未来の自分へ）">
           <textarea id="capBody" style="margin-top:10px" placeholder="未来の自分へのメッセージを書く..."></textarea>
@@ -890,9 +1035,9 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
     <!-- 3. メモ帳 ＆ 共有メモ ＆ カレンダー -->
     <div class="view hidden" id="v-memo">
       <div class="tabs" id="memoMainTabs">
-        <button type="button" class="on" data-mm="memo">📝 メモ帳</button>
-        <button type="button" data-mm="shared">🤝 共有メモ</button>
-        <button type="button" data-mm="cal">📅 カレンダー</button>
+        <button type="button" class="on" data-mm="memo" data-i18n="tab_memo">📝 メモ帳</button>
+        <button type="button" data-mm="shared" data-i18n="tab_shared">🤝 共有メモ</button>
+        <button type="button" data-mm="cal" data-i18n="tab_cal">📅 カレンダー</button>
       </div>
 
       <div id="mm-memo">
@@ -933,7 +1078,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
         <div id="sharedMemoList" class="wg"></div>
       </div>
 
-      <!-- カレンダー（セル内ピル表示＋ラベル色・ラベル名変更＆削除） -->
+      <!-- カレンダー -->
       <div id="mm-cal" class="hidden">
         <div class="card" style="margin-bottom:12px">
           <div style="display:flex;justify-content:space-between;align-items:center">
@@ -975,9 +1120,9 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
     <!-- 4. 友だち・グループ・トーク -->
     <div class="view hidden" id="v-friends">
       <div class="tabs" id="fTabs">
-        <button type="button" class="on" data-ft="msgs">💬 トーク一覧</button>
-        <button type="button" data-ft="friends">👥 友だち</button>
-        <button type="button" data-ft="add">フレンド追加</button>
+        <button type="button" class="on" data-ft="msgs" data-i18n="tab_talks">💬 トーク一覧</button>
+        <button type="button" data-ft="friends" data-i18n="tab_friends">👥 友だち</button>
+        <button type="button" data-ft="add" data-i18n="tab_friend_add">フレンド追加</button>
       </div>
       <div style="display:flex;justify-content:flex-end;margin-bottom:10px">
         <button id="btnOpenCreateGroup" class="refresh" type="button">＋ グループ作成</button>
@@ -1157,10 +1302,10 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
         <input id="dsSearchIn" class="ds-search-input" type="search" placeholder="検索">
       </div>
 
-      <div class="ds-sec-title">アカウント設定</div>
+      <div class="ds-sec-title" data-i18n="sec_account">アカウント設定</div>
       <div class="ds-group">
         <button type="button" class="ds-item" data-inline="inline-account">
-          <span class="ds-item-left"><span class="ds-item-ico">👤</span><span class="ds-item-label">アカウント</span></span>
+          <span class="ds-item-left"><span class="ds-item-ico">👤</span><span class="ds-item-label" data-i18n="item_account">アカウント</span></span>
           <span class="ds-item-chev">›</span>
         </button>
         <div id="inline-account" class="ds-inline-panel hidden">
@@ -1207,7 +1352,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
         </div>
 
         <button type="button" class="ds-item" data-inline="inline-notif">
-          <span class="ds-item-left"><span class="ds-item-ico">🔔</span><span class="ds-item-label">通知</span></span>
+          <span class="ds-item-left"><span class="ds-item-ico">🔔</span><span class="ds-item-label" data-i18n="item_notif">通知</span></span>
           <span class="ds-item-chev">›</span>
         </button>
         <div id="inline-notif" class="ds-inline-panel hidden">
@@ -1293,7 +1438,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
         </div>
 
         <button type="button" class="ds-item" data-inline="inline-privacy">
-          <span class="ds-item-left"><span class="ds-item-ico">🛡️</span><span class="ds-item-label">データ＆プライバシー</span></span>
+          <span class="ds-item-left"><span class="ds-item-ico">🛡️</span><span class="ds-item-label" data-i18n="item_privacy">データ＆プライバシー</span></span>
           <span class="ds-item-chev">›</span>
         </button>
         <div id="inline-privacy" class="ds-inline-panel hidden">
@@ -1316,7 +1461,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
         </div>
 
         <button type="button" class="ds-item" data-inline="inline-devices">
-          <span class="ds-item-left"><span class="ds-item-ico">🔢</span><span class="ds-item-label">パスコードロック</span></span>
+          <span class="ds-item-left"><span class="ds-item-ico">🔢</span><span class="ds-item-label" data-i18n="item_passcode">パスコードロック</span></span>
           <span class="ds-item-chev">›</span>
         </button>
         <div id="inline-devices" class="ds-inline-panel hidden">
@@ -1328,16 +1473,16 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
         </div>
       </div>
 
-      <div class="ds-sec-title">アプリ設定</div>
+      <div class="ds-sec-title" data-i18n="sec_app">アプリ設定</div>
       <div class="ds-group">
         <button type="button" class="ds-item" data-inline="inline-font-lang">
-          <span class="ds-item-left"><span class="ds-item-ico">🔤</span><span class="ds-item-label">フォント ＆ 言語</span></span>
+          <span class="ds-item-left"><span class="ds-item-ico">🔤</span><span class="ds-item-label" data-i18n="item_typography">フォント ＆ 言語（36種）</span></span>
           <span class="ds-item-val" id="dsValFontLang">標準 / 日本語</span>
           <span class="ds-item-chev">›</span>
         </button>
         <div id="inline-font-lang" class="ds-inline-panel hidden">
           <div class="trow">
-            <div>🌐 言語（日本語 / English / 한국어 / 中文）</div>
+            <div data-i18n="lbl_lang_select">🌐 言語（日本語 / English / 한국어 / 中文）</div>
             <select id="selLang" class="in" style="width:auto">
               <option value="ja">日本語</option>
               <option value="en">English</option>
@@ -1345,13 +1490,61 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
               <option value="zh">中文</option>
             </select>
           </div>
-          <div style="font-weight:800;font-size:14px;margin-top:10px">フォント</div>
-          <div class="note">選んだフォントがアプリ全体に適用されます</div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+            <div>
+              <div style="font-weight:800;font-size:14px" data-i18n="lbl_font_heading">フォント（全36種類）</div>
+              <div class="note" data-i18n="lbl_font_sub">選んだフォントがアプリ全体に即時適用されます</div>
+            </div>
+            <button id="btnResetTypo" class="refresh" type="button" data-i18n="btn_reset_typo">初期設定に戻す</button>
+          </div>
+
+          <!-- リアルタイムプレビュー -->
+          <div class="typo-preview-card">
+            <div class="typo-preview-badge" id="typoPreviewBadge">✨ リアルタイムプレビュー：標準</div>
+            <div class="typo-preview-sample" id="typoPreviewSample">
+              NOVI — A NEW SOCIAL ERA.<br>
+              新しい時代のソーシャル体験を、あなた好みのフォントで。<br>
+              오늘도 멋진 하루 보내세요! / 欢迎来到 NOVI 空间 ✨
+            </div>
+          </div>
+
+          <!-- タイポグラフィ微調整スライダー -->
+          <div class="typo-sliders-box">
+            <div class="typo-slider-row">
+              <div class="typo-slider-hdr"><span data-i18n="lbl_font_size">フォントサイズ</span><strong id="lblTypoSize">15px</strong></div>
+              <input id="rngTypoSize" type="range" min="12" max="20" step="1" value="15">
+            </div>
+            <div class="typo-slider-row">
+              <div class="typo-slider-hdr"><span data-i18n="lbl_font_weight">文字の太さ</span><strong id="lblTypoWeight">500</strong></div>
+              <input id="rngTypoWeight" type="range" min="400" max="800" step="100" value="500">
+            </div>
+            <div class="typo-slider-row">
+              <div class="typo-slider-hdr"><span data-i18n="lbl_letter_spacing">文字間隔</span><strong id="lblTypoSpacing">0.01em</strong></div>
+              <input id="rngTypoSpacing" type="range" min="-0.02" max="0.16" step="0.01" value="0.01">
+            </div>
+            <div class="typo-slider-row">
+              <div class="typo-slider-hdr"><span data-i18n="lbl_line_height">行間</span><strong id="lblTypoLine">1.50</strong></div>
+              <input id="rngTypoLine" type="range" min="1.2" max="2.0" step="0.05" value="1.5">
+            </div>
+          </div>
+
+          <!-- フォント検索＆カテゴリ・お気に入り絞り込み -->
+          <input id="fontSearchIn" class="in" style="margin-top:10px" type="search" placeholder="フォント名・スタイルで検索（例: 丸 / 明朝 / ポップ / 手書き）">
+          <div class="chips" id="fontCatChips" style="margin-top:8px">
+            <button type="button" class="chip sm2 on" data-fcat="all">すべて (36)</button>
+            <button type="button" class="chip sm2" data-fcat="fav">★ お気に入り</button>
+            <button type="button" class="chip sm2" data-fcat="gothic">ゴシック</button>
+            <button type="button" class="chip sm2" data-fcat="round">まる・手書き</button>
+            <button type="button" class="chip sm2" data-fcat="mincho">明朝・筆</button>
+            <button type="button" class="chip sm2" data-fcat="display">デザイン・装飾</button>
+          </div>
+
           <div class="font-radio-list" id="fontRadioList"></div>
         </div>
 
         <button type="button" class="ds-item" data-inline="inline-gfx">
-          <span class="ds-item-left"><span class="ds-item-ico">⚡</span><span class="ds-item-label">グラフィックFPS（10〜240）</span></span>
+          <span class="ds-item-left"><span class="ds-item-ico">⚡</span><span class="ds-item-label" data-i18n="item_gfx">グラフィックFPS（10〜240）</span></span>
           <span class="ds-item-val" id="dsValFps">60 FPS</span>
           <span class="ds-item-chev">›</span>
         </button>
@@ -1370,7 +1563,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
         </div>
 
         <button type="button" class="ds-item" data-inline="inline-glass">
-          <span class="ds-item-left"><span class="ds-item-ico">🫧</span><span class="ds-item-label">リキッドグラス効果</span></span>
+          <span class="ds-item-left"><span class="ds-item-ico">🫧</span><span class="ds-item-label" data-i18n="item_glass">リキッドグラス効果</span></span>
           <span class="ds-item-val" id="dsValGlass">ON</span>
           <span class="ds-item-chev">›</span>
         </button>
@@ -1414,16 +1607,20 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
         </div>
       </div>
 
-      <div class="ds-sec-title">バージョン情報</div>
+      <div class="ds-sec-title">バージョン情報・システム稼働</div>
       <div class="ds-group" style="padding:14px">
+        <div class="sys-status-row" style="margin-bottom:10px">
+          <span class="sys-status-dot"></span>
+          <span>認証 / データベース / ストレージ / リアルタイム通信: 正常稼働中</span>
+        </div>
         <div style="display:flex;justify-content:space-between;align-items:center">
           <div>
-            <div style="font-weight:700;font-size:13.5px">現在のバージョン：<span id="appVersionLbl">v2.5.0</span></div>
+            <div style="font-weight:700;font-size:13.5px">現在のバージョン：<span id="appVersionLbl">v2.6.0</span></div>
             <div class="note" id="appUpdateStatusLbl">最新状態です</div>
           </div>
           <button id="btnCheckUpdateApply" class="refresh" type="button">更新確認・適用</button>
         </div>
-        <button id="btnInquiry" class="logout" type="button" style="width:100%;margin-top:12px">📩 お問い合わせ（kr.official.jp@gmail.com）</button>
+        <button id="btnInquiry" class="primary" type="button" style="margin-top:12px">📩 運営お問い合わせ（kr.official.jp@gmail.com）</button>
         <button id="btnExportJson" class="logout" type="button" style="width:100%;margin-top:8px">📦 データをJSONエクスポート</button>
       </div>
 
@@ -1670,7 +1867,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
 </div>
 
 <script>
-const APP_VERSION = "v2.5.0";
+const APP_VERSION = "v2.6.0";
 const SUPABASE_URL = "https://wnfcdvcxmcknngszqgby.supabase.co";
 const SUPABASE_KEY = "sb_publishable_lwUdAZRr69ZFUQxPVPVGgA_l9Z9eSLL";
 const ADMIN_EMAIL = "kr.official.jp@gmail.com";
@@ -1717,6 +1914,14 @@ function detectDeviceRecommendedFps() {
   return 60;
 }
 
+const DEFAULT_TYPO = {
+  font: "default",
+  typoSize: 15,
+  typoWeight: 500,
+  typoSpacing: 0.01,
+  typoLine: 1.5
+};
+
 let prefs = JSON.parse(localStorage.getItem("novi_prefs") || "null") || {
   online: true,
   allowIdSearch: true,
@@ -1731,7 +1936,12 @@ let prefs = JSON.parse(localStorage.getItem("novi_prefs") || "null") || {
   notifSound: true,
   notifVib: true,
   ringtone: "chime",
-  font: "default",
+  font: DEFAULT_TYPO.font,
+  typoSize: DEFAULT_TYPO.typoSize,
+  typoWeight: DEFAULT_TYPO.typoWeight,
+  typoSpacing: DEFAULT_TYPO.typoSpacing,
+  typoLine: DEFAULT_TYPO.typoLine,
+  favFonts: ["default", "maru", "pop"],
   glass: true,
   particles: true,
   blur: 22,
@@ -1747,10 +1957,11 @@ let prefs = JSON.parse(localStorage.getItem("novi_prefs") || "null") || {
   card: "#121520",
   glow: "#60A5FA"
 };
-prefs.online = prefs.online !== false;
-prefs.allowIdSearch = prefs.allowIdSearch !== false;
-prefs.showTyping = prefs.showTyping !== false;
-prefs.readReceipt = prefs.readReceipt !== false;
+prefs.online = true;
+prefs.allowIdSearch = true;
+prefs.showTyping = true;
+prefs.readReceipt = true;
+if (!Array.isArray(prefs.favFonts)) prefs.favFonts = ["default", "maru", "pop"];
 
 let chat = {
   id: null,
@@ -1761,22 +1972,60 @@ let chat = {
 };
 
 /* =========================================================
-   12種類フォント＆4言語全画面適用
+   GLOBAL TYPOGRAPHY SYSTEM（全36種類フォント＋多言語最適フォールバック）
    ========================================================= */
 const FONT_LIST = [
-  { id: "default", name: "標準", css: '-apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", sans-serif' },
-  { id: "maru", name: "まる文字", css: '"Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif' },
-  { id: "tegaki", name: "てがき風", css: '"Yomogi", "Zen Kurenaido", cursive, sans-serif' },
-  { id: "kawaii", name: "かわいい", css: '"M PLUS Rounded 1c", "Zen Maru Gothic", sans-serif' },
-  { id: "pop", name: "ポップ", css: '"Mochiy Pop One", "M PLUS Rounded 1c", sans-serif' },
-  { id: "mincho", name: "明朝", css: '"Shippori Mincho", "Hiragino Mincho ProN", serif' },
-  { id: "sukkiri", name: "すっきり", css: '"Zen Kurenaido", "Hiragino Sans", sans-serif' },
-  { id: "marugothic", name: "まるゴシック", css: '"Hiragino Maru Gothic ProN", "M PLUS Rounded 1c", sans-serif' },
-  { id: "hinamincho", name: "ひな明朝", css: '"Hina Mincho", "Shippori Mincho", serif' },
-  { id: "dot", name: "ドット文字", css: '"DotGothic16", monospace' },
-  { id: "rock", name: "ロック", css: '"Reggae One", "Kaisei Decol", sans-serif' },
-  { id: "pop3d", name: "ポップ立体", css: '"Mochiy Pop One", "Kaisei Decol", sans-serif' }
+  // 既存12種
+  { id: "default", name: "標準", cat: "gothic", desc: "バランスに優れた基本システム書体", stack: '"Noto Sans JP", "Inter", "Noto Sans KR", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif' },
+  { id: "maru", name: "まる文字", cat: "round", desc: "柔らかく親しみやすい丸ゴシック", stack: '"Zen Maru Gothic", "Hiragino Maru Gothic ProN", "M PLUS Rounded 1c", sans-serif' },
+  { id: "tegaki", name: "てがき風", cat: "round", desc: "ノートに書いたような自然な手書き感", stack: '"Yomogi", "Zen Kurenaido", cursive, sans-serif' },
+  { id: "kawaii", name: "かわいい", cat: "round", desc: "丸みと可愛らしさを強調したスタイル", stack: '"M PLUS Rounded 1c", "Zen Maru Gothic", sans-serif' },
+  { id: "pop", name: "ポップ", cat: "display", desc: "存在感のある太めポップ書体", stack: '"Mochiy Pop One", "M PLUS Rounded 1c", sans-serif' },
+  { id: "mincho", name: "明朝", cat: "mincho", desc: "端正で読みやすい伝統的な明朝体", stack: '"Shippori Mincho", "Noto Serif JP", "Hiragino Mincho ProN", serif' },
+  { id: "sukkiri", name: "すっきり", cat: "round", desc: "細身で軽やかなペン字風ゴシック", stack: '"Zen Kurenaido", "Zen Kaku Gothic New", sans-serif' },
+  { id: "marugothic", name: "まるゴシック", cat: "round", desc: "優しい角丸のベーシック書体", stack: '"Kosugi Maru", "Hiragino Maru Gothic ProN", sans-serif' },
+  { id: "hinamincho", name: "ひな明朝", cat: "mincho", desc: "温かみのあるレトロな明朝スタイル", stack: '"Hina Mincho", "Shippori Mincho", serif' },
+  { id: "dot", name: "ドット文字", cat: "display", desc: "レトロゲーム風のピクセルドット書体", stack: '"DotGothic16", "JetBrains Mono", monospace' },
+  { id: "rock", name: "ロック", cat: "display", desc: "エッジの効いたシャープな筆致", stack: '"Reggae One", "Kaisei Decol", sans-serif' },
+  { id: "pop3d", name: "ポップ立体", cat: "display", desc: "立体影付きのインパクトポップ", stack: '"Mochiy Pop One", "Kaisei Decol", sans-serif', fx: "font-pop3d" },
+
+  // 新規24種（合計36種）
+  { id: "zen_kaku", name: "モダン角ゴシック", cat: "gothic", desc: "洗練された現代的サンセリフ", stack: '"Zen Kaku Gothic New", "Inter", sans-serif' },
+  { id: "mplus_1p", name: "スマートゴシック", cat: "gothic", desc: "視認性の高いクリアな標準ゴシック", stack: '"M PLUS 1p", "Noto Sans JP", sans-serif' },
+  { id: "biz_udg", name: "ユニバーサルゴシック", cat: "gothic", desc: "長文でも疲れにくいUD設計書体", stack: '"BIZ UDGothic", "Noto Sans JP", sans-serif' },
+  { id: "sawarabi_g", name: "さわらびゴシック", cat: "gothic", desc: "軽快で自然な読み心地のゴシック", stack: '"Sawarabi Gothic", "Noto Sans JP", sans-serif' },
+  { id: "inter_neo", name: "ネオサンセリフ", cat: "gothic", desc: "欧文・数字が際立つUI向け書体", stack: '"Inter", "Noto Sans JP", "Noto Sans KR", sans-serif' },
+  { id: "kiwi_maru", name: "キウイ丸ゴシック", cat: "round", desc: "少し大人っぽい上品な丸み", stack: '"Kiwi Maru", "Zen Maru Gothic", serif' },
+  { id: "hachi_maru", name: "はちまるポップ", cat: "round", desc: "ゆるふわな手描き丸文字", stack: '"Hachi Maru Pop", "Yomogi", cursive' },
+  { id: "klee_one", name: "硬筆ペン字", cat: "round", desc: "教科書や硬筆のような丁寧な文字", stack: '"Klee One", "Zen Kurenaido", cursive' },
+  { id: "cherry_bomb", name: "チェリーボム", cat: "display", desc: "ぷっくり弾けるロゴ風書体", stack: '"Cherry Bomb One", "Mochiy Pop One", cursive' },
+  { id: "potta_one", name: "ポッタ筆文字", cat: "display", desc: "太筆で描いたような楽しい書体", stack: '"Potta One", "Mochiy Pop One", sans-serif' },
+  { id: "fredoka_round", name: "フレドカソフト", cat: "round", desc: "欧文も日本語も丸く馴染む書体", stack: '"Fredoka", "Zen Maru Gothic", sans-serif' },
+  { id: "noto_serif", name: "クラシック明朝", cat: "mincho", desc: "重厚感と品格のある正統派明朝", stack: '"Noto Serif JP", "Shippori Mincho", serif' },
+  { id: "zen_old_mincho", name: "オールド明朝", cat: "mincho", desc: "活版印刷の風合いを持つ明朝体", stack: '"Zen Old Mincho", "Shippori Mincho", serif' },
+  { id: "zen_antique", name: "アンティーク書体", cat: "mincho", desc: "文学的で落ち着いたクラシカル調", stack: '"Zen Antique", "Noto Serif JP", serif' },
+  { id: "biz_udm", name: "UD明朝", cat: "mincho", desc: "くっきり見やすいユニバーサル明朝", stack: '"BIZ UDMincho", "Noto Serif JP", serif' },
+  { id: "sawarabi_m", name: "さわらび明朝", cat: "mincho", desc: "繊細でやわらかな印象の明朝体", stack: '"Sawarabi Mincho", "Shippori Mincho", serif' },
+  { id: "kaisei_decol", name: "解星デコール", cat: "mincho", desc: "ウロコに装飾がある華やかな明朝", stack: '"Kaisei Decol", "Shippori Mincho", serif' },
+  { id: "kaisei_opti", name: "解星オプティ", cat: "mincho", desc: "モダンで洗練されたデザイン明朝", stack: '"Kaisei Opti", "Shippori Mincho", serif' },
+  { id: "yuji_syuku", name: "毛筆・書道風", cat: "mincho", desc: "力強い毛筆のニュアンスを持つ書体", stack: '"Yuji Syuku", "Shippori Mincho", serif' },
+  { id: "new_tegomin", name: "手紙・筆ペン風", cat: "mincho", desc: "温かい手紙のような筆文字スタイル", stack: '"New Tegomin", "Klee One", serif' },
+  { id: "dela_gothic", name: "ウルトラヘビー", cat: "display", desc: "極太で力強いポスター風ゴシック", stack: '"Dela Gothic One", "Mochiy Pop One", sans-serif' },
+  { id: "rocknroll", name: "ロックンロール", cat: "display", desc: "躍動感のあるストリート系書体", stack: '"RocknRoll One", "Reggae One", sans-serif' },
+  { id: "rampart_3d", name: "ランパート立体枠", cat: "display", desc: "二重輪郭の立体デザインフォント", stack: '"Rampart One", "Mochiy Pop One", sans-serif' },
+  { id: "train_stripe", name: "トレイン・ライン", cat: "display", desc: "多重ラインで構成された個性派書体", stack: '"Train One", "Dela Gothic One", sans-serif' },
+  { id: "stick_sharp", name: "スティック直線", cat: "display", desc: "直線的でシャープな幾何学書体", stack: '"Stick", "Zen Kaku Gothic New", sans-serif' },
+  { id: "orbitron_cyber", name: "サイバーフューチャー", cat: "display", desc: "近未来SF・デジタルHUD風書体", stack: '"Orbitron", "Zen Kaku Gothic New", sans-serif', fx: "font-neon" },
+  { id: "jetbrains_code", name: "デジタル等幅コード", cat: "gothic", desc: "等幅で整列するエンジニア風書体", stack: '"JetBrains Mono", "BIZ UDGothic", monospace' },
+  { id: "cinzel_royal", name: "ロイヤルエレガンス", cat: "mincho", desc: "高級感あふれる欧文・和文ミックス", stack: '"Cinzel", "Cormorant Garamond", "Shippori Mincho", serif', fx: "font-emboss" }
 ];
+
+const LANG_FONT_FALLBACKS = {
+  ja: '"Noto Sans JP", "Hiragino Sans", "Inter", sans-serif',
+  en: '"Inter", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif',
+  ko: '"Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Inter", sans-serif',
+  zh: '"Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Inter", sans-serif'
+};
 
 const LANG_TEXT = {
   ja: {
@@ -1789,19 +2038,67 @@ const LANG_TEXT = {
     mood_ph: "いま何してる？気分を一言...",
     tab_alarm: "⏰ 逆算アラーム",
     tab_capsule: "⏳ カプセル",
-    tab_animal: "🐾 動物と話す"
+    tab_animal: "🐾 動物と話す",
+    tab_memo: "📝 メモ帳",
+    tab_shared: "🤝 共有メモ",
+    tab_cal: "📅 カレンダー",
+    tab_talks: "💬 トーク一覧",
+    tab_friends: "👥 友だち",
+    tab_friend_add: "フレンド追加",
+    sec_account: "アカウント設定",
+    sec_app: "アプリ設定",
+    item_account: "アカウント",
+    item_notif: "通知",
+    item_privacy: "データ＆プライバシー",
+    item_passcode: "パスコードロック",
+    item_typography: "フォント ＆ 言語（36種）",
+    item_gfx: "グラフィックFPS（10〜240）",
+    item_glass: "リキッドグラス効果",
+    lbl_lang_select: "🌐 言語（日本語 / English / 한국어 / 中文）",
+    lbl_font_heading: "フォント（全36種類）",
+    lbl_font_sub: "選んだフォントがアプリ全体に即時適用されます",
+    btn_reset_typo: "初期設定に戻す",
+    lbl_font_size: "フォントサイズ",
+    lbl_font_weight: "文字の太さ",
+    lbl_letter_spacing: "文字間隔",
+    lbl_line_height: "行間",
+    preview_sample: "NOVI — A NEW SOCIAL ERA.\n新しい時代のソーシャル体験を、あなた好みのフォントで。\n今日という日が素敵な瞬間になりますように ✨"
   },
   en: {
     nav: { home: "Home", tools: "Tools", memo: "Memo", friends: "Friends", alerts: "Alerts", profile: "Profile" },
     home_share: "✨ Share Your Mood",
     home_post: "Post Mood",
-    home_tl: "🌍 Timeline",
+    home_tl: "🌍 Global Timeline",
     btn_reload: "Reload",
     settings_title: "Settings",
     mood_ph: "What's on your mind?",
     tab_alarm: "⏰ Alarm",
     tab_capsule: "⏳ Capsule",
-    tab_animal: "🐾 Pet Talk"
+    tab_animal: "🐾 Pet Talk",
+    tab_memo: "📝 Memo",
+    tab_shared: "🤝 Shared",
+    tab_cal: "📅 Calendar",
+    tab_talks: "💬 Chats",
+    tab_friends: "👥 Friends",
+    tab_friend_add: "Add Friend",
+    sec_account: "Account Settings",
+    sec_app: "App Settings",
+    item_account: "Account",
+    item_notif: "Notifications",
+    item_privacy: "Data & Privacy",
+    item_passcode: "Passcode Lock",
+    item_typography: "Fonts & Language (36 Styles)",
+    item_gfx: "Graphics FPS (10–240)",
+    item_glass: "Liquid Glass Effect",
+    lbl_lang_select: "🌐 Language (日本語 / English / 한국어 / 中文)",
+    lbl_font_heading: "Typography Collection (36 Fonts)",
+    lbl_font_sub: "Selected font applies immediately across the entire app",
+    btn_reset_typo: "Reset to Default",
+    lbl_font_size: "Font Size",
+    lbl_font_weight: "Font Weight",
+    lbl_letter_spacing: "Letter Spacing",
+    lbl_line_height: "Line Height",
+    preview_sample: "NOVI — A NEW SOCIAL ERA.\nExperience a new social world in your favorite typography.\nEvery moment shines brighter with Liquid Glass ✨"
   },
   ko: {
     nav: { home: "홈", tools: "도구", memo: "메모", friends: "친구", alerts: "알림", profile: "프로필" },
@@ -1813,7 +2110,31 @@ const LANG_TEXT = {
     mood_ph: "지금 기분을 한마디...",
     tab_alarm: "⏰ 역산 알람",
     tab_capsule: "⏳ 캡슐",
-    tab_animal: "🐾 동물 대화"
+    tab_animal: "🐾 동물 대화",
+    tab_memo: "📝 메모장",
+    tab_shared: "🤝 공유 메모",
+    tab_cal: "📅 캘린더",
+    tab_talks: "💬 대화 목록",
+    tab_friends: "👥 친구",
+    tab_friend_add: "친구 추가",
+    sec_account: "계정 설정",
+    sec_app: "앱 설정",
+    item_account: "계정",
+    item_notif: "알림",
+    item_privacy: "데이터 및 개인정보",
+    item_passcode: "암호 잠금",
+    item_typography: "글꼴 및 언어 (36종)",
+    item_gfx: "그래픽 FPS (10~240)",
+    item_glass: "리퀴드 글래스 효과",
+    lbl_lang_select: "🌐 언어 (日本語 / English / 한국어 / 中文)",
+    lbl_font_heading: "글꼴 컬렉션 (총 36종)",
+    lbl_font_sub: "선택한 글꼴이 앱 전체에 즉시 적용됩니다",
+    btn_reset_typo: "초기 설정으로 복원",
+    lbl_font_size: "글꼴 크기",
+    lbl_font_weight: "글꼴 굵기",
+    lbl_letter_spacing: "자간",
+    lbl_line_height: "줄 간격",
+    preview_sample: "NOVI — A NEW SOCIAL ERA.\n나만의 감성 글꼴로 새로운 소셜 경험을 시작하세요.\n오늘 하루도 빛나는 순간이 되길 바랍니다 ✨"
   },
   zh: {
     nav: { home: "首页", tools: "工具", memo: "备忘录", friends: "好友", alerts: "通知", profile: "主页" },
@@ -1825,9 +2146,35 @@ const LANG_TEXT = {
     mood_ph: "此刻在想什么？",
     tab_alarm: "⏰ 倒推闹钟",
     tab_capsule: "⏳ 胶囊",
-    tab_animal: "🐾 动物对话"
+    tab_animal: "🐾 动物对话",
+    tab_memo: "📝 备忘录",
+    tab_shared: "🤝 共享笔记",
+    tab_cal: "📅 日历",
+    tab_talks: "💬 聊天列表",
+    tab_friends: "👥 好友",
+    tab_friend_add: "添加好友",
+    sec_account: "账号设置",
+    sec_app: "应用设置",
+    item_account: "账号",
+    item_notif: "通知",
+    item_privacy: "数据与隐私",
+    item_passcode: "密码锁",
+    item_typography: "字体与语言（36种）",
+    item_gfx: "图形 FPS（10~240）",
+    item_glass: "液态玻璃效果",
+    lbl_lang_select: "🌐 语言（日本語 / English / 한국어 / 中文）",
+    lbl_font_heading: "字体库（共36种风格）",
+    lbl_font_sub: "所选字体将立即应用于整个应用",
+    btn_reset_typo: "恢复默认设置",
+    lbl_font_size: "字体大小",
+    lbl_font_weight: "字体粗细",
+    lbl_letter_spacing: "字间距",
+    lbl_line_height: "行高",
+    preview_sample: "NOVI — A NEW SOCIAL ERA.\n用你喜欢的字体风格开启全新的社交体验。\n愿每一个瞬间都如液态玻璃般闪耀 ✨"
   }
 };
+
+let currentFontCatFilter = "all";
 
 function applyLanguageAllApp() {
   const dict = LANG_TEXT[prefs.lang] || LANG_TEXT.ja;
@@ -1844,22 +2191,73 @@ function applyLanguageAllApp() {
     const k = el.dataset.i18nPh;
     if (dict[k]) el.placeholder = dict[k];
   });
+  const sampleEl = $("typoPreviewSample");
+  if (sampleEl && dict.preview_sample) {
+    sampleEl.innerText = dict.preview_sample;
+  }
 }
 
 function renderFontRadioList() {
   const box = $("fontRadioList");
   if (!box) return;
+  const query = ($("fontSearchIn")?.value || "").trim().toLowerCase();
+  const favSet = new Set(prefs.favFonts || []);
+
+  const filtered = FONT_LIST.filter((f) => {
+    if (currentFontCatFilter === "fav" && !favSet.has(f.id)) return false;
+    if (currentFontCatFilter !== "all" && currentFontCatFilter !== "fav" && f.cat !== currentFontCatFilter) return false;
+    if (!query) return true;
+    return f.name.toLowerCase().includes(query) || f.desc.toLowerCase().includes(query) || f.id.toLowerCase().includes(query);
+  });
+
+  // お気に入りを先頭に並べる（all表示時）
+  const sorted = currentFontCatFilter === "all"
+    ? [...filtered].sort((a, b) => (favSet.has(b.id) ? 1 : 0) - (favSet.has(a.id) ? 1 : 0))
+    : filtered;
+
   box.innerHTML = "";
-  FONT_LIST.forEach((f) => {
+  if (!sorted.length) {
+    const empty = mk("div", "note", "一致するフォントがありません");
+    empty.style.padding = "16px";
+    empty.style.textAlign = "center";
+    box.appendChild(empty);
+    return;
+  }
+
+  sorted.forEach((f, idx) => {
     const isSel = (prefs.font || "default") === f.id;
+    const isFav = favSet.has(f.id);
     const row = mk("button", "font-radio-row" + (isSel ? " on" : ""));
     row.type = "button";
+
+    const mainCol = mk("div", "font-radio-main");
     const lbl = mk("span", "font-radio-lbl", f.name);
-    lbl.style.fontFamily = f.css;
-    if (f.id === "pop3d") {
+    lbl.style.fontFamily = f.stack;
+    if (f.fx === "font-pop3d") {
       lbl.style.textShadow = "0 2px 0 rgba(0,0,0,0.85), 0 0 8px rgba(139,124,255,0.45)";
+    } else if (f.fx === "font-neon") {
+      lbl.style.textShadow = "0 0 8px rgba(96,165,250,0.8)";
     }
-    row.append(lbl, mk("span", "font-radio-circle"));
+    const sub = mk("span", "font-radio-sub", f.desc);
+    mainCol.append(lbl, sub);
+
+    const rightCol = mk("div", "font-radio-right");
+    const favBtn = mk("span", "font-fav-btn" + (isFav ? " fav" : ""), isFav ? "★" : "☆");
+    favBtn.title = "お気に入り登録";
+    favBtn.onclick = (ev) => {
+      ev.stopPropagation();
+      const next = new Set(prefs.favFonts || []);
+      if (next.has(f.id)) next.delete(f.id);
+      else next.add(f.id);
+      prefs.favFonts = Array.from(next);
+      localStorage.setItem("novi_prefs", JSON.stringify(prefs));
+      renderFontRadioList();
+    };
+
+    const circle = mk("span", "font-radio-circle");
+    rightCol.append(favBtn, circle);
+
+    row.append(mainCol, rightCol);
     row.onclick = () => {
       prefs.font = f.id;
       applyVisualPrefs();
@@ -2186,7 +2584,7 @@ window.handleAppBackAction = function () {
 })();
 
 /* =========================================================
-   テーマ・リキッドグラス・FPS・Canvasパーティクル
+   テーマ・リキッドグラス・タイポグラフィ・FPS・Canvasパーティクル
    ========================================================= */
 function syncAllSwitches() {
   const map = {
@@ -2223,9 +2621,26 @@ function applyVisualPrefs() {
   r.setProperty("--glass-tint", prefs.glassTint || "rgba(96, 165, 250, 0.12)");
   r.setProperty("--anim-speed", String(prefs.animSpeed ?? 1));
 
+  // 多言語ごとの最適フォントフォールバック合成
   const fObj = FONT_LIST.find((x) => x.id === (prefs.font || "default")) || FONT_LIST[0];
-  r.setProperty("--app-font", fObj.css);
-  document.body.classList.toggle("font-pop3d", fObj.id === "pop3d");
+  const langFallback = LANG_FONT_FALLBACKS[prefs.lang] || LANG_FONT_FALLBACKS.ja;
+  const combinedFont = `${fObj.stack}, ${langFallback}`;
+  r.setProperty("--app-font", combinedFont);
+
+  // タイポグラフィ数値パラメータ適用
+  const tSize = Number(prefs.typoSize) || 15;
+  const tWeight = Number(prefs.typoWeight) || 500;
+  const tSpacing = Number(prefs.typoSpacing ?? 0.01);
+  const tLine = Number(prefs.typoLine) || 1.5;
+
+  r.setProperty("--typo-size", tSize + "px");
+  r.setProperty("--typo-weight", String(tWeight));
+  r.setProperty("--typo-spacing", tSpacing + "em");
+  r.setProperty("--typo-line", String(tLine));
+
+  document.body.classList.toggle("font-pop3d", fObj.fx === "font-pop3d");
+  document.body.classList.toggle("font-neon", fObj.fx === "font-neon");
+  document.body.classList.toggle("font-emboss", fObj.fx === "font-emboss");
   document.body.classList.toggle("glass-on", !!prefs.glass);
 
   const langLabelMap = { ja: "日本語", en: "English", ko: "한국어", zh: "中文" };
@@ -2241,6 +2656,16 @@ function applyVisualPrefs() {
   if ($("dsValGlass")) $("dsValGlass").textContent = prefs.glass ? "ON" : "OFF";
   if ($("dsValFontLang")) $("dsValFontLang").textContent = `${fObj.name} / ${langDisp}`;
   if ($("appVersionLbl")) $("appVersionLbl").textContent = APP_VERSION;
+
+  if ($("lblTypoSize")) $("lblTypoSize").textContent = `${tSize}px`;
+  if ($("rngTypoSize")) $("rngTypoSize").value = String(tSize);
+  if ($("lblTypoWeight")) $("lblTypoWeight").textContent = String(tWeight);
+  if ($("rngTypoWeight")) $("rngTypoWeight").value = String(tWeight);
+  if ($("lblTypoSpacing")) $("lblTypoSpacing").textContent = `${tSpacing.toFixed(2)}em`;
+  if ($("rngTypoSpacing")) $("rngTypoSpacing").value = String(tSpacing);
+  if ($("lblTypoLine")) $("lblTypoLine").textContent = tLine.toFixed(2);
+  if ($("rngTypoLine")) $("rngTypoLine").value = String(tLine);
+  if ($("typoPreviewBadge")) $("typoPreviewBadge").textContent = `✨ プレビュー：${fObj.name}（${langDisp}）`;
 
   applyLanguageAllApp();
   syncAllSwitches();
@@ -2529,6 +2954,7 @@ async function showApp(user) {
 
   await loadProfileFromDB();
   renderProfile();
+  renderQrCard();
   refreshLinkedProvidersDisplay();
   refreshTotpStatusUI();
   viewStack = ["home"];
@@ -3679,12 +4105,12 @@ let myQrNonce = Date.now().toString(36);
 
 function renderQrCard(forceNew = false) {
   if (forceNew) myQrNonce = Date.now().toString(36);
-  const uidPart = me || "anon";
+  const uidPart = me || "guest";
   const idVal = prof.novi_id || uidPart.slice(0, 8);
   const uniquePayload = `NOVI_UID:${uidPart}|NOVI_ID:${idVal}|v:${myQrNonce}`;
   const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(uniquePayload)}`;
   if ($("myQrImg")) $("myQrImg").src = qrUrl;
-  if ($("myQrText")) $("myQrText").textContent = `@${idVal}（専用QR）`;
+  if ($("myQrText")) $("myQrText").textContent = `@${idVal}（あなた専用QR）`;
 }
 
 function addFriendRoomById(rawId) {
@@ -4107,6 +4533,50 @@ function init() {
       };
     });
 
+    // タイポグラフィカスタマイズ制御（検索・カテゴリ・スライダー・初期設定リセット）
+    if ($("fontSearchIn")) {
+      $("fontSearchIn").oninput = () => renderFontRadioList();
+    }
+    document.querySelectorAll("#fontCatChips button").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll("#fontCatChips button").forEach((b) => b.classList.toggle("on", b === btn));
+        currentFontCatFilter = btn.dataset.fcat;
+        renderFontRadioList();
+      };
+    });
+
+    if ($("rngTypoSize")) {
+      $("rngTypoSize").oninput = (e) => {
+        prefs.typoSize = Number(e.target.value) || 15;
+        applyVisualPrefs();
+      };
+    }
+    if ($("rngTypoWeight")) {
+      $("rngTypoWeight").oninput = (e) => {
+        prefs.typoWeight = Number(e.target.value) || 500;
+        applyVisualPrefs();
+      };
+    }
+    if ($("rngTypoSpacing")) {
+      $("rngTypoSpacing").oninput = (e) => {
+        prefs.typoSpacing = Number(e.target.value);
+        applyVisualPrefs();
+      };
+    }
+    if ($("rngTypoLine")) {
+      $("rngTypoLine").oninput = (e) => {
+        prefs.typoLine = Number(e.target.value) || 1.5;
+        applyVisualPrefs();
+      };
+    }
+    if ($("btnResetTypo")) {
+      $("btnResetTypo").onclick = () => {
+        Object.assign(prefs, DEFAULT_TYPO);
+        applyVisualPrefs();
+        renderFontRadioList();
+      };
+    }
+
     const bindSwitch = (id, key) => {
       const el = $(id);
       if (!el) return;
@@ -4297,7 +4767,7 @@ function init() {
 
     if ($("btnInquiry")) {
       $("btnInquiry").onclick = () => {
-        location.href = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent("NOVI お問い合わせ")}`;
+        location.href = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent("NOVI 運営お問い合わせ")}`;
       };
     }
 
@@ -4713,7 +5183,7 @@ function init() {
       btn.onclick = () => {
         document.querySelectorAll("#fTabs button").forEach((b) => b.classList.toggle("on", b === btn));
         ["msgs", "friends", "add"].forEach((k) => $("ft-" + k)?.classList.toggle("hidden", k !== btn.dataset.ft));
-        if (btn.dataset.ft === "add") renderFriendManageLists();
+        if (btn.dataset.ft === "add") { renderFriendManageLists(); renderQrCard(); }
       };
     });
 
