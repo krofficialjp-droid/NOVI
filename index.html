@@ -1252,8 +1252,8 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
         <div id="inline-privacy" class="ds-inline-panel hidden">
           <div class="trow"><div><div>オンライン状態表示</div><div class="note">オフにすると相手にオフライン表示になります</div></div><div id="swOnline" class="sw on"></div></div>
           <div class="trow"><div><div>IDで検索されるのを許可</div><div class="note">検索可否の最終制御はサーバー側設定が必要です</div></div><div id="swAllowIdSearch" class="sw on"></div></div>
-          <div class="trow"><div><div>■ 入力中を表示する</div><div class="note">相手への入力中表示は準備中です</div></div><div id="swShowTyping" class="sw on"></div></div>
-          <div class="trow"><div><div>● 既読を表示する</div><div class="note">既読のサーバー同期は準備中です</div></div><div id="swReadReceipt" class="sw on"></div></div>
+          <div class="trow"><div><div>■ 入力中を表示する</div><div class="note">オンにすると相手に入力中と表示されます</div></div><div id="swShowTyping" class="sw on"></div></div>
+          <div class="trow"><div><div>● 既読を表示する</div><div class="note">オンにすると相手に既読が表示されます</div></div><div id="swReadReceipt" class="sw on"></div></div>
         </div>
 
         <button type="button" class="ds-item" data-inline="inline-devices">
@@ -1377,8 +1377,8 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center">
           <div>
-            <div style="font-weight:700;font-size:13.5px">現在のバージョン：<span id="appVersionLbl">v3.3.2</span></div>
-            <div class="note" id="appUpdateStatusLbl">v3.3.2</div>
+            <div style="font-weight:700;font-size:13.5px">現在のバージョン：<span id="appVersionLbl">v3.3.6</span></div>
+            <div class="note" id="appUpdateStatusLbl">v3.3.6</div>
           </div>
           <button id="btnCheckUpdateApply" class="refresh" type="button">更新確認・適用</button>
         </div>
@@ -3957,7 +3957,7 @@ var qrcode = function() {
 
 </script>
 <script>
-const DEFAULT_APP_VERSION = "v3.3.2";
+const DEFAULT_APP_VERSION = "v3.3.6";
 let APP_VERSION = DEFAULT_APP_VERSION;
 const SUPABASE_URL = "https://wnfcdvcxmcknngszqgby.supabase.co";
 const SUPABASE_KEY = "sb_publishable_lwUdAZRr69ZFUQxPVPVGgA_l9Z9eSLL";
@@ -4928,7 +4928,7 @@ function applySyncedPeerProfile(updated) {
   const key = updated.novi_id || updated.user_id;
   if (key && dir[key]) {
     dir[key].username = updated.username || dir[key].username;
-    dir[key].avatar_url = updated.avatar_url || dir[key].avatar_url;
+    dir[key].avatar_url = updated.avatar_url || "";
     dir[key].online_status = updated.online_status;
     if (updated.last_active) dir[key].last_active = updated.last_active;
     saveFriendsDirectory(dir);
@@ -4957,6 +4957,19 @@ function applySyncedPeerProfile(updated) {
   renderChatList();
   renderFriendManageLists();
   loadFeed();
+}
+
+async function saveProfileToServer() {
+  if (!sb || !me) return false;
+  const { error } = await sb.from("profiles").upsert({
+    user_id: me,
+    username: prof.username,
+    novi_id: prof.novi_id,
+    bio: prof.bio,
+    avatar_url: prof.avatar_url || "",
+    cover_url: prof.cover_url || ""
+  }, { onConflict: "user_id" });
+  return !error;
 }
 
 async function syncAllProfilesFromServer() {
@@ -5011,6 +5024,21 @@ async function handleIncomingFriendRequestPayload(payload) {
 }
 
 let liveSyncTimer = null;
+const peerTypingUntil = new Map();
+let lastTypingSentAt = 0;
+async function markConversationRead(convId, peerUid) {
+  if (!sb || !me || !convId || !peerUid || prefs.readReceipt === false) return;
+  try {
+    await sb.rpc("mark_messages_read", { p_conversation_id: convId });
+  } catch (_) {}
+}
+function sendTypingSignal() {
+  if (!chat.peerUid || chat.isGroup || prefs.showTyping === false) return;
+  const now = Date.now();
+  if (now - lastTypingSentAt < 2000) return;
+  lastTypingSentAt = now;
+  sendUserSignal(`novi-friend:${chat.peerUid}`, "typing", { fromUid: me, targetUid: chat.peerUid });
+}
 let friendSyncInFlight = false;
 let messageDbSyncInFlight = false;
 
@@ -5145,7 +5173,7 @@ async function syncMessagesFromDb() {
     if (!usable.length) return;
     const convIds = usable.map((c) => c.id);
     const { data: rows, error } = await sb.from("messages")
-      .select("id, conversation_id, sender, content, created_at")
+      .select("id, conversation_id, sender, content, created_at, read_at")
       .in("conversation_id", convIds)
       .order("created_at", { ascending: false })
       .limit(300);
@@ -5173,16 +5201,24 @@ async function syncMessagesFromDb() {
       const known = new Set(store[rid].messages.map((m) => m.dbId).filter(Boolean));
       const convRows = rows.filter((r) => r.conversation_id === conv.id).reverse();
       for (const row of convRows) {
-        if (!row.id || known.has(row.id)) continue;
+        if (!row.id) continue;
+        if (known.has(row.id)) {
+          const existing = store[rid].messages.find((m) => m.dbId === row.id);
+          if (existing && row.sender === me && row.read_at && !existing.read) {
+            existing.read = true;
+            changed = true;
+          }
+          continue;
+        }
         const d = new Date(row.created_at || Date.now());
-        const mine = row.sender === me;
+        const mine = row.sender_id === me;
         const isOpen = chat.id === rid && document.visibilityState === "visible";
         store[rid].messages.push({
           dbId: row.id,
           mine,
           text: row.content,
           time: `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`,
-          read: mine ? false : isOpen
+          read: mine ? !!row.read_at : isOpen
         });
         known.add(row.id);
         changed = true;
@@ -5190,6 +5226,9 @@ async function syncMessagesFromDb() {
           notifications.push({ name: store[rid].name, content: row.content });
         }
       }
+    }
+    if (chat.id && store[chat.id]?.convId && store[chat.id]?.peerUid && document.visibilityState === "visible") {
+      markConversationRead(store[chat.id].convId, store[chat.id].peerUid);
     }
     if (changed) {
       saveChatStore(store);
@@ -5210,12 +5249,96 @@ async function syncMessagesFromDb() {
   }
 }
 
+let groupSyncInFlight = false;
+async function syncGroupsFromDb() {
+  if (!sb || !me || groupSyncInFlight) return;
+  groupSyncInFlight = true;
+  try {
+    const { data: myMemberships, error } = await sb.from("group_members")
+      .select("group_id").eq("user_id", me);
+    if (error || !Array.isArray(myMemberships)) return;
+    const groupIds = [...new Set(myMemberships.map((x) => x.group_id).filter(Boolean))];
+    const store = getChatStore();
+    if (!groupIds.length) return;
+    const [{ data: groups }, { data: members }, { data: rows }] = await Promise.all([
+      sb.from("groups").select("id, name, mono, badge, photo, created_by").in("id", groupIds),
+      sb.from("group_members").select("group_id, user_id").in("group_id", groupIds),
+      sb.from("group_messages").select("id, group_id, sender_id, content, created_at")
+        .in("group_id", groupIds).order("created_at", { ascending: false }).limit(300)
+    ]);
+    if (!Array.isArray(groups)) return;
+    const memberUids = [...new Set((members || []).map((x) => x.user_id).filter(Boolean))];
+    let profiles = [];
+    if (memberUids.length) {
+      const res = await sb.from("profiles")
+        .select("user_id, novi_id, username, avatar_url, online_status, last_active")
+        .in("user_id", memberUids);
+      if (Array.isArray(res.data)) profiles = res.data;
+    }
+    const byUid = new Map(profiles.map((x) => [x.user_id, x]));
+    let changed = false;
+    const notifications = [];
+    for (const g of groups) {
+      const rid = "grp_" + g.id;
+      const memberIds = (members || [])
+        .filter((x) => x.group_id === g.id && x.user_id !== me)
+        .map((x) => byUid.get(x.user_id)?.novi_id)
+        .filter(Boolean);
+      if (!store[rid]) {
+        store[rid] = { id: rid, messages: [] };
+        changed = true;
+      }
+      Object.assign(store[rid], {
+        id: rid, serverGroupId: g.id, name: g.name || "グループ",
+        mono: g.mono || "", badge: g.badge || "🌌", photo: g.photo || "",
+        members: memberIds, isGroup: true
+      });
+      store[rid].messages = store[rid].messages || [];
+      const known = new Set(store[rid].messages.map((m) => m.dbId).filter(Boolean));
+      const groupRows = (rows || []).filter((r) => r.group_id === g.id).reverse();
+      for (const row of groupRows) {
+        if (!row.id || known.has(row.id)) continue;
+        const d = new Date(row.created_at || Date.now());
+        const mine = row.sender_id === me;
+        const isOpen = chat.id === rid && document.visibilityState === "visible";
+        store[rid].messages.push({
+          dbId: row.id, mine, text: row.content,
+          time: `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`,
+          read: mine ? false : isOpen
+        });
+        changed = true;
+        if (!mine && !isOpen && Date.now() - d.getTime() < 120000) {
+          notifications.push({ name: store[rid].name, content: row.content });
+        }
+      }
+    }
+    saveChatStore(store);
+    if (chat.id && store[chat.id]) {
+      chat.messages = store[chat.id].messages || [];
+      chat.name = store[chat.id].name || chat.name;
+      if ($("chName")) $("chName").textContent = chat.name;
+      updateChatHeaderStatus();
+      renderChatMessages();
+    }
+    renderChatList();
+    notifications.slice(-3).forEach((n) => {
+      const preview = String(n.content || "").startsWith("data:image") ? "📷 写真" : String(n.content || "");
+      triggerInAppNotification("message", `💬 ${n.name}: ${preview}`);
+    });
+  } catch (_) {
+  } finally {
+    groupSyncInFlight = false;
+  }
+}
+
 function startLiveSyncPolling() {
   stopLiveSyncPolling();
   const tick = () => {
     if (!me || document.visibilityState !== "visible") return;
     syncFriendRequestsFromDb();
     syncMessagesFromDb();
+    syncGroupsFromDb();
+    syncAllProfilesFromServer().then(() => updateChatHeaderStatus());
   };
   liveSyncTimer = setInterval(tick, 4000);
   setTimeout(tick, 600);
@@ -5294,6 +5417,12 @@ async function initGlobalRealtimeProfileSync() {
     .on("broadcast", { event: "friend_reject" }, ({ payload }) => {
       handleIncomingFriendRejectPayload(payload);
     })
+    .on("broadcast", { event: "typing" }, ({ payload }) => {
+      if (!payload?.fromUid || payload.targetUid !== me) return;
+      peerTypingUntil.set(payload.fromUid, Date.now() + 3500);
+      updateChatHeaderStatus();
+      setTimeout(updateChatHeaderStatus, 3600);
+    })
     .subscribe();
 
   if (friendDbChannel) sb.removeChannel(friendDbChannel);
@@ -5346,6 +5475,7 @@ async function initGlobalRealtimeProfileSync() {
         read: mine ? false : isOpen
       });
       saveChatStore(store);
+      if (!mine && isOpen) markConversationRead(row.conversation_id, row.sender);
       if (chat.id === targetRoom.id) {
         chat.messages = targetRoom.messages;
         renderChatMessages();
@@ -6418,10 +6548,14 @@ function updateChatHeaderStatus() {
   if (!$("chSub") || !chat.id) return;
   if (chat.isGroup) {
     const rm = getChatStore()[chat.id];
-    $("chSub").textContent = `${getGroupOnlineCount(rm?.members || [])}人がオンライン中（この端末内）`;
+    $("chSub").textContent = `${getGroupOnlineCount(rm?.members || [])}人がオンライン中`;
     return;
   }
   const peer = getFriendsDirectory()[chat.peerId];
+  if (chat.peerUid && (peerTypingUntil.get(chat.peerUid) || 0) > Date.now()) {
+    $("chSub").textContent = "入力中...";
+    return;
+  }
   $("chSub").textContent = isPeerOnline(peer) ? "● オンライン" : "○ オフライン";
 }
 
@@ -7007,7 +7141,7 @@ async function openChatRoom(roomId) {
       try {
         const { data: dbMsgs } = await sb
           .from("messages")
-          .select("id, sender, content, created_at")
+          .select("id, sender, content, created_at, read_at")
           .eq("conversation_id", convId)
           .order("created_at", { ascending: true });
         if (Array.isArray(dbMsgs) && dbMsgs.length) {
@@ -7018,7 +7152,7 @@ async function openChatRoom(roomId) {
               mine: m.sender === me,
               text: m.content,
               time: `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`,
-              read: m.sender !== me
+              read: m.sender === me ? !!m.read_at : true
             };
           });
           const s3 = getChatStore();
@@ -7031,6 +7165,7 @@ async function openChatRoom(roomId) {
             renderChatMessages();
           }
         }
+        markConversationRead(convId, chat.peerUid);
       } catch (_) {}
     }
   }
@@ -7153,6 +7288,27 @@ async function appendChatMessage(text, mine = true) {
   renderChatMessages();
   renderChatList();
 
+  if (mine && chat.isGroup) {
+    let sent = false;
+    const serverGroupId = store[chat.id].serverGroupId;
+    if (sb && me && serverGroupId) {
+      try {
+        const { data, error } = await sb.from("group_messages")
+          .insert({ group_id: serverGroupId, sender_id: me, content: text })
+          .select("id").maybeSingle();
+        if (!error) {
+          sent = true;
+          if (data?.id) msgObj.dbId = data.id;
+        }
+      } catch (_) {}
+    }
+    if (!sent) msgObj.failed = true;
+    saveChatStore(store);
+    chat.messages = store[chat.id].messages;
+    renderChatMessages();
+    renderChatList();
+  }
+
   if (mine && !chat.isGroup) {
     let sent = false;
     if (sb && me && chat.peerUid) {
@@ -7233,8 +7389,8 @@ function cleanupCallMedia() {
 }
 
 function sendCallSignal(payload) {
-  if (!payload?.to) return;
-  sendUserSignal(`novi-call:${payload.to}`, "signal", { ...payload, from: me });
+  if (!payload?.to) return Promise.resolve(false);
+  return sendUserSignal(`novi-call:${payload.to}`, "signal", { ...payload, from: me });
 }
 
 function startCallTimer() {
@@ -7292,9 +7448,10 @@ function appendCallLogIfCurrentChat(text, mine = true) {
   }
 }
 
-function initCallSignaling() {
+let callSignalingRetry = 0;
+async function initCallSignaling() {
   if (!sb || !me) return;
-  ensureRealtimeAuth();
+  await ensureRealtimeAuth();
   if (callChannel) sb.removeChannel(callChannel);
   callChannel = privateBroadcastChannel(`novi-call:${me}`);
   callChannel
@@ -7357,7 +7514,13 @@ function initCallSignaling() {
         callPeerUid = null;
       }
     })
-    .subscribe();
+    .subscribe((status) => {
+      if (status === "SUBSCRIBED") callSignalingRetry = 0;
+      if ((status === "CHANNEL_ERROR" || status === "TIMED_OUT") && me && callSignalingRetry < 3) {
+        callSignalingRetry++;
+        setTimeout(() => { if (me) initCallSignaling(); }, 1200 * callSignalingRetry);
+      }
+    });
 }
 
 async function startCall(isVideo) {
@@ -7402,7 +7565,7 @@ async function startCall(isVideo) {
     callStream.getTracks().forEach((tr) => pc.addTrack(tr, callStream));
     const offer = await pc.createOffer();
     await pc.setLocalDescription(offer);
-    sendCallSignal({
+    const offerSent = await sendCallSignal({
       type: "offer",
       to: callPeerUid,
       callerName: prof.username || "NOVIユーザー",
@@ -7410,6 +7573,7 @@ async function startCall(isVideo) {
       isVideo: !!isVideo,
       sdp: pc.localDescription
     });
+    if (!offerSent && $("callTimer")) $("callTimer").textContent = "着信を送れませんでした。相手にアプリを開き直してもらってください";
   } catch (_) {
     cleanupCallMedia();
     $("callOverlay")?.classList.add("hidden");
@@ -7455,7 +7619,7 @@ async function acceptIncomingCall() {
     const answer = await pc.createAnswer();
     await pc.setLocalDescription(answer);
     pendingIncomingCall = null;
-    sendCallSignal({ type: "answer", to: callPeerUid, sdp: pc.localDescription });
+    await sendCallSignal({ type: "answer", to: callPeerUid, sdp: pc.localDescription });
   } catch (_) {
     sendCallSignal({ type: "reject", to: callPeerUid });
     cleanupCallMedia();
@@ -8411,7 +8575,7 @@ function init() {
     }
     if ($("btnProfCropCancel")) $("btnProfCropCancel").onclick = () => $("profCropModal")?.classList.add("hidden");
     if ($("btnProfCropApply")) {
-      $("btnProfCropApply").onclick = () => {
+      $("btnProfCropApply").onclick = async () => {
         const canvas = $("profCropCanvas");
         if (!canvas) return;
         const dataUrl = canvas.toDataURL("image/webp", 0.9);
@@ -8422,6 +8586,8 @@ function init() {
         renderProfile();
         if (chat.id) renderChatMessages();
         $("profCropModal")?.classList.add("hidden");
+        const saved = await saveProfileToServer();
+        if (!saved) triggerInAppNotification("system", "アイコンをサーバーに保存できませんでした");
       };
     }
 
@@ -8873,7 +9039,7 @@ function init() {
       };
     }
     if ($("btnGrpSave")) {
-      $("btnGrpSave").onclick = () => {
+      $("btnGrpSave").onclick = async () => {
         const members = Array.from(grpSelectedIds);
         if (members.length < 1) {
           if ($("grpErrMsg")) $("grpErrMsg").textContent = "1人ではグループを作成できません。招待する友だちを1人以上選択してください。";
@@ -8882,21 +9048,58 @@ function init() {
         const name = ($("grpNameIn")?.value || "").trim() || "グループ";
         const mono = ($("grpMonoIn")?.value || "").trim();
         const store = getChatStore();
-        const id = grpEditId || ("grp_" + Date.now().toString(36));
+        const dir = getFriendsDirectory();
+        const memberUids = members.map((id) => dir[id]?.user_id).filter(Boolean);
+        let serverGroupId = grpEditId ? store[grpEditId]?.serverGroupId : null;
+        if (!sb || !me || memberUids.length !== members.length) {
+          if ($("grpErrMsg")) $("grpErrMsg").textContent = "サーバーに保存できませんでした。ログイン状態とフレンド情報を確認してください。";
+          return;
+        }
+        try {
+          if (serverGroupId) {
+            const { error } = await sb.from("groups")
+              .update({ name, mono, badge: grpSelBadge, photo: grpPhotoData })
+              .eq("id", serverGroupId);
+            if (error) throw error;
+          } else {
+            const { data, error } = await sb.from("groups")
+              .insert({ name, mono, badge: grpSelBadge, photo: grpPhotoData, created_by: me })
+              .select("id").maybeSingle();
+            if (error || !data?.id) throw error || new Error("group create failed");
+            serverGroupId = data.id;
+          }
+          const rows = [me, ...memberUids].map((uid) => ({ group_id: serverGroupId, user_id: uid }));
+          const { error: memberErr } = await sb.from("group_members")
+            .upsert(rows, { onConflict: "group_id,user_id" });
+          if (memberErr) throw memberErr;
+        } catch (e) {
+          if ($("grpErrMsg")) $("grpErrMsg").textContent = "サーバーに保存できませんでした：" + (e?.message || e);
+          return;
+        }
+        const id = "grp_" + serverGroupId;
         store[id] = {
-          ...(store[id] || { messages: [] }),
-          id, name, mono, badge: grpSelBadge, photo: grpPhotoData, members, isGroup: true
+          ...(store[id] || store[grpEditId] || { messages: [] }),
+          id, serverGroupId, name, mono, badge: grpSelBadge, photo: grpPhotoData, members, isGroup: true
         };
+        if (grpEditId && grpEditId !== id) delete store[grpEditId];
         saveChatStore(store);
         $("groupModal")?.classList.add("hidden");
         renderChatList();
         openChatRoom(id);
+        syncGroupsFromDb();
       };
     }
     if ($("btnGrpLeave")) {
-      $("btnGrpLeave").onclick = () => {
+      $("btnGrpLeave").onclick = async () => {
         if (!grpEditId) return;
         const store = getChatStore();
+        const serverGroupId = store[grpEditId]?.serverGroupId;
+        if (sb && me && serverGroupId) {
+          try {
+            await sb.from("group_members").delete()
+              .eq("group_id", serverGroupId).eq("user_id", me);
+          } catch (_) {}
+        }
         delete store[grpEditId];
         saveChatStore(store);
         $("groupModal")?.classList.add("hidden");
@@ -8907,7 +9110,7 @@ function init() {
 
     if ($("chBack")) $("chBack").onclick = () => handleBackStep();
     if ($("chInput")) {
-      $("chInput").oninput = () => updateChatHeaderStatus();
+      $("chInput").oninput = () => { sendTypingSignal(); };
       $("chInput").onkeydown = (e) => {
         if (e.key === "Enter") $("chSend")?.click();
       };
@@ -9028,7 +9231,7 @@ function init() {
         try {
           const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
           recChunks = [];
-          mediaRec = new MediaRecorder(stream);
+          mediaRec = new MediaRecorder(stream, { audioBitsPerSecond: 32000 });
           mediaRec.ondataavailable = (ev) => { if (ev.data.size > 0) recChunks.push(ev.data); };
           mediaRec.onstop = () => {
             stream.getTracks().forEach((t) => t.stop());
