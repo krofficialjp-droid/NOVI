@@ -95,31 +95,6 @@ body.font-emboss {
   pointer-events: none;
 }
 
-/* 画面下部トースト */
-#exitToast {
-  position: fixed;
-  left: 50%;
-  bottom: calc(max(env(safe-area-inset-bottom, 0px), 16px) + 76px);
-  transform: translateX(-50%) translateY(10px);
-  z-index: 220;
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: rgba(18, 21, 34, 0.94);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 700;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.22s ease, transform 0.22s ease;
-  white-space: nowrap;
-}
-#exitToast.show {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
 /* パスコードロック */
 #lockScreen {
   position: fixed; inset: 0; z-index: 160; background: var(--bg);
@@ -294,15 +269,9 @@ textarea { resize: none; min-height: 82px; }
 
 /* 友だち一覧・トーク一覧行 */
 .friend-row-card {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 11px 14px;
-  border-radius: 18px;
+  display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 18px;
   background: linear-gradient(155deg, rgba(255, 255, 255, 0.1), color-mix(in srgb, var(--card) 75%, transparent));
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  cursor: pointer;
-  transition: transform 0.15s ease, border-color 0.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.16); cursor: pointer;
 }
 .friend-row-card:active { transform: scale(0.985); }
 
@@ -335,34 +304,18 @@ textarea { resize: none; min-height: 82px; }
   display: grid; place-items: center; flex-shrink: 0;
 }
 
-/* グループ作成モーダル内：バッジグリッド＆横並び友だち選択 */
-.grp-badge-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  margin-top: 10px;
-}
+.grp-badge-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
 .grp-badge-btn {
-  height: 46px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--text);
-  font-size: 20px;
-  line-height: 1;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
+  height: 46px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04); color: var(--text); font-size: 20px; line-height: 1;
+  display: grid; place-items: center; cursor: pointer;
 }
 .grp-badge-btn.on {
   border-color: var(--accent);
   background: color-mix(in srgb, var(--accent) 26%, rgba(255, 255, 255, 0.06));
-  box-shadow: 0 0 12px color-mix(in srgb, var(--glow) 35%, transparent);
 }
 
-.grp-horiz-strip {
-  display: flex; gap: 10px; overflow-x: auto; padding: 8px 4px 10px; scrollbar-width: none;
-}
+.grp-horiz-strip { display: flex; gap: 10px; overflow-x: auto; padding: 8px 4px 10px; scrollbar-width: none; }
 .grp-horiz-strip::-webkit-scrollbar { display: none; }
 .grp-horiz-member {
   display: flex; flex-direction: column; align-items: center; gap: 5px; width: 68px; flex-shrink: 0;
@@ -384,14 +337,12 @@ textarea { resize: none; min-height: 82px; }
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 
-/* サウンド＆着信音カスタマイズUI */
 .sound-card-row {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
   padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.1); margin-top: 8px;
 }
 
-/* タイポグラフィプレビュー＆リスト */
 .typo-preview-card {
   margin-top: 10px; padding: 14px; border-radius: 18px;
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), color-mix(in srgb, var(--accent) 14%, rgba(10, 14, 26, 0.75)));
@@ -725,7 +676,6 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
 </head>
 <body>
 <canvas id="bgCanvas"></canvas>
-<div id="exitToast" role="status" aria-live="polite">もう一度押して終了</div>
 
 <!-- 4桁パスコードロック -->
 <div id="lockScreen" class="hidden">
@@ -744,7 +694,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
   <div class="card">
     <div class="tabs" id="authTabs">
       <button type="button" class="on" data-mode="login">ログイン</button>
-      <button type="button" data-mode="signup">新規登録</button>
+      <button type="button" class="on" data-mode="signup" style="background:transparent">新規登録</button>
     </div>
     <div id="signupExtraBox" class="hidden" style="margin-bottom:10px">
       <div class="note">ログインID（英小文字・数字・_ の3〜20文字）</div>
@@ -997,13 +947,9 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
         <button id="btnOpenCreateGroup" class="refresh" type="button">＋ グループ作成</button>
       </div>
 
-      <!-- トーク一覧（フレンド・追加した相手・グループすべて表示＋グループはオンライン人数表示） -->
       <div id="ft-msgs" class="wg"></div>
-
-      <!-- 友だち一覧（LINE風縦並び：左丸アイコン・右名前・ID・オンライン・未読バッジ） -->
       <div id="ft-friends" class="wg hidden"></div>
 
-      <!-- フレンド追加画面 -->
       <div id="ft-add" class="hidden">
         <div class="card" style="margin-bottom:12px">
           <div style="font-weight:800;font-size:14px;margin-bottom:6px">フレンド申請</div>
@@ -1426,7 +1372,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center">
           <div>
-            <div style="font-weight:700;font-size:13.5px">現在のバージョン：<span id="appVersionLbl">v3.1.0</span></div>
+            <div style="font-weight:700;font-size:13.5px">現在のバージョン：<span id="appVersionLbl">v3.2.0</span></div>
             <div class="note" id="appUpdateStatusLbl">最新状態です</div>
           </div>
           <button id="btnCheckUpdateApply" class="refresh" type="button">更新確認・適用</button>
@@ -1555,7 +1501,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
   </div>
 </div>
 
-<!-- グループ作成・編集モーダル（画像に合わせてすっきり修正） -->
+<!-- グループ作成・編集モーダル -->
 <div class="modal hidden" id="groupModal">
   <div class="card">
     <h2 style="margin-top:0">👥 グループチャット</h2>
@@ -1672,7 +1618,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
 </div>
 
 <script>
-const APP_VERSION = "v3.1.0";
+const APP_VERSION = "v3.2.0";
 const SUPABASE_URL = "https://wnfcdvcxmcknngszqgby.supabase.co";
 const SUPABASE_KEY = "sb_publishable_lwUdAZRr69ZFUQxPVPVGgA_l9Z9eSLL";
 const ADMIN_EMAIL = "kr.official.jp@gmail.com";
@@ -1906,7 +1852,7 @@ function renderSoundCustomizationUI() {
 }
 
 /* =========================================================
-   GLOBAL TYPOGRAPHY SYSTEM（全36種フォント）
+   GLOBAL TYPOGRAPHY SYSTEM（全36種類フォント）
    ========================================================= */
 const FONT_LIST = [
   { id: "default", name: "標準", cat: "gothic", desc: "バランスに優れた基本システム書体", stack: '"Noto Sans JP", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' },
@@ -2223,36 +2169,11 @@ async function loadLocalVideoBlob(id) {
 }
 
 /* =========================================================
-   NOVI — DOUBLE BACK TO EXIT & SYSTEM BACK NAVIGATION GUARD
+   NOVI — SYSTEM BACK NAVIGATION GUARD
+   ・1回押しても2回・3回連続で押してもスマホ本体のホーム画面に戻らない
+   ・最上位画面ではアプリを終了しない
+   ・通常の画面内移動はそのまま動く
    ========================================================= */
-const DOUBLE_BACK_WINDOW_MS = 2500;
-let lastTopBackAt = 0;
-let exitToastTimer = null;
-
-function showBottomExitToast(msg = "もう一度押して終了") {
-  const el = $("exitToast");
-  if (!el) return;
-  el.textContent = msg;
-  el.classList.add("show");
-  clearTimeout(exitToastTimer);
-  exitToastTimer = setTimeout(() => {
-    el.classList.remove("show");
-  }, 1800);
-}
-
-function executeAppExit() {
-  setAppActivePresence(false);
-  if (window.navigator && navigator.app && typeof navigator.app.exitApp === "function") {
-    navigator.app.exitApp();
-    return;
-  }
-  if (window.ReactNativeWebView && typeof window.ReactNativeWebView.postMessage === "function") {
-    window.ReactNativeWebView.postMessage("EXIT_APP");
-    return;
-  }
-  try { window.close(); } catch (_) {}
-}
-
 function renderViewOnly(view) {
   curView = view;
   document.body.classList.toggle("in-chat", view === "chat");
@@ -2317,30 +2238,22 @@ function handleBackStep() {
     return true;
   }
 
+  // 画面履歴があれば1つ前の画面へ戻る
   if (viewStack.length > 1) {
     viewStack.pop();
     const prev = viewStack[viewStack.length - 1];
-    lastTopBackAt = 0;
     renderViewOnly(prev);
     return true;
   }
 
-  const now = Date.now();
-  if (lastTopBackAt > 0 && now - lastTopBackAt <= DOUBLE_BACK_WINDOW_MS) {
-    lastTopBackAt = 0;
-    executeAppExit();
-    return true;
-  }
-
-  lastTopBackAt = now;
-  showBottomExitToast("もう一度押して終了");
+  // 最上位画面ではアプリを終了せず、現在画面に留まる
   return true;
 }
 
 function pushAppHistoryGuard() {
   try {
     if (window.history && typeof history.pushState === "function") {
-      history.pushState({ noviBackGuard: true, ts: Date.now() }, "", location.href);
+      history.pushState({ noviStayGuard: true, ts: Date.now() }, "", location.href);
     }
   } catch (_) {}
 }
@@ -2351,8 +2264,9 @@ window.handleAppBackAction = function () {
 };
 
 (function initNavigationGuard() {
-  pushAppHistoryGuard();
-  pushAppHistoryGuard();
+  for (let i = 0; i < 4; i++) {
+    pushAppHistoryGuard();
+  }
 
   window.addEventListener("popstate", () => {
     pushAppHistoryGuard();
@@ -3497,7 +3411,7 @@ function saveFriendState(st) {
 
 function getGroupOnlineCount(members = []) {
   const dir = getFriendsDirectory();
-  let count = isEffectivelyOnline() ? 1 : 0; // 自分
+  let count = isEffectivelyOnline() ? 1 : 0;
   members.forEach((mId) => {
     const f = dir[mId];
     if (f && f.online_status === true) count++;
@@ -3574,7 +3488,6 @@ function renderChatList() {
   const store = getChatStore();
   const dir = getFriendsDirectory();
 
-  // フレンドと追加したグループをすべて統合表示
   const entries = [];
   Object.values(dir).forEach((f) => {
     const rid = "room_" + f.novi_id;
@@ -4251,7 +4164,6 @@ async function sendFriendRequestToId(rawId) {
     } catch (_) {}
   }
 
-  // 相手端末へリアルタイムブロードキャストでフレンド申請を送信
   if (friendReqChannel) {
     friendReqChannel.send({
       type: "broadcast",
@@ -4267,7 +4179,6 @@ async function sendFriendRequestToId(rawId) {
     });
   }
 
-  // 自分側にも友だちとして追加（フレンド一覧・フレンド管理・トーク一覧に反映）
   const dir = getFriendsDirectory();
   dir[q] = {
     user_id: targetUid,
