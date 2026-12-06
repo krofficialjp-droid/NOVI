@@ -100,19 +100,36 @@ body.font-emboss {
   pointer-events: none;
 }
 
-/* パスコードロック */
-#lockScreen {
+/* 画面下部トースト（「もう一度押して終了」など） */
+#exitToast {
   position: fixed;
-  inset: 0;
-  z-index: 160;
-  background: var(--bg);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
+  left: 50%;
+  bottom: calc(max(env(safe-area-inset-bottom, 0px), 16px) + 76px);
+  transform: translateX(-50%) translateY(10px);
+  z-index: 220;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(18, 21, 34, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  white-space: nowrap;
+}
+#exitToast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
+/* パスコードロック */
+#lockScreen {
+  position: fixed; inset: 0; z-index: 160; background: var(--bg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px;
+}
 .pin-dots { display: flex; gap: 14px; margin: 18px 0 22px; }
 .pin-dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--sub); display: block; transition: all calc(0.18s / var(--anim-speed)) ease; }
 .pin-dots i.on { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 12px var(--glow); }
@@ -121,22 +138,18 @@ body.font-emboss {
   width: 66px; height: 66px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.18);
   background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   color: var(--text); font-size: 21px; font-weight: 700; display: grid; place-items: center; cursor: pointer;
-  transition: transform calc(0.14s / var(--anim-speed)) ease;
 }
-.pin-btn:active { transform: scale(0.92); }
 
 /* 認証画面 */
 #auth, #mfa {
   position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column;
   justify-content: center; padding: 24px; max-width: 440px; margin: 0 auto; overflow-y: auto;
 }
-
 .logo-hero {
   font-size: 34px; font-weight: 800; letter-spacing: 0.14em; text-align: center;
   background: linear-gradient(135deg, #fff, var(--accent));
   -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px;
 }
-
 .pw-box { position: relative; display: flex; align-items: center; margin-top: 4px; }
 .pw-box input { padding-right: 44px; }
 .pw-eye-btn {
@@ -175,7 +188,7 @@ body.in-chat main, body.in-settings main {
 }
 .view { max-width: 600px; margin: 0 auto; width: 100%; }
 
-/* リキッドグラスカード */
+/* カード */
 .card, .wcard, .ncard {
   position: relative;
   background: linear-gradient(
@@ -195,18 +208,9 @@ body.in-chat main, body.in-settings main {
   transition: transform calc(0.2s / var(--anim-speed)) cubic-bezier(0.22, 1, 0.36, 1), border-color calc(0.25s / var(--anim-speed)) ease;
 }
 
-body.glass-on .card, body.glass-on .wcard, body.glass-on .ncard, body.glass-on .modal .card, body.glass-on .ds-group, body.glass-on .ds-inline-panel {
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) contrast(1.05);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) contrast(1.05);
-}
-
 .card::after, .wcard::after {
   content: ""; position: absolute; top: 0; left: 12%; right: 12%; height: 1px;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.58), transparent); pointer-events: none;
-}
-
-body:not(.glass-on) .card, body:not(.glass-on) .wcard, body:not(.glass-on) .ncard, body:not(.glass-on) .ds-group, body:not(.glass-on) .ds-inline-panel {
-  backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--card);
 }
 
 .sec { margin-bottom: 22px; }
@@ -221,7 +225,6 @@ body:not(.glass-on) .card, body:not(.glass-on) .wcard, body:not(.glass-on) .ncar
   width: 100%; background: rgba(8, 11, 20, 0.65); border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 14px; padding: 12px 14px; color: var(--text); font-size: 14px; outline: none;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  transition: border-color calc(0.2s / var(--anim-speed)) ease, box-shadow calc(0.2s / var(--anim-speed)) ease;
 }
 .in:focus, textarea:focus, select:focus {
   border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--glow) 25%, transparent);
@@ -243,9 +246,7 @@ textarea { resize: none; min-height: 82px; }
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
   color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  transition: transform calc(0.15s / var(--anim-speed)) ease;
 }
-.logout:active, .refresh:active { transform: scale(0.95); }
 
 .danger-btn {
   width: 100%; padding: 11px; border-radius: 14px; border: 1px solid rgba(255, 107, 122, 0.45);
@@ -278,7 +279,6 @@ textarea { resize: none; min-height: 82px; }
 .tabs button {
   flex: 1; white-space: nowrap; padding: 8px 10px; border: 0; border-radius: 12px;
   background: transparent; color: var(--sub); font-size: 12px; font-weight: 700; cursor: pointer;
-  transition: all calc(0.18s / var(--anim-speed)) ease;
 }
 .tabs button.on {
   background: color-mix(in srgb, var(--accent) 28%, rgba(255, 255, 255, 0.08));
@@ -666,6 +666,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
 </head>
 <body>
 <canvas id="bgCanvas"></canvas>
+<div id="exitToast" role="status" aria-live="polite">もう一度押して終了</div>
 
 <!-- 4桁パスコードロック -->
 <div id="lockScreen" class="hidden">
@@ -755,12 +756,12 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
       </div>
     </div>
 
-    <!-- 2. 便利ツール（逆算アラーム改善版） -->
+    <!-- 2. 便利ツール（動物と話すは準備中） -->
     <div class="view hidden" id="v-tools">
       <div class="tabs" id="toolTabs">
         <button type="button" class="on" data-tt="alarm" data-i18n="tab_alarm">⏰ 逆算アラーム</button>
         <button type="button" data-tt="capsule" data-i18n="tab_capsule">⏳ カプセル</button>
-        <button type="button" data-tt="animal" data-i18n="tab_animal">🐾 動物と話す</button>
+        <button type="button" data-tt="animal" data-i18n="tab_animal">🐾 動物と話す（準備中）</button>
       </div>
 
       <div id="tt-alarm" class="card">
@@ -775,7 +776,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
 
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
           <span class="note" data-i18n="alarm_target_lbl">予定・電車の出発時刻</span>
-          <button type="button" class="refresh" id="btnAlarmPlus30" style="padding:4px 10px">+30分先をセット</button>
+          <button type="button" class="refresh" id="btnAlarmPlus30" style="padding:4px 10px">+30分先</button>
         </div>
         <input id="alarmTarget" type="time" class="in" style="margin-top:5px">
         <div class="chips" style="margin-top:8px">
@@ -830,19 +831,8 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
       </div>
 
       <div id="tt-animal" class="card hidden">
-        <div class="chips" id="animalChips">
-          <button type="button" class="chip on" data-ani="cat">🐱 ねこ</button>
-          <button type="button" class="chip" data-ani="dog">🐶 いぬ</button>
-          <button type="button" class="chip" data-ani="bird">🐦 ことり</button>
-        </div>
-        <div style="display:flex;gap:8px;align-items:center;margin-top:10px">
-          <span class="note" id="aniCustomAudioLbl" style="flex:1">音声：合成サウンド</span>
-          <button id="btnPickAniAudio" class="refresh" type="button">🎵 音源選択</button>
-          <input id="aniAudioFile" type="file" accept="audio/*" class="hidden">
-        </div>
-        <input id="aniIn" class="in" style="margin-top:8px" placeholder="動物に話しかけてみよう...">
-        <button id="aniSend" class="primary" type="button">鳴き声で伝える</button>
-        <div id="aniOut" class="note" style="margin-top:10px;font-size:13px;color:var(--text)"></div>
+        <div style="font-weight:800;font-size:15px">🐾 動物と話す</div>
+        <div class="note" style="margin-top:6px">現在準備中です。次期アップデートをお待ちください。</div>
       </div>
     </div>
 
@@ -951,7 +941,6 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
       <div id="ft-msgs" class="wg"></div>
       <div id="ft-friends" class="wg hidden"></div>
 
-      <!-- フレンド追加画面 -->
       <div id="ft-add" class="hidden">
         <div class="card" style="margin-bottom:12px">
           <div style="font-weight:800;font-size:14px;margin-bottom:6px">フレンド申請</div>
@@ -1109,7 +1098,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
       </div>
     </div>
 
-    <!-- 7. 設定画面 -->
+    <!-- 7. 設定画面（グラフィックFPS削除・パーティクル＆アニメーション速度維持・リキッドグラス準備中・お問い合わせ文章送信） -->
     <div class="view hidden" id="v-settings">
       <div class="ds-top">
         <div class="ds-top-left">
@@ -1177,15 +1166,9 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
           <span class="ds-item-chev">›</span>
         </button>
         <div id="inline-notif" class="ds-inline-panel hidden">
+          <div class="trow"><div><div>🌙 おやすみモード</div><div class="note">通知音・バイブを一時停止します</div></div><div id="swDnd" class="sw"></div></div>
           <div class="trow">
-            <div><div>🌙 おやすみモード</div><div class="note">通知音・バイブを一時停止します</div></div>
-            <div id="swDnd" class="sw"></div>
-          </div>
-          <div class="trow">
-            <div>
-              <div>📲 端末への通知</div>
-              <div class="note" id="osNotifStatusTxt">許可されています(アプリを開いている間、裏に回ったときに通知します)</div>
-            </div>
+            <div><div>📲 端末への通知</div><div class="note" id="osNotifStatusTxt">許可されています(アプリを開いている間、裏に回ったときに通知します)</div></div>
             <button id="btnReqOsNotif" class="refresh" type="button">許可確認</button>
           </div>
           <div class="trow"><div><div>💬 メッセージ通知</div></div><div id="swNotifMsg" class="sw on"></div></div>
@@ -1312,44 +1295,23 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
           <div class="font-radio-list" id="fontRadioList"></div>
         </div>
 
-        <button type="button" class="ds-item" data-inline="inline-gfx">
-          <span class="ds-item-left"><span class="ds-item-ico">⚡</span><span class="ds-item-label" data-i18n="item_gfx">グラフィックFPS（10〜240）</span></span>
-          <span class="ds-item-val" id="dsValFps">60 FPS</span>
+        <button type="button" class="ds-item" data-inline="inline-particles">
+          <span class="ds-item-left"><span class="ds-item-ico">✨</span><span class="ds-item-label">パーティクル ＆ アニメーション</span></span>
+          <span class="ds-item-val" id="dsValParticles">ON</span>
           <span class="ds-item-chev">›</span>
         </button>
-        <div id="inline-gfx" class="ds-inline-panel hidden">
-          <div style="display:flex;justify-content:space-between;align-items:center">
-            <div class="note">ターゲットFPS：<strong id="lblFps">60</strong> FPS</div>
-            <button id="btnAutoDetectFps" class="refresh" type="button">端末に合わせて自動設定</button>
-          </div>
-          <input id="rngFps" type="range" min="10" max="240" step="5" value="60" style="margin-top:8px">
-          <div class="trow" style="margin-top:10px"><div><div>✨ パーティクル描画</div></div><div id="swParticles" class="sw on"></div></div>
+        <div id="inline-particles" class="ds-inline-panel hidden">
+          <div class="trow"><div><div>✨ パーティクル描画</div></div><div id="swParticles" class="sw on"></div></div>
           <div class="note" style="margin-top:8px">アニメーション速度：<span id="lblAnimSpd">1.0x</span></div>
           <input id="rngAnimSpeed" type="range" min="0.2" max="2.5" step="0.1" value="1">
         </div>
 
-        <button type="button" class="ds-item" data-inline="inline-glass">
-          <span class="ds-item-left"><span class="ds-item-ico">🫧</span><span class="ds-item-label" data-i18n="item_glass">リキッドグラス効果</span></span>
-          <span class="ds-item-val" id="dsValGlass">ON</span>
+        <button type="button" class="ds-item" data-inline="inline-glass-prep">
+          <span class="ds-item-left"><span class="ds-item-ico">🫧</span><span class="ds-item-label">リキッドグラス効果</span></span>
+          <span class="ds-item-val">準備中</span>
           <span class="ds-item-chev">›</span>
         </button>
-        <div id="inline-glass" class="ds-inline-panel hidden">
-          <div class="trow"><div><div>🫧 リキッドグラス質感</div></div><div id="swGlass" class="sw on"></div></div>
-          <div class="note" style="margin-top:8px">ぼかし（Backdrop Blur）：<span id="lblBlur">22px</span></div>
-          <input id="rngBlur" type="range" min="0" max="44" value="22">
-          <div class="note" style="margin-top:10px">透明度：<span id="lblAlpha">68%</span></div>
-          <input id="rngAlpha" type="range" min="25" max="100" value="68">
-          <div class="note" style="margin-top:10px">彩度：<span id="lblSat">165%</span></div>
-          <input id="rngSat" type="range" min="80" max="240" value="165">
-          <div class="note" style="margin:10px 0 6px">背景光・反射カラープリセット</div>
-          <div class="chips" id="glassTintChips">
-            <button type="button" class="chip sm2 on" data-tint="rgba(96, 165, 250, 0.12)">サファイア光</button>
-            <button type="button" class="chip sm2" data-tint="rgba(167, 139, 250, 0.14)">アメジスト光</button>
-            <button type="button" class="chip sm2" data-tint="rgba(52, 211, 153, 0.13)">エメラルド光</button>
-            <button type="button" class="chip sm2" data-tint="rgba(251, 113, 133, 0.13)">ローズ光</button>
-            <button type="button" class="chip sm2" data-tint="rgba(255, 255, 255, 0.09)">クリスタル</button>
-          </div>
-        </div>
+        <div id="inline-glass-prep" class="ds-inline-panel hidden"><div class="note">リキッドグラス効果は現在準備中です。</div></div>
 
         <button type="button" class="ds-item" data-inline="inline-wp-prep">
           <span class="ds-item-left"><span class="ds-item-ico">🖼️</span><span class="ds-item-label">背景テーマ</span></span>
@@ -1366,7 +1328,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
         <div id="inline-theme-prep" class="ds-inline-panel hidden"><div class="note">テーマプリセットは現在準備中です。</div></div>
       </div>
 
-      <div class="ds-sec-title">バージョン情報・システム稼働</div>
+      <div class="ds-sec-title">バージョン情報・システム稼働・お問い合わせ</div>
       <div class="ds-group" style="padding:14px">
         <div class="sys-status-row" style="margin-bottom:10px">
           <span class="sys-status-dot"></span>
@@ -1374,13 +1336,21 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center">
           <div>
-            <div style="font-weight:700;font-size:13.5px">現在のバージョン：<span id="appVersionLbl">v2.7.0</span></div>
+            <div style="font-weight:700;font-size:13.5px">現在のバージョン：<span id="appVersionLbl">v2.8.0</span></div>
             <div class="note" id="appUpdateStatusLbl">最新状態です</div>
           </div>
           <button id="btnCheckUpdateApply" class="refresh" type="button">更新確認・適用</button>
         </div>
-        <button id="btnInquiry" class="primary" type="button" style="margin-top:12px">📩 運営お問い合わせ（kr.official.jp@gmail.com）</button>
-        <button id="btnExportJson" class="logout" type="button" style="width:100%;margin-top:8px">📦 データをJSONエクスポート</button>
+
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08)">
+          <div style="font-weight:700;font-size:13.5px;margin-bottom:6px">📩 運営お問い合わせ（kr.official.jp@gmail.com）</div>
+          <input id="inqSubjectIn" class="in" placeholder="件名（例：不具合の報告・要望など）">
+          <textarea id="inqBodyIn" style="margin-top:6px" placeholder="お問い合わせ内容をご記入ください..."></textarea>
+          <button id="btnSendInquiryMsg" class="primary" type="button">運営へ送信する</button>
+          <div id="inqMsg" class="msg"></div>
+        </div>
+
+        <button id="btnExportJson" class="logout" type="button" style="width:100%;margin-top:10px">📦 データをJSONエクスポート</button>
       </div>
 
       <div id="dsAdminBlock" class="hidden">
@@ -1444,8 +1414,8 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
         <button id="chVoiceBtn" class="ico" type="button" title="音声録音">🎤</button>
         <input id="chImgFile" type="file" accept="image/*" class="hidden">
         <input id="chVidFile" type="file" accept="video/*" class="hidden">
-        <input id="chInput" class="in" placeholder="メッセージを入力..." style="flex:1">
-        <button id="chSend" class="primary" type="button" style="width:auto;margin-top:0;padding:10px 16px">送信</button>
+        <input id="chInput" class="in" data-i18n-ph="chat_ph" placeholder="メッセージを入力..." style="flex:1">
+        <button id="chSend" class="primary" type="button" data-i18n="chat_send" style="width:auto;margin-top:0;padding:10px 16px">送信</button>
       </div>
     </div>
   </main>
@@ -1495,7 +1465,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
   </div>
 </div>
 
-<!-- グループ作成・編集モーダル -->
+<!-- グループ作成・編集モーダル（追加済み友だちからチェック選択） -->
 <div class="modal hidden" id="groupModal">
   <div class="card">
     <h2 style="margin-top:0">👥 グループチャット</h2>
@@ -1507,8 +1477,10 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
       <span id="grpIconPreviewTxt" class="note">バッジ選択中</span>
     </div>
     <div class="grp-badge-grid" id="grpBadgeGrid"></div>
-    <div class="note" style="margin-top:10px">メンバーID（カンマ区切り・任意）</div>
-    <input id="grpMembersIn" class="in" style="margin-top:4px" placeholder="例: novi_taro">
+
+    <div class="note" style="margin-top:12px;font-weight:700;color:var(--text)">招待する友だちを選択</div>
+    <div id="grpFriendSelectBox" style="margin-top:6px;max-height:150px;overflow-y:auto"></div>
+
     <div style="display:flex;gap:8px;margin-top:12px">
       <button id="btnGrpSave" class="primary" type="button" style="flex:1;margin-top:0">保存・作成</button>
       <button id="btnGrpLeave" class="danger-btn hidden" type="button" style="flex:1">退会</button>
@@ -1610,7 +1582,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
 </div>
 
 <script>
-const APP_VERSION = "v2.7.0";
+const APP_VERSION = "v2.8.0";
 const SUPABASE_URL = "https://wnfcdvcxmcknngszqgby.supabase.co";
 const SUPABASE_KEY = "sb_publishable_lwUdAZRr69ZFUQxPVPVGgA_l9Z9eSLL";
 const ADMIN_EMAIL = "kr.official.jp@gmail.com";
@@ -1649,14 +1621,6 @@ let prof = JSON.parse(localStorage.getItem("novi_prof_cache") || "null") || {
   bgm: ""
 };
 
-function detectDeviceRecommendedFps() {
-  const cores = navigator.hardwareConcurrency || 4;
-  const mem = navigator.deviceMemory || 4;
-  if (cores <= 2 || mem <= 2) return 30;
-  if (cores >= 8 && mem >= 6) return 120;
-  return 60;
-}
-
 const DEFAULT_TYPO = {
   font: "default",
   typoSize: 15,
@@ -1685,13 +1649,12 @@ let prefs = JSON.parse(localStorage.getItem("novi_prefs") || "null") || {
   typoSpacing: DEFAULT_TYPO.typoSpacing,
   typoLine: DEFAULT_TYPO.typoLine,
   favFonts: ["default", "maru", "pop"],
-  glass: true,
+  glass: false,
   particles: true,
   blur: 22,
   alpha: 68,
   sat: 165,
   glassTint: "rgba(96, 165, 250, 0.12)",
-  fps: detectDeviceRecommendedFps(),
   animSpeed: 1,
   lang: "ja",
   batChar: "luna",
@@ -1704,6 +1667,7 @@ prefs.online = true;
 prefs.allowIdSearch = true;
 prefs.showTyping = true;
 prefs.readReceipt = true;
+prefs.glass = false;
 if (!Array.isArray(prefs.favFonts)) prefs.favFonts = ["default", "maru", "pop"];
 
 let chat = {
@@ -1776,7 +1740,7 @@ const LANG_TEXT = {
     chat_send: "送信",
     tab_alarm: "⏰ 逆算アラーム",
     tab_capsule: "⏳ カプセル",
-    tab_animal: "🐾 動物と話す",
+    tab_animal: "🐾 動物と話す（準備中）",
     tab_memo: "📝 メモ帳",
     tab_shared: "🤝 共有メモ",
     tab_cal: "📅 カレンダー",
@@ -1790,7 +1754,6 @@ const LANG_TEXT = {
     item_privacy: "データ＆プライバシー",
     item_passcode: "パスコードロック",
     item_typography: "フォント ＆ 言語（36種）",
-    item_gfx: "グラフィックFPS（10〜240）",
     item_glass: "リキッドグラス効果",
     lbl_lang_select: "🌐 言語（日本語 / English / 한국어 / 中文）",
     lbl_font_heading: "フォント（全36種類）",
@@ -1824,7 +1787,7 @@ const LANG_TEXT = {
     chat_send: "Send",
     tab_alarm: "⏰ Alarm",
     tab_capsule: "⏳ Capsule",
-    tab_animal: "🐾 Pet Talk",
+    tab_animal: "🐾 Pet Talk (Soon)",
     tab_memo: "📝 Memo",
     tab_shared: "🤝 Shared",
     tab_cal: "📅 Calendar",
@@ -1838,7 +1801,6 @@ const LANG_TEXT = {
     item_privacy: "Data & Privacy",
     item_passcode: "Passcode Lock",
     item_typography: "Fonts & Language (36 Styles)",
-    item_gfx: "Graphics FPS (10–240)",
     item_glass: "Liquid Glass Effect",
     lbl_lang_select: "🌐 Language (日本語 / English / 한국어 / 中文)",
     lbl_font_heading: "Typography Collection (36 Fonts)",
@@ -1872,7 +1834,7 @@ const LANG_TEXT = {
     chat_send: "전송",
     tab_alarm: "⏰ 역산 알람",
     tab_capsule: "⏳ 캡슐",
-    tab_animal: "🐾 동물 대화",
+    tab_animal: "🐾 동물 대화 (준비중)",
     tab_memo: "📝 메모장",
     tab_shared: "🤝 공유 메모",
     tab_cal: "📅 캘린더",
@@ -1886,7 +1848,6 @@ const LANG_TEXT = {
     item_privacy: "데이터 및 개인정보",
     item_passcode: "암호 잠금",
     item_typography: "글꼴 및 언어 (36종)",
-    item_gfx: "그래픽 FPS (10~240)",
     item_glass: "리퀴드 글래스 효과",
     lbl_lang_select: "🌐 언어 (日本語 / English / 한국어 / 中文)",
     lbl_font_heading: "글꼴 컬렉션 (총 36종)",
@@ -1920,7 +1881,7 @@ const LANG_TEXT = {
     chat_send: "发送",
     tab_alarm: "⏰ 倒推闹钟",
     tab_capsule: "⏳ 胶囊",
-    tab_animal: "🐾 动物对话",
+    tab_animal: "🐾 动物对话（筹备中）",
     tab_memo: "📝 备忘录",
     tab_shared: "🤝 共享笔记",
     tab_cal: "📅 日历",
@@ -1934,7 +1895,6 @@ const LANG_TEXT = {
     item_privacy: "数据与隐私",
     item_passcode: "密码锁",
     item_typography: "字体与语言（36种）",
-    item_gfx: "图形 FPS（10~240）",
     item_glass: "液态玻璃效果",
     lbl_lang_select: "🌐 语言（日本語 / English / 한국어 / 中文）",
     lbl_font_heading: "字体库（共36种风格）",
@@ -2248,10 +2208,38 @@ async function loadLocalVideoBlob(id) {
 }
 
 /* =========================================================
-   NOVI — NAVIGATION GUARD（スマホのホーム画面へ戻さない）
+   NOVI — DOUBLE BACK TO EXIT & SYSTEM BACK NAVIGATION GUARD
+   ・1回目の戻る操作で画面履歴があれば前の画面へ遷移（入力・ログイン保持）
+   ・最上位画面での1回目は「もう一度押して終了」トーストを短時間表示して留まる
+   ・制限時間（2.5秒）以内の2回目でアプリ終了、期限切れでリセット
    ========================================================= */
-let guardCooldownUntil = 0;
-const GUARD_COOLDOWN_MS = 420;
+const DOUBLE_BACK_WINDOW_MS = 2500;
+let lastTopBackAt = 0;
+let exitToastTimer = null;
+
+function showBottomExitToast(msg = "もう一度押して終了") {
+  const el = $("exitToast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(exitToastTimer);
+  exitToastTimer = setTimeout(() => {
+    el.classList.remove("show");
+  }, 1800);
+}
+
+function executeAppExit() {
+  setAppActivePresence(false);
+  if (window.navigator && navigator.app && typeof navigator.app.exitApp === "function") {
+    navigator.app.exitApp();
+    return;
+  }
+  if (window.ReactNativeWebView && typeof window.ReactNativeWebView.postMessage === "function") {
+    window.ReactNativeWebView.postMessage("EXIT_APP");
+    return;
+  }
+  try { window.close(); } catch (_) {}
+}
 
 function renderViewOnly(view) {
   curView = view;
@@ -2302,13 +2290,7 @@ function go(view, fromExplicitNav = false) {
   renderViewOnly(view);
 }
 
-function stepBackOnceGuarded() {
-  const now = Date.now();
-  if (now < guardCooldownUntil) {
-    return true;
-  }
-  guardCooldownUntil = now + GUARD_COOLDOWN_MS;
-
+function handleBackStep() {
   if ($("photoViewerModal") && !$("photoViewerModal").classList.contains("hidden")) {
     $("photoViewerModal").classList.add("hidden");
     return true;
@@ -2322,52 +2304,62 @@ function stepBackOnceGuarded() {
     return true;
   }
 
+  // 1回目の戻る操作：画面遷移履歴があれば1つ前の画面へ戻る
   if (viewStack.length > 1) {
     viewStack.pop();
     const prev = viewStack[viewStack.length - 1];
-    if (prev === "home" && curView !== "home") {
-      viewStack.push(curView);
-      return true;
-    }
+    lastTopBackAt = 0;
     renderViewOnly(prev);
+    return true;
   }
+
+  // 最上位画面での2回押し終了判定
+  const now = Date.now();
+  if (lastTopBackAt > 0 && now - lastTopBackAt <= DOUBLE_BACK_WINDOW_MS) {
+    lastTopBackAt = 0;
+    executeAppExit();
+    return true;
+  }
+
+  lastTopBackAt = now;
+  showBottomExitToast("もう一度押して終了");
   return true;
 }
 
-function pushAppHistoryTrap() {
+function pushAppHistoryGuard() {
   try {
     if (window.history && typeof history.pushState === "function") {
-      history.pushState({ noviTrap: true, ts: Date.now() }, "", location.href);
+      history.pushState({ noviBackGuard: true, ts: Date.now() }, "", location.href);
     }
   } catch (_) {}
 }
 
 window.handleAppBackAction = function () {
-  pushAppHistoryTrap();
-  return stepBackOnceGuarded();
+  pushAppHistoryGuard();
+  return handleBackStep();
 };
 
 (function initNavigationGuard() {
-  pushAppHistoryTrap();
-  pushAppHistoryTrap();
+  pushAppHistoryGuard();
+  pushAppHistoryGuard();
 
   window.addEventListener("popstate", () => {
-    pushAppHistoryTrap();
-    stepBackOnceGuarded();
+    pushAppHistoryGuard();
+    handleBackStep();
   });
 
   document.addEventListener("deviceready", () => {
     document.addEventListener("backbutton", (e) => {
       e.preventDefault();
       e.stopPropagation();
-      pushAppHistoryTrap();
-      stepBackOnceGuarded();
+      pushAppHistoryGuard();
+      handleBackStep();
     }, false);
   }, false);
 })();
 
 /* =========================================================
-   テーマ・リキッドグラス・タイポグラフィ・FPS・Canvasパーティクル
+   テーマ・タイポグラフィ・パーティクル・アニメーション
    ========================================================= */
 function syncAllSwitches() {
   const map = {
@@ -2383,7 +2375,6 @@ function syncAllSwitches() {
     swNotifPreview: "notifPreview",
     swNotifSound: "notifSound",
     swNotifVib: "notifVib",
-    swGlass: "glass",
     swParticles: "particles"
   };
   Object.entries(map).forEach(([elId, key]) => {
@@ -2421,19 +2412,13 @@ function applyVisualPrefs() {
   document.body.classList.toggle("font-pop3d", fObj.fx === "font-pop3d");
   document.body.classList.toggle("font-neon", fObj.fx === "font-neon");
   document.body.classList.toggle("font-emboss", fObj.fx === "font-emboss");
-  document.body.classList.toggle("glass-on", !!prefs.glass);
+  document.body.classList.remove("glass-on");
 
   const langLabelMap = { ja: "日本語", en: "English", ko: "한국어", zh: "中文" };
   const langDisp = langLabelMap[prefs.lang] || "日本語";
 
-  if ($("lblBlur")) $("lblBlur").textContent = (prefs.blur ?? 22) + "px";
-  if ($("lblAlpha")) $("lblAlpha").textContent = (prefs.alpha ?? 68) + "%";
-  if ($("lblSat")) $("lblSat").textContent = (prefs.sat ?? 165) + "%";
-  if ($("lblFps")) $("lblFps").textContent = String(prefs.fps ?? 60);
-  if ($("rngFps")) $("rngFps").value = String(prefs.fps ?? 60);
   if ($("lblAnimSpd")) $("lblAnimSpd").textContent = Number(prefs.animSpeed ?? 1).toFixed(1) + "x";
-  if ($("dsValFps")) $("dsValFps").textContent = `${prefs.fps || 60} FPS`;
-  if ($("dsValGlass")) $("dsValGlass").textContent = prefs.glass ? "ON" : "OFF";
+  if ($("dsValParticles")) $("dsValParticles").textContent = prefs.particles ? `ON (${Number(prefs.animSpeed ?? 1).toFixed(1)}x)` : "OFF";
   if ($("dsValFontLang")) $("dsValFontLang").textContent = `${fObj.name} / ${langDisp}`;
   if ($("appVersionLbl")) $("appVersionLbl").textContent = APP_VERSION;
 
@@ -2466,30 +2451,24 @@ function initBgCanvas() {
     h = canvas.height = window.innerHeight;
   });
 
-  const stars = Array.from({ length: 34 }, () => ({
+  const stars = Array.from({ length: 42 }, () => ({
     x: Math.random() * w,
     y: Math.random() * h,
-    r: Math.random() * 1.8 + 0.6,
-    vy: Math.random() * 0.25 + 0.08
+    r: Math.random() * 2 + 0.7,
+    vy: Math.random() * 0.35 + 0.12
   }));
 
-  let lastDraw = 0;
-  function draw(now) {
-    const targetFps = Math.min(240, Math.max(10, Number(prefs.fps) || 60));
-    const interval = 1000 / targetFps;
-    if (!lastDraw || now - lastDraw >= interval) {
-      lastDraw = now;
-      ctx.clearRect(0, 0, w, h);
-      if (prefs.particles) {
-        ctx.fillStyle = "rgba(255, 255, 255, 0.35)";
-        const spd = Number(prefs.animSpeed) || 1;
-        for (const s of stars) {
-          s.y -= s.vy * spd;
-          if (s.y < 0) { s.y = h; s.x = Math.random() * w; }
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    if (prefs.particles) {
+      ctx.fillStyle = "rgba(255, 255, 255, 0.42)";
+      const spd = Number(prefs.animSpeed) || 1;
+      for (const s of stars) {
+        s.y -= s.vy * spd;
+        if (s.y < 0) { s.y = h; s.x = Math.random() * w; }
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
       }
     }
     particleRaf = requestAnimationFrame(draw);
@@ -2894,7 +2873,7 @@ function renderNowStatusBar() {
 }
 
 /* =========================================================
-   逆算アラーム（微調整ボタン・+30分・ライブカウントダウン）
+   逆算アラーム
    ========================================================= */
 let alarmTickTimer = null;
 let alarmRung = false;
@@ -3380,7 +3359,7 @@ function renderCalendar() {
 }
 
 /* =========================================================
-   フレンド申請・承認・消す・ブロック管理（botなし）
+   フレンド申請・承認・消す・ブロック管理
    ========================================================= */
 function getFriendState() {
   return JSON.parse(localStorage.getItem("novi_friend_mgmt") || "null") || {
@@ -3469,7 +3448,7 @@ function renderFriendManageLists() {
 }
 
 /* =========================================================
-   グループ・友だち・チャット（botなし・勝手な既読なし）
+   グループ作成（友だちからチェック選択）・友だち・チャット
    ========================================================= */
 const GRP_BADGES = ["🌌", "👑", "🎧", "🎮", "📚", "🔥", "✨", "💎"];
 let grpEditId = null;
@@ -3482,7 +3461,6 @@ function openGroupModal(existing) {
   grpPhotoData = existing?.photo || "";
   if ($("grpNameIn")) $("grpNameIn").value = existing?.name || "";
   if ($("grpMonoIn")) $("grpMonoIn").value = existing?.mono || "";
-  if ($("grpMembersIn")) $("grpMembersIn").value = (existing?.members || []).join(", ");
   if ($("btnGrpLeave")) $("btnGrpLeave").classList.toggle("hidden", !existing);
   if ($("grpIconPreviewTxt")) $("grpIconPreviewTxt").textContent = grpPhotoData ? "写真設定済み" : `バッジ：${grpSelBadge}`;
 
@@ -3501,6 +3479,27 @@ function openGroupModal(existing) {
       grid.appendChild(b);
     });
   }
+
+  // 追加済み友だち一覧から選択できるように描画
+  const selBox = $("grpFriendSelectBox");
+  if (selBox) {
+    selBox.innerHTML = "";
+    const store = getChatStore();
+    const friends = Object.values(store).filter((r) => !r.isGroup);
+    const curMembers = new Set(existing?.members || []);
+    if (!friends.length) {
+      selBox.innerHTML = `<div class="note">選択できる友だちがまだいません</div>`;
+    } else {
+      friends.forEach((f) => {
+        const lbl = document.createElement("label");
+        lbl.className = "trow";
+        const checked = curMembers.has(f.name) || curMembers.has(f.peerId);
+        lbl.innerHTML = `<span>${f.name} (@${f.peerId || f.id})</span><input type="checkbox" value="${f.name}" ${checked ? "checked" : ""}>`;
+        selBox.appendChild(lbl);
+      });
+    }
+  }
+
   $("groupModal")?.classList.remove("hidden");
 }
 
@@ -3512,7 +3511,6 @@ function formatCallDuration(sec) {
 
 function getChatStore() {
   const raw = JSON.parse(localStorage.getItem("novi_chats") || "{}");
-  // 旧デモデータ（novi_bot / demo_room）があれば自動除外
   delete raw.demo_room;
   Object.keys(raw).forEach((k) => {
     if (raw[k]?.peerId === "novi_bot") delete raw[k];
@@ -4353,7 +4351,7 @@ function init() {
     };
     if ($("btnOpenSettings")) $("btnOpenSettings").onclick = openSettings;
     if ($("btnProfGear")) $("btnProfGear").onclick = openSettings;
-    if ($("btnCloseSettings")) $("btnCloseSettings").onclick = () => stepBackOnceGuarded();
+    if ($("btnCloseSettings")) $("btnCloseSettings").onclick = () => handleBackStep();
 
     if ($("dsSearchIn")) {
       $("dsSearchIn").oninput = (e) => {
@@ -4420,7 +4418,6 @@ function init() {
     bindSwitch("swNotifPreview", "notifPreview");
     bindSwitch("swNotifSound", "notifSound");
     bindSwitch("swNotifVib", "notifVib");
-    bindSwitch("swGlass", "glass");
     bindSwitch("swParticles", "particles");
 
     if ($("selRingtone")) {
@@ -4485,44 +4482,10 @@ function init() {
       $("selBatChar").onchange = (e) => { prefs.batChar = e.target.value; applyVisualPrefs(); };
     }
 
-    if ($("rngFps")) {
-      $("rngFps").value = String(prefs.fps ?? 60);
-      $("rngFps").oninput = (e) => {
-        prefs.fps = Math.min(240, Math.max(10, Number(e.target.value) || 60));
-        applyVisualPrefs();
-      };
-    }
-    if ($("btnAutoDetectFps")) {
-      $("btnAutoDetectFps").onclick = () => {
-        prefs.fps = detectDeviceRecommendedFps();
-        applyVisualPrefs();
-        alert(`このデバイスに合わせて ${prefs.fps} FPS に設定しました`);
-      };
-    }
     if ($("rngAnimSpeed")) {
       $("rngAnimSpeed").value = String(prefs.animSpeed ?? 1);
       $("rngAnimSpeed").oninput = (e) => { prefs.animSpeed = Number(e.target.value); applyVisualPrefs(); };
     }
-
-    if ($("rngBlur")) {
-      $("rngBlur").value = String(prefs.blur ?? 22);
-      $("rngBlur").oninput = (e) => { prefs.blur = Number(e.target.value); applyVisualPrefs(); };
-    }
-    if ($("rngAlpha")) {
-      $("rngAlpha").value = String(prefs.alpha ?? 68);
-      $("rngAlpha").oninput = (e) => { prefs.alpha = Number(e.target.value); applyVisualPrefs(); };
-    }
-    if ($("rngSat")) {
-      $("rngSat").value = String(prefs.sat ?? 165);
-      $("rngSat").oninput = (e) => { prefs.sat = Number(e.target.value); applyVisualPrefs(); };
-    }
-    document.querySelectorAll("#glassTintChips button").forEach((btn) => {
-      btn.onclick = () => {
-        document.querySelectorAll("#glassTintChips button").forEach((b) => b.classList.toggle("on", b === btn));
-        prefs.glassTint = btn.dataset.tint;
-        applyVisualPrefs();
-      };
-    });
 
     if ($("btnSavePasscode")) {
       $("btnSavePasscode").onclick = async () => {
@@ -4575,6 +4538,27 @@ function init() {
       };
     }
 
+    // 運営お問い合わせ文章送信
+    if ($("btnSendInquiryMsg")) {
+      $("btnSendInquiryMsg").onclick = () => {
+        const subj = ($("inqSubjectIn")?.value || "").trim() || "NOVI お問い合わせ";
+        const body = ($("inqBodyIn")?.value || "").trim();
+        if (!body) {
+          if ($("inqMsg")) { $("inqMsg").className = "msg err"; $("inqMsg").textContent = "お問い合わせ内容を入力してください"; }
+          return;
+        }
+        const fullText = `送信者：${prof.username} (${currentUserEmail || "未ログイン"})\n\n${body}`;
+        pushNotif(`📩 お問い合わせ送信：${subj}`);
+        if ($("inqMsg")) {
+          $("inqMsg").className = "msg ok";
+          $("inqMsg").textContent = "お問い合わせ内容を記録し、メール送信画面を開きました";
+        }
+        if ($("inqSubjectIn")) $("inqSubjectIn").value = "";
+        if ($("inqBodyIn")) $("inqBodyIn").value = "";
+        location.href = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(fullText)}`;
+      };
+    }
+
     if ($("btnExportJson")) {
       $("btnExportJson").onclick = () => {
         const blob = new Blob([JSON.stringify({ prof, prefs, posts: getLocalPosts(), chats: getChatStore() }, null, 2)], { type: "application/json" });
@@ -4582,12 +4566,6 @@ function init() {
         a.href = URL.createObjectURL(blob);
         a.download = "novi_backup.json";
         a.click();
-      };
-    }
-
-    if ($("btnInquiry")) {
-      $("btnInquiry").onclick = () => {
-        location.href = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent("NOVI 運営お問い合わせ")}`;
       };
     }
 
@@ -4649,9 +4627,7 @@ function init() {
         drawProfCropCanvas();
       };
     }
-    if ($("btnProfCropCancel")) {
-      $("btnProfCropCancel").onclick = () => $("profCropModal")?.classList.add("hidden");
-    }
+    if ($("btnProfCropCancel")) $("btnProfCropCancel").onclick = () => $("profCropModal")?.classList.add("hidden");
     if ($("btnProfCropApply")) {
       $("btnProfCropApply").onclick = () => {
         const canvas = $("profCropCanvas");
@@ -4764,7 +4740,6 @@ function init() {
     }
     if ($("btnRefreshFeed")) $("btnRefreshFeed").onclick = loadFeed;
 
-    // 便利ツール＆逆算アラーム操作強化
     document.querySelectorAll("#toolTabs button").forEach((b) => {
       b.onclick = () => {
         document.querySelectorAll("#toolTabs button").forEach((x) => x.classList.toggle("on", x === b));
@@ -4873,56 +4848,6 @@ function init() {
       };
     }
 
-    let curAni = "cat";
-    let customAniAudio = JSON.parse(localStorage.getItem("novi_ani_audio") || "{}");
-    document.querySelectorAll("#animalChips button").forEach((b) => {
-      b.onclick = () => {
-        curAni = b.dataset.ani;
-        document.querySelectorAll("#animalChips button").forEach((x) => x.classList.toggle("on", x === b));
-        if ($("aniCustomAudioLbl")) $("aniCustomAudioLbl").textContent = customAniAudio[curAni] ? "音声：カスタム音源" : "音声：合成サウンド";
-      };
-    });
-    if ($("btnPickAniAudio")) $("btnPickAniAudio").onclick = () => $("aniAudioFile")?.click();
-    if ($("aniAudioFile")) {
-      $("aniAudioFile").onchange = (e) => {
-        const f = e.target.files?.[0];
-        if (!f) return;
-        const r = new FileReader();
-        r.onload = (ev) => {
-          customAniAudio[curAni] = ev.target.result;
-          localStorage.setItem("novi_ani_audio", JSON.stringify(customAniAudio));
-          if ($("aniCustomAudioLbl")) $("aniCustomAudioLbl").textContent = "音声：カスタム音源";
-        };
-        r.readAsDataURL(f);
-      };
-    }
-    if ($("aniSend")) {
-      $("aniSend").onclick = () => {
-        const replies = {
-          cat: ["にゃ〜ん（わかるよ）🐾", "ごろごろ…いい感じだねにゃ", "にゃっ！休憩も大事だにゃ"],
-          dog: ["ワンワン！（応援してるよ！）🐶", "くぅ〜ん、一緒にがんばろうワン！", "ハッハッ！最高だワン！"],
-          bird: ["ピヨピヨ♪（順調だね！）🐦", "チュンチュン！今日もいい日になるよ〜"]
-        };
-        const arr = replies[curAni] || replies.cat;
-        if ($("aniOut")) $("aniOut").textContent = arr[Math.floor(Math.random() * arr.length)];
-        if ($("aniIn")) $("aniIn").value = "";
-        if (prefs.dnd) return;
-        if (customAniAudio[curAni]) {
-          try { new Audio(customAniAudio[curAni]).play(); } catch (_) {}
-        } else {
-          try {
-            const ac = new (window.AudioContext || window.webkitAudioContext)();
-            const osc = ac.createOscillator();
-            const g = ac.createGain();
-            osc.frequency.value = curAni === "bird" ? 1320 : curAni === "cat" ? 520 : 240;
-            g.gain.value = 0.06;
-            osc.connect(g); g.connect(ac.destination);
-            osc.start(); setTimeout(() => { osc.stop(); ac.close(); }, 180);
-          } catch (_) {}
-        }
-      };
-    }
-
     document.querySelectorAll("#memoMainTabs button").forEach((b) => {
       b.onclick = () => {
         document.querySelectorAll("#memoMainTabs button").forEach((x) => x.classList.toggle("on", x === b));
@@ -4991,7 +4916,6 @@ function init() {
       };
     }
 
-    // カレンダーラベル色選択＆グリーン名入力同期
     document.querySelectorAll("#calLabelChips button").forEach((btn) => {
       btn.onclick = () => {
         document.querySelectorAll("#calLabelChips button").forEach((b) => b.classList.toggle("on", b === btn));
@@ -5142,7 +5066,7 @@ function init() {
       $("btnGrpSave").onclick = () => {
         const name = ($("grpNameIn")?.value || "").trim() || "グループ";
         const mono = ($("grpMonoIn")?.value || "").trim();
-        const members = ($("grpMembersIn")?.value || "").split(",").map((s) => s.trim()).filter(Boolean);
+        const members = Array.from(document.querySelectorAll("#grpFriendSelectBox input[type=checkbox]:checked")).map((cb) => cb.value);
         const store = getChatStore();
         const id = grpEditId || ("grp_" + Date.now().toString(36));
         store[id] = {
@@ -5165,7 +5089,7 @@ function init() {
       };
     }
 
-    if ($("chBack")) $("chBack").onclick = () => stepBackOnceGuarded();
+    if ($("chBack")) $("chBack").onclick = () => handleBackStep();
     let typingResetTimer = null;
     if ($("chInput")) {
       $("chInput").oninput = () => {
