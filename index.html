@@ -292,7 +292,7 @@ textarea { resize: none; min-height: 82px; }
 .sw.on { background: var(--accent); }
 .sw.on::after { transform: translateX(19px); }
 
-/* 友だち一覧（LINE風縦並び：左丸アイコン＋右名前・ID・オンライン・未読バッジ） */
+/* 友だち一覧・トーク一覧行 */
 .friend-row-card {
   display: flex;
   align-items: center;
@@ -304,167 +304,91 @@ textarea { resize: none; min-height: 82px; }
   cursor: pointer;
   transition: transform 0.15s ease, border-color 0.2s ease;
 }
-.friend-row-card:active {
-  transform: scale(0.985);
-}
-.friend-av-wrap {
-  position: relative;
-  width: 48px;
-  height: 48px;
-  flex-shrink: 0;
-}
+.friend-row-card:active { transform: scale(0.985); }
+
+.friend-av-wrap { position: relative; width: 48px; height: 48px; flex-shrink: 0; }
 .friend-av {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: #1E2438;
-  background-size: cover;
-  background-position: center;
+  width: 100%; height: 100%; border-radius: 50%; background: #1E2438;
+  background-size: cover; background-position: center;
   border: 1.5px solid rgba(255, 255, 255, 0.24);
-  display: grid;
-  place-items: center;
-  font-size: 18px;
-  font-weight: 800;
-  color: #fff;
+  display: grid; place-items: center; font-size: 18px; font-weight: 800; color: #fff;
 }
 .friend-online-badge {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  border: 2px solid #0E111B;
-  background: #6B7280;
+  position: absolute; right: 0; bottom: 0; width: 12px; height: 12px; border-radius: 50%;
+  border: 2px solid #0E111B; background: #6B7280;
 }
-.friend-online-badge.on {
-  background: #22C55E;
-  box-shadow: 0 0 8px #22C55E;
-}
-.friend-info-col {
-  flex: 1;
-  min-width: 0;
-}
-.friend-name-line {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.friend-name-txt {
-  font-size: 15px;
-  font-weight: 700;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.friend-sub-txt {
-  font-size: 11.5px;
-  color: var(--sub);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  margin-top: 2px;
-}
-.unread-pill {
-  min-width: 22px;
-  height: 22px;
-  padding: 0 6px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 800;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  box-shadow: 0 2px 10px color-mix(in srgb, var(--glow) 50%, transparent);
+.friend-online-badge.on { background: #22C55E; box-shadow: 0 0 8px #22C55E; }
+
+.friend-info-col { flex: 1; min-width: 0; }
+.friend-name-line { display: flex; align-items: center; gap: 6px; }
+.friend-name-txt { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.friend-sub-txt { font-size: 11.5px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.friend-online-pill {
+  font-size: 10.5px; font-weight: 700; color: #4ADE80;
+  background: rgba(74, 222, 128, 0.14); border: 1px solid rgba(74, 222, 128, 0.35);
+  padding: 2px 7px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
 }
 
-/* グループ作成時の横並びメンバー選択リスト */
-.grp-horiz-strip {
-  display: flex;
-  gap: 12px;
-  overflow-x: auto;
-  padding: 8px 4px 10px;
-  scrollbar-width: none;
+.unread-pill {
+  min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px;
+  background: var(--accent); color: #fff; font-size: 11px; font-weight: 800;
+  display: grid; place-items: center; flex-shrink: 0;
 }
-.grp-horiz-strip::-webkit-scrollbar {
-  display: none;
+
+/* グループ作成モーダル内：バッジグリッド＆横並び友だち選択 */
+.grp-badge-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 10px;
 }
-.grp-horiz-member {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  width: 68px;
-  flex-shrink: 0;
-  cursor: pointer;
-  padding: 6px 4px;
+.grp-badge-btn {
+  height: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 14px;
-  border: 1px solid transparent;
-  background: rgba(255, 255, 255, 0.03);
-  transition: all 0.16s ease;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-size: 20px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
 }
-.grp-horiz-member.selected {
+.grp-badge-btn.on {
   border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 22%, rgba(255, 255, 255, 0.06));
+  background: color-mix(in srgb, var(--accent) 26%, rgba(255, 255, 255, 0.06));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--glow) 35%, transparent);
 }
+
+.grp-horiz-strip {
+  display: flex; gap: 10px; overflow-x: auto; padding: 8px 4px 10px; scrollbar-width: none;
+}
+.grp-horiz-strip::-webkit-scrollbar { display: none; }
+.grp-horiz-member {
+  display: flex; flex-direction: column; align-items: center; gap: 5px; width: 68px; flex-shrink: 0;
+  cursor: pointer; padding: 6px 4px; border-radius: 14px; border: 1px solid transparent; background: rgba(255, 255, 255, 0.03);
+}
+.grp-horiz-member.selected { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, rgba(255, 255, 255, 0.06)); }
 .grp-horiz-av {
-  position: relative;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: #1E2438;
-  background-size: cover;
-  background-position: center;
-  border: 2px solid rgba(255, 255, 255, 0.22);
-  display: grid;
-  place-items: center;
-  font-weight: 800;
-  font-size: 17px;
+  position: relative; width: 46px; height: 46px; border-radius: 50%; background: #1E2438;
+  background-size: cover; background-position: center; border: 2px solid rgba(255, 255, 255, 0.22);
+  display: grid; place-items: center; font-weight: 800; font-size: 16px;
 }
-.grp-horiz-member.selected .grp-horiz-av {
-  border-color: var(--accent);
-}
+.grp-horiz-member.selected .grp-horiz-av { border-color: var(--accent); }
 .grp-horiz-check {
-  position: absolute;
-  right: -2px;
-  bottom: -2px;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: var(--accent);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 800;
-  display: grid;
-  place-items: center;
+  position: absolute; right: -2px; bottom: -2px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--accent); color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center;
 }
 .grp-horiz-name {
-  font-size: 11px;
-  font-weight: 600;
-  text-align: center;
-  width: 100%;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: 11px; font-weight: 600; text-align: center; width: 100%;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 
 /* サウンド＆着信音カスタマイズUI */
 .sound-card-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 10px 12px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  margin-top: 8px;
-}
-.sound-card-row.active {
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 16%, rgba(255, 255, 255, 0.04));
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1); margin-top: 8px;
 }
 
 /* タイポグラフィプレビュー＆リスト */
@@ -517,7 +441,6 @@ textarea { resize: none; min-height: 82px; }
 .font-radio-row.on .font-radio-circle { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 24%, transparent); }
 .font-radio-row.on .font-radio-circle::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
 
-/* 逆算アラームライブ表示 */
 .alarm-live-box {
   margin-top: 14px; padding: 14px; border-radius: 16px; text-align: center;
   background: rgba(255, 255, 255, 0.05); border: 1px solid color-mix(in srgb, var(--accent) 45%, rgba(255, 255, 255, 0.15));
@@ -551,13 +474,11 @@ nav button.on {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 nav button.slide-hover {
-  transform: translateY(-3px) scale(1.06);
-  color: #fff;
+  transform: translateY(-3px) scale(1.06); color: #fff;
   background: color-mix(in srgb, var(--accent) 42%, rgba(255, 255, 255, 0.14));
 }
 nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
-/* ホーム専用投稿ボタン（全画面常時表示はしない） */
 .create {
   position: fixed; right: 18px; bottom: calc(max(env(safe-area-inset-bottom, 0px), 12px) + 74px);
   width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.28);
@@ -602,11 +523,9 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
 }
 .ds-item-label { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ds-item-val { font-size: 11.5px; color: var(--sub); white-space: nowrap; }
-.ds-item-chev { color: var(--sub); font-size: 16px; flex-shrink: 0; transition: transform 0.16s ease; }
+.ds-item-chev { color: var(--sub); font-size: 16px; flex-shrink: 0; transition: transform calc(0.16s / var(--anim-speed)) ease; }
 .ds-item.open .ds-item-chev { transform: rotate(90deg); }
-.ds-inline-panel {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07); background: rgba(8, 10, 18, 0.62); padding: 14px 15px;
-}
+.ds-inline-panel { border-bottom: 1px solid rgba(255, 255, 255, 0.07); background: rgba(8, 10, 18, 0.62); padding: 14px 15px; }
 
 .sys-status-row { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; color: #4ADE80; }
 .sys-status-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 8px #4ADE80; flex-shrink: 0; }
@@ -778,14 +697,6 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
 }
 .cheki-preview-box canvas { max-width: 100%; max-height: 290px; border-radius: 8px; }
 
-.grp-badge-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; max-height: 170px; overflow-y: auto; }
-.grp-badge-btn {
-  border: 1px solid var(--border); border-radius: 12px; padding: 8px 4px;
-  background: rgba(255, 255, 255, 0.04); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px;
-}
-.grp-badge-btn.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, transparent); }
-
-/* カレンダー */
 .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 8px; }
 .cal-cell {
   min-height: 64px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.06);
@@ -833,7 +744,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
   <div class="card">
     <div class="tabs" id="authTabs">
       <button type="button" class="on" data-mode="login">ログイン</button>
-      <button type="button" class="on" data-mode="signup" style="background:transparent">新規登録</button>
+      <button type="button" data-mode="signup">新規登録</button>
     </div>
     <div id="signupExtraBox" class="hidden" style="margin-bottom:10px">
       <div class="note">ログインID（英小文字・数字・_ の3〜20文字）</div>
@@ -904,7 +815,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
       </div>
     </div>
 
-    <!-- 2. 便利ツール（動物と話すは準備中） -->
+    <!-- 2. 便利ツール -->
     <div class="view hidden" id="v-tools">
       <div class="tabs" id="toolTabs">
         <button type="button" class="on" data-tt="alarm">⏰ 逆算アラーム</button>
@@ -1030,7 +941,6 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
         <div id="sharedMemoList" class="wg"></div>
       </div>
 
-      <!-- カレンダー -->
       <div id="mm-cal" class="hidden">
         <div class="card" style="margin-bottom:12px">
           <div style="display:flex;justify-content:space-between;align-items:center">
@@ -1076,7 +986,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
       </div>
     </div>
 
-    <!-- 4. 友だち・グループ・トーク（FRIEND LIST & CHAT LIST UI 改修版） -->
+    <!-- 4. 友だち・グループ・トーク -->
     <div class="view hidden" id="v-friends">
       <div class="tabs" id="fTabs">
         <button type="button" class="on" data-ft="msgs">💬 トーク一覧</button>
@@ -1087,7 +997,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
         <button id="btnOpenCreateGroup" class="refresh" type="button">＋ グループ作成</button>
       </div>
 
-      <!-- トーク一覧（個人チャット＆グループチャット） -->
+      <!-- トーク一覧（フレンド・追加した相手・グループすべて表示＋グループはオンライン人数表示） -->
       <div id="ft-msgs" class="wg"></div>
 
       <!-- 友だち一覧（LINE風縦並び：左丸アイコン・右名前・ID・オンライン・未読バッジ） -->
@@ -1097,7 +1007,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
       <div id="ft-add" class="hidden">
         <div class="card" style="margin-bottom:12px">
           <div style="font-weight:800;font-size:14px;margin-bottom:6px">フレンド申請</div>
-          <div class="note">相手のIDまたは表示名を入力してフレンド申請を送れます</div>
+          <div class="note">相手のNOVI IDを入力してフレンド申請を送れます</div>
           <input id="searchIdIn" class="in" style="margin-top:8px" placeholder="例: novi_taro">
           <button id="btnSearchUser" class="primary" type="button">フレンド申請を送る</button>
           <div id="searchUserRes" class="msg"></div>
@@ -1109,7 +1019,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
         </div>
 
         <div class="card" style="margin-bottom:12px">
-          <div style="font-weight:800;font-size:14px;margin-bottom:6px">フレンド管理（消す・ブロック）</div>
+          <div style="font-weight:800;font-size:14px;margin-bottom:6px">フレンド管理（追加した人・削除）</div>
           <div id="friendManageBox" class="note">登録中のフレンドはありません</div>
         </div>
 
@@ -1251,7 +1161,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
       </div>
     </div>
 
-    <!-- 7. 設定画面（NOTIFICATION & RINGTONE CUSTOMIZATION SYSTEM 統合） -->
+    <!-- 7. 設定画面 -->
     <div class="view hidden" id="v-settings">
       <div class="ds-top">
         <div class="ds-top-left">
@@ -1314,7 +1224,6 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
           </div>
         </div>
 
-        <!-- 通知＆着信音カスタマイズシステム -->
         <button type="button" class="ds-item" data-inline="inline-notif">
           <span class="ds-item-left"><span class="ds-item-ico">🔔</span><span class="ds-item-label">通知 ＆ 着信音・サウンド設定</span></span>
           <span class="ds-item-chev">›</span>
@@ -1326,7 +1235,6 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
             <button id="btnReqOsNotif" class="refresh" type="button">許可確認</button>
           </div>
 
-          <!-- 1. メッセージ通知音 -->
           <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08)">
             <div style="font-weight:800;font-size:13.5px;color:var(--accent)">💬 1. メッセージ通知音</div>
             <div class="trow"><div><div>メッセージ通知音のON/OFF</div></div><div id="swNotifSound" class="sw on"></div></div>
@@ -1337,7 +1245,6 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
             </div>
           </div>
 
-          <!-- 2. 通話着信音（音声通話・ビデオ通話） -->
           <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08)">
             <div style="font-weight:800;font-size:13.5px;color:var(--accent)">📞 2. 通話着信音（音声・ビデオ個別）</div>
             <div class="note" style="margin-top:6px">音声通話の着信音</div>
@@ -1355,7 +1262,6 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
             <div class="trow"><div><div>📳 着信・通知バイブレーション</div></div><div id="swNotifVib" class="sw on"></div></div>
           </div>
 
-          <!-- 3. 通知種別ごとの個別音設定 -->
           <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08)">
             <div style="display:flex;justify-content:space-between;align-items:center">
               <div style="font-weight:800;font-size:13.5px;color:var(--accent)">🔔 3. 通知種別ごとの個別サウンド</div>
@@ -1520,7 +1426,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center">
           <div>
-            <div style="font-weight:700;font-size:13.5px">現在のバージョン：<span id="appVersionLbl">v3.0.0</span></div>
+            <div style="font-weight:700;font-size:13.5px">現在のバージョン：<span id="appVersionLbl">v3.1.0</span></div>
             <div class="note" id="appUpdateStatusLbl">最新状態です</div>
           </div>
           <button id="btnCheckUpdateApply" class="refresh" type="button">更新確認・適用</button>
@@ -1649,27 +1555,27 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
   </div>
 </div>
 
-<!-- グループ作成・編集モーダル（横に友だちが並んで選択できるUI） -->
+<!-- グループ作成・編集モーダル（画像に合わせてすっきり修正） -->
 <div class="modal hidden" id="groupModal">
   <div class="card">
     <h2 style="margin-top:0">👥 グループチャット</h2>
     <input id="grpNameIn" class="in" placeholder="グループ名">
     <input id="grpMonoIn" class="in" style="margin-top:8px" maxlength="2" placeholder="モノグラム文字（例: N）">
-    <div style="display:flex;gap:8px;margin-top:8px;align-items:center">
+    <div style="display:flex;gap:10px;margin-top:10px;align-items:center">
       <button id="btnGrpPhoto" class="refresh" type="button">🖼️ 写真アイコン</button>
       <input id="grpPhotoFile" type="file" accept="image/*" class="hidden">
-      <span id="grpIconPreviewTxt" class="note">バッジ選択中</span>
+      <span id="grpIconPreviewTxt" class="note">バッジ：🌌</span>
     </div>
     <div class="grp-badge-grid" id="grpBadgeGrid"></div>
 
     <div class="note" style="margin-top:12px;font-weight:700;color:var(--text)">招待する友だち（タップして選択）</div>
     <div id="grpFriendSelectBox" class="grp-horiz-strip"></div>
 
-    <div style="display:flex;gap:8px;margin-top:12px">
-      <button id="btnGrpSave" class="primary" type="button" style="flex:1;margin-top:0">保存・作成</button>
-      <button id="btnGrpLeave" class="danger-btn hidden" type="button" style="flex:1">退会</button>
+    <div id="grpActionRow" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">
+      <button id="btnGrpSave" class="primary" type="button" style="margin-top:0">保存・作成</button>
       <button id="btnGrpClose" class="logout" type="button" style="margin-top:0">閉じる</button>
     </div>
+    <button id="btnGrpLeave" class="danger-btn hidden" type="button" style="margin-top:8px">グループから退会</button>
   </div>
 </div>
 
@@ -1766,7 +1672,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
 </div>
 
 <script>
-const APP_VERSION = "v3.0.0";
+const APP_VERSION = "v3.1.0";
 const SUPABASE_URL = "https://wnfcdvcxmcknngszqgby.supabase.co";
 const SUPABASE_KEY = "sb_publishable_lwUdAZRr69ZFUQxPVPVGgA_l9Z9eSLL";
 const ADMIN_EMAIL = "kr.official.jp@gmail.com";
@@ -1805,9 +1711,6 @@ let prof = JSON.parse(localStorage.getItem("novi_prof_cache") || "null") || {
   bgm: ""
 };
 
-/* =========================================================
-   NOTIFICATION & RINGTONE CUSTOMIZATION SYSTEM（通知音と通話着信音を分離）
-   ========================================================= */
 const BUILTIN_NOTIF_SOUNDS = [
   { id: "none", name: "なし（サイレント）", freqs: [] },
   { id: "novi_chime", name: "NOVI チャイム", freqs: [880, 1174] },
@@ -1840,7 +1743,7 @@ const DEFAULT_SOUND_PREFS = {
   msgSound: "novi_chime",
   voiceRingtone: "novi_ring",
   videoRingtone: "aurora_call",
-  customAudioMap: {}, // { slotKey: { name, dataUrl } }
+  customAudioMap: {},
   categorySounds: {
     message: "novi_chime",
     friend_request: "crystal_drop",
@@ -1905,24 +1808,18 @@ let chat = {
 };
 
 /* =========================================================
-   サウンド再生・試聴・端末音声ファイル追加エンジン
+   サウンド再生・試聴・端末音声ファイル追加
    ========================================================= */
 function playSoundById(soundId, isRingtone = false) {
   if (!soundId || soundId === "none") return;
-
-  // カスタム音声ファイルの場合
   if (soundId.startsWith("custom:")) {
     const slot = soundId.slice(7);
     const entry = prefs.soundCfg?.customAudioMap?.[slot];
     if (entry?.dataUrl) {
-      try {
-        const audio = new Audio(entry.dataUrl);
-        audio.play();
-      } catch (_) {}
+      try { new Audio(entry.dataUrl).play(); } catch (_) {}
     }
     return;
   }
-
   const list = isRingtone ? BUILTIN_RINGTONES : BUILTIN_NOTIF_SOUNDS;
   const item = list.find((x) => x.id === soundId) || list[1];
   if (!item || !item.freqs.length) return;
@@ -1958,7 +1855,6 @@ function buildSoundSelectOptions(selectEl, isRingtone, selectedId, customSlotKey
     opt.textContent = s.name;
     selectEl.appendChild(opt);
   });
-
   const customEntry = prefs.soundCfg?.customAudioMap?.[customSlotKey];
   if (customEntry) {
     const cOpt = document.createElement("option");
@@ -2010,7 +1906,7 @@ function renderSoundCustomizationUI() {
 }
 
 /* =========================================================
-   GLOBAL TYPOGRAPHY SYSTEM（全36種類フォント）
+   GLOBAL TYPOGRAPHY SYSTEM（全36種フォント）
    ========================================================= */
 const FONT_LIST = [
   { id: "default", name: "標準", cat: "gothic", desc: "バランスに優れた基本システム書体", stack: '"Noto Sans JP", "Inter", -apple-system, BlinkMacSystemFont, sans-serif' },
@@ -2362,7 +2258,6 @@ function renderViewOnly(view) {
   document.body.classList.toggle("in-chat", view === "chat");
   document.body.classList.toggle("in-settings", view === "settings");
 
-  // ホーム画面のみ投稿フローティングボタンを表示（全画面常時表示はしない）
   const fab = $("fabCreate");
   if (fab) fab.classList.toggle("hidden", view !== "home");
 
@@ -2581,9 +2476,10 @@ function initBgCanvas() {
 }
 
 /* =========================================================
-   GLOBAL REAL-TIME PROFILE SYNC（アイコン・表示名の即時同期＆キャッシュ無効化）
+   GLOBAL REAL-TIME PROFILE SYNC & フレンド申請リアルタイム受信
    ========================================================= */
 let profileSyncChannel = null;
+let friendReqChannel = null;
 let profileCacheBuster = Date.now();
 
 function withCacheBust(url) {
@@ -2631,6 +2527,7 @@ function applySyncedPeerProfile(updated) {
 
   renderFriendList();
   renderChatList();
+  renderFriendManageLists();
   loadFeed();
 }
 
@@ -2647,10 +2544,39 @@ async function syncAllProfilesFromServer() {
   } catch (_) {}
 }
 
+function handleIncomingFriendRequestPayload(payload) {
+  if (!payload || payload.fromUid === me) return;
+  const myIdClean = String(prof.novi_id || "").trim().toLowerCase();
+  const targetIdClean = String(payload.targetNoviId || "").trim().toLowerCase();
+  const targetUid = payload.targetUid || "";
+
+  const isForMe =
+    (targetUid && targetUid === me) ||
+    (myIdClean && targetIdClean && targetIdClean === myIdClean);
+
+  if (!isForMe) return;
+
+  const st = getFriendState();
+  st.pendingIn = st.pendingIn || [];
+  const exists = st.pendingIn.some((x) => x.noviId === payload.fromNoviId && x.fromUid === payload.fromUid);
+  if (!exists) {
+    st.pendingIn.unshift({
+      id: "req_" + Date.now().toString(36),
+      fromUid: payload.fromUid || "",
+      noviId: payload.fromNoviId || "user",
+      name: payload.fromName || payload.fromNoviId || "ユーザー",
+      avatar_url: payload.fromAvatar || ""
+    });
+    saveFriendState(st);
+  }
+  triggerInAppNotification("friend_request", `🤝 ${payload.fromName || payload.fromNoviId} からフレンド申請が届きました`);
+  renderFriendManageLists();
+}
+
 function initGlobalRealtimeProfileSync() {
   if (!sb || !me) return;
-  if (profileSyncChannel) sb.removeChannel(profileSyncChannel);
 
+  if (profileSyncChannel) sb.removeChannel(profileSyncChannel);
   profileSyncChannel = sb.channel("novi-global-profile-sync")
     .on("postgres_changes", { event: "UPDATE", schema: "public", table: "profiles" }, (payload) => {
       if (payload?.new) {
@@ -2667,6 +2593,13 @@ function initGlobalRealtimeProfileSync() {
           applySyncedPeerProfile(payload.new);
         }
       }
+    })
+    .subscribe();
+
+  if (friendReqChannel) sb.removeChannel(friendReqChannel);
+  friendReqChannel = sb.channel("novi-friend-requests", { config: { broadcast: { self: false } } })
+    .on("broadcast", { event: "friend_req" }, ({ payload }) => {
+      handleIncomingFriendRequestPayload(payload);
     })
     .subscribe();
 
@@ -2720,7 +2653,7 @@ function renderOnlinePresenceUI() {
 }
 
 /* =========================================================
-   通知ヘルパー（種別ごとの個別サウンド再生・バイブ）
+   通知ヘルパー
    ========================================================= */
 function triggerInAppNotification(categoryKey, rawBody) {
   const displayBody = prefs.notifPreview ? rawBody : "新しいメッセージが届きました";
@@ -3549,7 +3482,7 @@ function renderCalendar() {
 }
 
 /* =========================================================
-   FRIEND LIST & CHAT LIST UI（別管理・LINE風縦並び＋トーク一覧）
+   FRIEND LIST & CHAT LIST UI（別管理・全トーク表示・グループオンライン人数）
    ========================================================= */
 function getFriendState() {
   return JSON.parse(localStorage.getItem("novi_friend_mgmt") || "null") || {
@@ -3562,6 +3495,16 @@ function saveFriendState(st) {
   localStorage.setItem("novi_friend_mgmt", JSON.stringify(st));
 }
 
+function getGroupOnlineCount(members = []) {
+  const dir = getFriendsDirectory();
+  let count = isEffectivelyOnline() ? 1 : 0; // 自分
+  members.forEach((mId) => {
+    const f = dir[mId];
+    if (f && f.online_status === true) count++;
+  });
+  return count;
+}
+
 function renderFriendList() {
   const fbox = $("ft-friends");
   if (!fbox) return;
@@ -3571,7 +3514,6 @@ function renderFriendList() {
   const friends = Object.values(dir);
   const store = getChatStore();
 
-  // フレンドが0人の場合は空状態メッセージを表示
   if (!friends.length) {
     fbox.innerHTML = `<div class="card"><div class="note">友だちはまだいません。「フレンド追加」から追加してください。</div></div>`;
     return;
@@ -3583,7 +3525,6 @@ function renderFriendList() {
     const isOnline = f.online_status === true;
 
     const row = mk("div", "friend-row-card");
-
     const avWrap = mk("div", "friend-av-wrap");
     const av = mk("div", "friend-av");
     if (f.avatar_url) {
@@ -3601,10 +3542,7 @@ function renderFriendList() {
     info.append(nameLine, subTxt);
 
     row.append(avWrap, info);
-
-    if (unreadCount > 0) {
-      row.appendChild(mk("span", "unread-pill", String(unreadCount)));
-    }
+    if (unreadCount > 0) row.appendChild(mk("span", "unread-pill", String(unreadCount)));
 
     row.onclick = () => {
       const s = getChatStore();
@@ -3635,27 +3573,58 @@ function renderChatList() {
 
   const store = getChatStore();
   const dir = getFriendsDirectory();
-  const rooms = Object.values(store);
 
-  if (!rooms.length) {
-    box.innerHTML = `<div class="card"><div class="note">トークはまだありません。友だちをタップするかグループを作成して会話を始めよう！</div></div>`;
+  // フレンドと追加したグループをすべて統合表示
+  const entries = [];
+  Object.values(dir).forEach((f) => {
+    const rid = "room_" + f.novi_id;
+    entries.push({
+      id: rid,
+      isGroup: false,
+      name: f.username || f.novi_id,
+      avatar_url: f.avatar_url || "",
+      online: f.online_status === true,
+      messages: store[rid]?.messages || []
+    });
+  });
+
+  Object.values(store).forEach((room) => {
+    if (room.isGroup) {
+      entries.push({
+        id: room.id,
+        isGroup: true,
+        name: room.name || "グループ",
+        mono: room.mono || "",
+        badge: room.badge || "👥",
+        photo: room.photo || "",
+        members: room.members || [],
+        messages: room.messages || []
+      });
+    } else if (!entries.some((e) => e.id === room.id)) {
+      entries.push({
+        id: room.id,
+        isGroup: false,
+        name: room.name || room.peerId,
+        avatar_url: room.avatar_url || "",
+        online: true,
+        messages: room.messages || []
+      });
+    }
+  });
+
+  if (!entries.length) {
+    box.innerHTML = `<div class="card"><div class="note">トークはまだありません。フレンドを追加するか、グループを作成してください。</div></div>`;
     return;
   }
 
-  rooms.forEach((room) => {
-    const msgs = room.messages || [];
+  entries.forEach((item) => {
+    const msgs = item.messages || [];
     const last = msgs[msgs.length - 1];
     const unreadCount = msgs.filter((m) => !m.mine && !m.read).length;
 
-    const friendMeta = !room.isGroup ? dir[room.peerId] : null;
-    const dispName = room.isGroup
-      ? `${room.name} (${(room.members || []).length + 1})`
-      : (friendMeta?.username || room.name);
-    const avUrl = room.isGroup ? room.photo : (friendMeta?.avatar_url || room.avatar_url || "");
-
     const t = last ? String(last.text || "") : "";
     const preview = !last
-      ? "メッセージはまだありません"
+      ? (item.isGroup ? `メンバー ${(item.members || []).length + 1}人` : "メッセージはまだありません")
       : last.unsent
       ? "メッセージの送信を取り消しました"
       : t.startsWith("[NOVI_CALL]:")
@@ -3669,36 +3638,58 @@ function renderChatList() {
       : t;
 
     const row = mk("div", "friend-row-card");
-
     const avWrap = mk("div", "friend-av-wrap");
     const av = mk("div", "friend-av");
-    if (avUrl) {
-      av.style.backgroundImage = `url(${withCacheBust(avUrl)})`;
-    } else if (room.isGroup) {
-      av.textContent = room.mono || room.badge || "👥";
+    if (item.isGroup) {
+      if (item.photo) av.style.backgroundImage = `url(${withCacheBust(item.photo)})`;
+      else av.textContent = item.mono || item.badge || "👥";
+    } else if (item.avatar_url) {
+      av.style.backgroundImage = `url(${withCacheBust(item.avatar_url)})`;
     } else {
-      av.textContent = (dispName || "U").slice(0, 1).toUpperCase();
+      av.textContent = (item.name || "U").slice(0, 1).toUpperCase();
     }
     avWrap.appendChild(av);
 
     const info = mk("div", "friend-info-col");
-    const topLine = mk("div", "");
-    topLine.style.display = "flex";
+    const topLine = mk("div", "friend-name-line");
     topLine.style.justifyContent = "space-between";
-    topLine.style.alignItems = "center";
-    topLine.style.gap = "6px";
-    topLine.innerHTML = `<span class="friend-name-txt">${room.isGroup ? "👥 " : ""}${dispName}</span>
-      <span class="note" style="font-size:11px;flex-shrink:0">${last ? last.time : ""}</span>`;
 
-    const subLine = mk("div", "friend-sub-txt", preview);
-    info.append(topLine, subLine);
+    const leftTitle = mk("div", "friend-name-line");
+    leftTitle.style.minWidth = "0";
+    leftTitle.appendChild(mk("span", "friend-name-txt", (item.isGroup ? "👥 " : "") + item.name));
 
-    row.append(avWrap, info);
-    if (unreadCount > 0) {
-      row.appendChild(mk("span", "unread-pill", String(unreadCount)));
+    if (item.isGroup) {
+      const onCnt = getGroupOnlineCount(item.members || []);
+      leftTitle.appendChild(mk("span", "friend-online-pill", `${onCnt}人がオンライン中`));
     }
 
-    row.onclick = () => openChatRoom(room.id);
+    const timeEl = mk("span", "note", last ? last.time : "");
+    timeEl.style.fontSize = "11px";
+    timeEl.style.flexShrink = "0";
+
+    topLine.append(leftTitle, timeEl);
+    info.append(topLine, mk("div", "friend-sub-txt", preview));
+
+    row.append(avWrap, info);
+    if (unreadCount > 0) row.appendChild(mk("span", "unread-pill", String(unreadCount)));
+
+    row.onclick = () => {
+      const s = getChatStore();
+      if (!s[item.id]) {
+        s[item.id] = {
+          id: item.id,
+          peerId: item.id.replace(/^room_/, ""),
+          name: item.name,
+          avatar_url: item.avatar_url || "",
+          isGroup: !!item.isGroup,
+          members: item.members || [],
+          messages: []
+        };
+        saveChatStore(s);
+      }
+      openChatRoom(item.id);
+    };
+
     box.appendChild(row);
   });
 }
@@ -3721,6 +3712,7 @@ function renderFriendManageLists() {
         okBtn.type = "button";
         okBtn.onclick = () => {
           dir[rq.noviId] = {
+            user_id: rq.fromUid || "",
             novi_id: rq.noviId,
             username: rq.name,
             avatar_url: rq.avatar_url || "",
@@ -3748,35 +3740,21 @@ function renderFriendManageLists() {
       peers.forEach((p) => {
         const row = mk("div", "acc-item");
         row.innerHTML = `<div><strong>${p.username}</strong><div class="note">@${p.novi_id}</div></div>`;
-        const btns = mk("div", "");
-        btns.style.display = "flex";
-        btns.style.gap = "6px";
-
-        const delBtn = mk("button", "refresh", "消す");
+        const delBtn = mk("button", "danger-btn", "消す");
         delBtn.type = "button";
+        delBtn.style.width = "auto";
+        delBtn.style.padding = "7px 14px";
         delBtn.onclick = () => {
           delete dir[p.novi_id];
           saveFriendsDirectory(dir);
+          const s = getChatStore();
+          delete s["room_" + p.novi_id];
+          saveChatStore(s);
           renderFriendList();
+          renderChatList();
           renderFriendManageLists();
         };
-
-        const blkBtn = mk("button", "danger-btn", "ブロック");
-        blkBtn.type = "button";
-        blkBtn.style.width = "auto";
-        blkBtn.style.padding = "7px 11px";
-        blkBtn.onclick = () => {
-          st.blocked = st.blocked || [];
-          st.blocked.push(p.novi_id);
-          delete dir[p.novi_id];
-          saveFriendState(st);
-          saveFriendsDirectory(dir);
-          renderFriendList();
-          renderFriendManageLists();
-        };
-
-        btns.append(delBtn, blkBtn);
-        row.appendChild(btns);
+        row.appendChild(delBtn);
         mgBox.appendChild(row);
       });
     }
@@ -3784,7 +3762,7 @@ function renderFriendManageLists() {
 }
 
 /* =========================================================
-   グループ作成（横並び友だちリストから選択）・チャット
+   グループ作成・チャット
    ========================================================= */
 const GRP_BADGES = ["🌌", "👑", "🎧", "🎮", "📚", "🔥", "✨", "💎"];
 let grpEditId = null;
@@ -3812,13 +3790,20 @@ function openGroupModal(existing) {
         grpPhotoData = "";
         grpSelBadge = em;
         if ($("grpIconPreviewTxt")) $("grpIconPreviewTxt").textContent = `バッジ：${em}`;
-        openGroupModal(existing ? { ...existing, badge: em, photo: "" } : null);
+        openGroupModal({
+          ...(existing || {}),
+          id: grpEditId,
+          name: $("grpNameIn")?.value || "",
+          mono: $("grpMonoIn")?.value || "",
+          badge: em,
+          photo: "",
+          members: Array.from(grpSelectedIds)
+        });
       };
       grid.appendChild(b);
     });
   }
 
-  // 横並び友だち選択ストリップ描画
   const strip = $("grpFriendSelectBox");
   if (strip) {
     strip.innerHTML = "";
@@ -3969,7 +3954,6 @@ function openChatRoom(roomId) {
   const room = store[roomId];
   if (!room) return;
 
-  // 相手からの未読メッセージを既読化
   let updated = false;
   (room.messages || []).forEach((m) => {
     if (!m.mine && !m.read) {
@@ -3989,7 +3973,14 @@ function openChatRoom(roomId) {
   chat.messages = room.messages || [];
 
   if ($("chName")) $("chName").textContent = chat.name;
-  if ($("chSub")) $("chSub").textContent = isEffectivelyOnline() ? "● オンライン" : "○ オフライン";
+  if ($("chSub")) {
+    if (chat.isGroup) {
+      const onCnt = getGroupOnlineCount(room.members || []);
+      $("chSub").textContent = `${onCnt}人がオンライン中`;
+    } else {
+      $("chSub").textContent = isEffectivelyOnline() ? "● オンライン" : "○ オフライン";
+    }
+  }
   $("chGrpManage")?.classList.toggle("hidden", !chat.isGroup);
   setChatReply(null);
   go("chat");
@@ -4095,7 +4086,7 @@ function appendChatMessage(text, mine = true) {
 }
 
 /* =========================================================
-   WebRTC通話＆画面共有（音声・ビデオ別着信音再生）
+   WebRTC通話＆画面共有
    ========================================================= */
 let callChannel = null, pc = null, callStream = null, screenStream = null;
 let callInterval = null, callRingTimeout = null, ringtoneLoopTimer = null;
@@ -4224,7 +4215,7 @@ function endCall() {
 }
 
 /* =========================================================
-   その人限定のQRコード・フレンド追加・振って申請・運営監視
+   その人限定のQRコード・フレンド申請送受信・振って申請・運営監視
    ========================================================= */
 let qrStream = null, qrLoop = null;
 let myQrNonce = Date.now().toString(36);
@@ -4239,25 +4230,47 @@ function renderQrCard(forceNew = false) {
   if ($("myQrText")) $("myQrText").textContent = `@${idVal}（あなた専用QR）`;
 }
 
-async function addFriendRoomById(rawId) {
+async function sendFriendRequestToId(rawId) {
   let q = String(rawId || "").trim();
+  let targetUid = "";
+  const uidMatch = q.match(/NOVI_UID:([^|&]+)/i);
+  if (uidMatch) targetUid = uidMatch[1].trim();
   const idMatch = q.match(/NOVI_ID:([^|&]+)/i);
   if (idMatch) q = idMatch[1].trim();
   q = q.split("&")[0].toLowerCase().replace(/^@/, "");
   if (!q) return;
 
-  // 実際のプロフィールがあればSupabaseからアイコンと表示名を取得
   let fetchedProf = null;
   if (sb) {
     try {
       const { data } = await sb.from("profiles").select("user_id, novi_id, username, avatar_url, online_status").eq("novi_id", q).maybeSingle();
-      if (data) fetchedProf = data;
+      if (data) {
+        fetchedProf = data;
+        if (!targetUid) targetUid = data.user_id || "";
+      }
     } catch (_) {}
   }
 
+  // 相手端末へリアルタイムブロードキャストでフレンド申請を送信
+  if (friendReqChannel) {
+    friendReqChannel.send({
+      type: "broadcast",
+      event: "friend_req",
+      payload: {
+        targetNoviId: q,
+        targetUid,
+        fromUid: me || "",
+        fromNoviId: prof.novi_id || (me ? me.slice(0, 8) : "user"),
+        fromName: prof.username || "NOVIユーザー",
+        fromAvatar: prof.avatar_url || ""
+      }
+    });
+  }
+
+  // 自分側にも友だちとして追加（フレンド一覧・フレンド管理・トーク一覧に反映）
   const dir = getFriendsDirectory();
   dir[q] = {
-    user_id: fetchedProf?.user_id || "",
+    user_id: targetUid,
     novi_id: q,
     username: fetchedProf?.username || q,
     avatar_url: fetchedProf?.avatar_url || "",
@@ -4267,9 +4280,9 @@ async function addFriendRoomById(rawId) {
 
   if ($("searchUserRes")) {
     $("searchUserRes").className = "msg ok";
-    $("searchUserRes").textContent = `@${q} を友だち一覧に追加しました！`;
+    $("searchUserRes").textContent = `@${q} にフレンド申請を送信し、友だちに追加しました`;
   }
-  triggerInAppNotification("friend_request", `@${q} を友だちに追加しました`);
+  pushNotif(`🤝 @${q} にフレンド申請を送信しました`);
   renderFriendList();
   renderChatList();
   renderFriendManageLists();
@@ -4290,10 +4303,10 @@ function toggleShake() {
       if (!payload || payload.uid === me) return;
       if ($("shakePeers")) {
         $("shakePeers").innerHTML = `<div>📡 <strong>${payload.name}</strong> (@${payload.noviId}) を発見！</div>`;
-        const b = mk("button", "refresh", "友だち追加");
+        const b = mk("button", "refresh", "フレンド申請");
         b.type = "button";
         b.style.marginTop = "6px";
-        b.onclick = () => addFriendRoomById(payload.noviId);
+        b.onclick = () => sendFriendRequestToId(payload.noviId);
         $("shakePeers").appendChild(b);
       }
     }).subscribe();
@@ -4698,7 +4711,6 @@ function init() {
     if ($("btnExecDeleteAcc")) $("btnExecDeleteAcc").onclick = runPasswordVerifiedDelete;
     if ($("btnAdmDeleteAcc")) $("btnAdmDeleteAcc").onclick = () => $("delConfirmPassIn")?.focus();
 
-    // サウンド・着信音カスタマイズイベント
     if ($("selMsgSound")) {
       $("selMsgSound").onchange = (e) => {
         prefs.soundCfg.msgSound = e.target.value;
@@ -5426,7 +5438,7 @@ function init() {
           }
           return;
         }
-        addFriendRoomById(q);
+        sendFriendRequestToId(q);
       };
     }
 
@@ -5441,11 +5453,11 @@ function init() {
             const bmp = await createImageBitmap(f);
             const det = new BarcodeDetector({ formats: ["qr_code"] });
             const codes = await det.detect(bmp);
-            if (codes?.[0]?.rawValue) { addFriendRoomById(codes[0].rawValue); return; }
+            if (codes?.[0]?.rawValue) { sendFriendRequestToId(codes[0].rawValue); return; }
           } catch (_) {}
         }
         const manual = prompt("相手のNOVI IDを入力してください");
-        if (manual) addFriendRoomById(manual);
+        if (manual) sendFriendRequestToId(manual);
       };
     }
 
@@ -5464,7 +5476,7 @@ function init() {
                 clearInterval(qrLoop);
                 qrStream?.getTracks().forEach((t) => t.stop());
                 v.classList.add("hidden");
-                addFriendRoomById(codes[0].rawValue);
+                sendFriendRequestToId(codes[0].rawValue);
               }
             } catch (_) {}
           }, 400);
@@ -5527,6 +5539,7 @@ function init() {
         delete store[grpEditId];
         saveChatStore(store);
         $("groupModal")?.classList.add("hidden");
+        renderChatList();
         go("friends");
       };
     }
@@ -5541,10 +5554,22 @@ function init() {
           $("chSub").textContent = "入力中･･･";
           clearTimeout(typingResetTimer);
           typingResetTimer = setTimeout(() => {
-            if ($("chSub")) $("chSub").textContent = isEffectivelyOnline() ? "● オンライン" : "○ オフライン";
+            if ($("chSub")) {
+              if (chat.isGroup) {
+                const rm = getChatStore()[chat.id];
+                $("chSub").textContent = `${getGroupOnlineCount(rm?.members || [])}人がオンライン中`;
+              } else {
+                $("chSub").textContent = isEffectivelyOnline() ? "● オンライン" : "○ オフライン";
+              }
+            }
           }, 1600);
-        } else {
-          $("chSub").textContent = isEffectivelyOnline() ? "● オンライン" : "○ オフライン";
+        } else if ($("chSub")) {
+          if (chat.isGroup) {
+            const rm = getChatStore()[chat.id];
+            $("chSub").textContent = `${getGroupOnlineCount(rm?.members || [])}人がオンライン中`;
+          } else {
+            $("chSub").textContent = isEffectivelyOnline() ? "● オンライン" : "○ オフライン";
+          }
         }
       };
       $("chInput").onkeydown = (e) => {
@@ -5558,7 +5583,6 @@ function init() {
         if (!txt) return;
         appendChatMessage(txt, true);
         if ($("chInput")) $("chInput").value = "";
-        if ($("chSub")) $("chSub").textContent = isEffectivelyOnline() ? "● オンライン" : "○ オフライン";
       };
     }
 
