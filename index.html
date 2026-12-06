@@ -4,23 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>NOVI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Hina+Mincho&family=Kaisei+Decol:wght@700&family=M+PLUS+Rounded+1c:wght@500;700&family=Mochiy+Pop+One&family=Noto+Sans+KR:wght@500;700&family=Noto+Sans+SC:wght@500;700&family=Reggae+One&family=Shippori+Mincho:wght@600&family=Yomogi&family=Zen+Kurenaido&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root {
-  --bg: #050817;
+  --bg: #08090D;
   --card: #121520;
   --text: #F4F6FB;
   --sub: #949EB8;
-  --border: rgba(255, 255, 255, 0.11);
+  --border: rgba(255, 255, 255, 0.14);
   --accent: #3B82F6;
   --btn: #3B82F6;
   --glow: #60A5FA;
   --danger: #FF6B7A;
-  --glass-blur: 18px;
-  --glass-alpha: 72%;
-  --glass-sat: 145%;
-  --glass-tint: rgba(59, 130, 246, 0.08);
+  --glass-blur: 22px;
+  --glass-alpha: 68%;
+  --glass-sat: 165%;
+  --glass-tint: rgba(96, 165, 250, 0.11);
   --anim-speed: 1;
+  --app-font: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", sans-serif;
 }
 
 * {
@@ -32,9 +36,11 @@ html, body {
   margin: 0;
   padding: 0;
   height: 100%;
-  background: var(--bg);
+  background: radial-gradient(circle at 20% 10%, rgba(96, 165, 250, 0.14), transparent 45%),
+              radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.14), transparent 50%),
+              var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Maru Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  font-family: var(--app-font);
   overflow: hidden;
   user-select: none;
 }
@@ -44,26 +50,14 @@ body {
   transition: background 0.35s ease, color 0.35s ease;
 }
 
-body.novi-bg-galaxy {
-  background-color: #050817;
-  background-image:
-    linear-gradient(rgba(3, 5, 18, 0.25), rgba(3, 5, 18, 0.55)),
-    url("./assets/backgrounds/galaxy.png");
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-}
-
-body.large-font {
-  font-size: 18px;
+body.font-pop3d {
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.72), 0 0 12px rgba(139, 124, 255, 0.28);
 }
 
 .hidden {
   display: none !important;
 }
 
-/* 背景エフェクト */
 #bgCanvas {
   position: fixed;
   inset: 0;
@@ -73,7 +67,7 @@ body.large-font {
   pointer-events: none;
 }
 
-/* パスコードロック画面 */
+/* パスコードロック */
 #lockScreen {
   position: fixed;
   inset: 0;
@@ -103,7 +97,7 @@ body.large-font {
 .pin-dots i.on {
   background: var(--accent);
   border-color: var(--accent);
-  box-shadow: 0 0 10px var(--glow);
+  box-shadow: 0 0 12px var(--glow);
 }
 
 .pin-pad {
@@ -116,8 +110,10 @@ body.large-font {
   width: 66px;
   height: 66px;
   border-radius: 50%;
-  border: 1px solid var(--border);
-  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   color: var(--text);
   font-size: 21px;
   font-weight: 700;
@@ -151,6 +147,30 @@ body.large-font {
   margin-bottom: 6px;
 }
 
+.pw-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 4px;
+}
+.pw-box input {
+  padding-right: 44px;
+}
+.pw-eye-btn {
+  position: absolute;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--sub);
+  font-size: 15px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
 /* ヘッダー */
 header.top {
   position: relative;
@@ -180,26 +200,20 @@ body.in-settings header.top {
   width: 40px;
   height: 40px;
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: color-mix(in srgb, var(--card) 82%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.28);
   display: grid;
   place-items: center;
   cursor: pointer;
   transition: transform 0.18s ease;
 }
-.top-gear-btn:active {
-  transform: scale(0.92);
-}
+.top-gear-btn:active { transform: scale(0.92); }
 .top-gear-btn svg {
-  width: 20px;
-  height: 20px;
-  stroke: var(--text);
-  fill: none;
-  stroke-width: 1.9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  width: 20px; height: 20px; stroke: var(--text); fill: none;
+  stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
 }
 
 /* メインスクロール領域 */
@@ -221,7 +235,7 @@ main {
 body.in-chat main,
 body.in-settings main {
   padding-top: max(env(safe-area-inset-top, 0px), 10px) !important;
-  padding-bottom: 28px;
+  padding-bottom: 32px;
   display: flex;
   flex-direction: column;
 }
@@ -232,124 +246,105 @@ body.in-settings main {
   width: 100%;
 }
 
-/* カード洗練デザイン */
-.card, .wcard, .ncard, .novi-card {
+/* リキッドグラスカード＆奥行き表現 */
+.card, .wcard, .ncard {
   position: relative;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 22px;
-  padding: 16px;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
-}
-
-.card::before, .wcard::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.16),
-    transparent 45%,
-    color-mix(in srgb, var(--accent) 22%, transparent) 100%
-  );
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-
-body.glass-on .card,
-body.glass-on .wcard,
-body.glass-on .ncard,
-body.glass-on .modal .card,
-body.glass-on .ds-group,
-body.glass-on .ds-inline-panel {
   background: linear-gradient(
     155deg,
-    rgba(255, 255, 255, 0.08) 0%,
-    color-mix(in srgb, var(--card) var(--glass-alpha), var(--glass-tint)) 42%,
-    color-mix(in srgb, var(--card) calc(var(--glass-alpha) * 0.92), #05060a) 100%
+    rgba(255, 255, 255, 0.11) 0%,
+    color-mix(in srgb, var(--card) var(--glass-alpha), var(--glass-tint)) 45%,
+    color-mix(in srgb, var(--card) calc(var(--glass-alpha) * 0.88), #040509) 100%
   );
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) contrast(1.04);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) contrast(1.04);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.19);
+  border-radius: 22px;
+  padding: 16px;
   box-shadow:
-    0 14px 36px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    0 18px 40px rgba(0, 0, 0, 0.48),
+    0 2px 8px color-mix(in srgb, var(--glow) 14%, transparent),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
 }
 
-.sec {
-  margin-bottom: 22px;
+.card::after, .wcard::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  pointer-events: none;
 }
 
+body:not(.glass-on) .card,
+body:not(.glass-on) .wcard,
+body:not(.glass-on) .ncard {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: var(--card);
+}
+
+.sec { margin-bottom: 22px; }
 .sec h2 {
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  margin: 0 0 10px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  font-size: 14px; font-weight: 700; letter-spacing: 0.03em; margin: 0 0 10px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
 }
 
-.note {
-  font-size: 12px;
-  color: var(--sub);
-  line-height: 1.5;
-}
+.note { font-size: 12px; color: var(--sub); line-height: 1.5; }
 
-/* 入力・ボタン */
 .in, textarea, select {
   width: 100%;
-  background: color-mix(in srgb, var(--bg) 78%, var(--card));
-  border: 1px solid var(--border);
+  background: rgba(8, 11, 20, 0.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 14px;
   padding: 12px 14px;
   color: var(--text);
   font-size: 14px;
   outline: none;
   font-family: inherit;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .in:focus, textarea:focus, select:focus {
   border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--glow) 25%, transparent);
 }
 
-textarea {
-  resize: none;
-  min-height: 82px;
-}
+textarea { resize: none; min-height: 82px; }
 
-.primary, .novi-button {
+.primary {
   width: 100%;
   margin-top: 12px;
   padding: 13px 16px;
-  border: 0;
+  border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: 16px;
-  background: linear-gradient(135deg, var(--btn), color-mix(in srgb, var(--btn) 72%, #000));
+  background: linear-gradient(145deg, color-mix(in srgb, var(--btn) 92%, #fff 8%), color-mix(in srgb, var(--btn) 68%, #070914));
   color: #fff;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 6px 20px color-mix(in srgb, var(--glow) 32%, transparent);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--glow) 36%, rgba(0, 0, 0, 0.4)), inset 0 1px 0 rgba(255, 255, 255, 0.35);
   transition: transform 0.16s ease;
 }
-.primary:active {
-  transform: scale(0.97);
-}
+.primary:active { transform: scale(0.97); }
 
 .logout, .refresh {
   padding: 9px 13px;
   border-radius: 13px;
-  border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: var(--text);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 .danger-btn {
@@ -357,974 +352,374 @@ textarea {
   padding: 11px;
   border-radius: 14px;
   border: 1px solid rgba(255, 107, 122, 0.45);
-  background: rgba(255, 107, 122, 0.14);
+  background: rgba(255, 107, 122, 0.16);
   color: #FF8E9B;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
 }
 
-.msg {
-  font-size: 12px;
-  margin-top: 8px;
-  min-height: 16px;
-}
+.msg { font-size: 12px; margin-top: 8px; min-height: 16px; }
 .msg.err { color: #FF7B89; }
 .msg.ok { color: #4ADE80; }
 
-/* チップ・ピル */
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip {
-  padding: 7px 13px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--text);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
+  padding: 7px 13px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
-
-.chip.sm2 {
-  padding: 6px 12px;
-  font-size: 11.5px;
-}
-
+.chip.sm2 { padding: 6px 12px; font-size: 11.5px; }
 .chip.on {
-  background: color-mix(in srgb, var(--accent) 26%, transparent);
-  border-color: var(--accent);
-  color: #fff;
+  background: color-mix(in srgb, var(--accent) 32%, rgba(255, 255, 255, 0.08));
+  border-color: rgba(255, 255, 255, 0.35); color: #fff;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--glow) 35%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
-/* タブバー */
 .tabs {
-  display: flex;
-  gap: 6px;
-  background: rgba(255, 255, 255, 0.04);
-  padding: 5px;
-  border-radius: 16px;
-  border: 1px solid var(--border);
-  margin-bottom: 14px;
-  overflow-x: auto;
+  display: flex; gap: 6px; background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  padding: 5px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.14);
+  margin-bottom: 14px; overflow-x: auto;
 }
-
 .tabs button {
-  flex: 1;
-  white-space: nowrap;
-  padding: 8px 10px;
-  border: 0;
-  border-radius: 12px;
-  background: transparent;
-  color: var(--sub);
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
+  flex: 1; white-space: nowrap; padding: 8px 10px; border: 0; border-radius: 12px;
+  background: transparent; color: var(--sub); font-size: 12px; font-weight: 700; cursor: pointer;
 }
-
 .tabs button.on {
-  background: color-mix(in srgb, var(--accent) 25%, var(--card));
-  color: var(--text);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  background: color-mix(in srgb, var(--accent) 28%, rgba(255, 255, 255, 0.08));
+  color: var(--text); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
-/* スイッチ行 */
 .trow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 11px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
-.trow:last-child {
-  border-bottom: 0;
-}
+.trow:last-child { border-bottom: 0; }
 
 .sw {
-  width: 44px;
-  height: 25px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  position: relative;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: background 0.2s ease;
+  width: 44px; height: 25px; border-radius: 999px; background: rgba(255, 255, 255, 0.14);
+  position: relative; cursor: pointer; flex-shrink: 0; transition: background 0.2s ease;
 }
 .sw::after {
-  content: "";
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 19px;
-  height: 19px;
-  border-radius: 50%;
-  background: #fff;
-  transition: transform 0.2s ease;
+  content: ""; position: absolute; top: 3px; left: 3px; width: 19px; height: 19px;
+  border-radius: 50%; background: #fff; transition: transform 0.2s ease;
 }
-.sw.on {
-  background: var(--accent);
-}
-.sw.on::after {
-  transform: translateX(19px);
-}
+.sw.on { background: var(--accent); }
+.sw.on::after { transform: translateX(19px); }
 
-/* 逆算アラームライブボックス */
+/* フォント選択ラジオリスト */
+.font-radio-list {
+  border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 16px; overflow: hidden;
+  background: rgba(255, 255, 255, 0.03); margin-top: 8px;
+}
+.font-radio-row {
+  width: 100%; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: transparent; color: var(--text); padding: 14px 16px;
+  display: flex; align-items: center; justify-content: space-between; cursor: pointer; text-align: left;
+}
+.font-radio-row:last-child { border-bottom: 0; }
+.font-radio-lbl { font-size: 15.5px; }
+.font-radio-circle {
+  width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.45);
+  display: grid; place-items: center; flex-shrink: 0;
+}
+.font-radio-row.on .font-radio-circle { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 24%, transparent); }
+.font-radio-row.on .font-radio-circle::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+
+/* 逆算アラームライブ表示 */
 .alarm-live-box {
-  margin-top: 14px;
-  padding: 14px;
-  border-radius: 16px;
-  text-align: center;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, var(--card)), var(--card));
-  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+  margin-top: 14px; padding: 14px; border-radius: 16px; text-align: center;
+  background: rgba(255, 255, 255, 0.05); border: 1px solid color-mix(in srgb, var(--accent) 45%, rgba(255, 255, 255, 0.15));
 }
-.alarm-big-time {
-  font-size: 26px;
-  font-weight: 800;
-  color: var(--accent);
-  margin: 4px 0;
-}
+.alarm-big-time { font-size: 26px; font-weight: 800; color: var(--accent); margin: 4px 0; }
 
 /* 下部フローティングナビゲーション */
 nav {
-  position: fixed;
-  left: 12px;
-  right: 12px;
-  bottom: max(env(safe-area-inset-bottom, 0px), 12px);
-  max-width: 580px;
-  margin: 0 auto;
-  z-index: 20;
-  display: flex;
-  gap: 4px;
-  padding: 6px;
+  position: fixed; left: 12px; right: 12px; bottom: max(env(safe-area-inset-bottom, 0px), 12px);
+  max-width: 580px; margin: 0 auto; z-index: 20; display: flex; gap: 4px; padding: 6px;
   border-radius: 30px;
-  background: color-mix(in srgb, var(--card) 80%, #08090d 20%);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow:
-    0 16px 40px rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.13), color-mix(in srgb, var(--card) 78%, #08090d 22%));
+  backdrop-filter: blur(22px) saturate(170%); -webkit-backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
-
-body.in-chat nav,
-body.in-settings nav {
-  display: none !important;
-}
-
+body.in-chat nav, body.in-settings nav { display: none !important; }
 nav button {
-  flex: 1;
-  position: relative;
-  border: 0;
-  background: transparent;
-  color: var(--sub);
-  border-radius: 22px;
-  padding: 7px 2px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
-  font-size: 10px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease;
+  flex: 1; position: relative; border: 0; background: transparent; color: var(--sub);
+  border-radius: 22px; padding: 7px 2px; display: flex; flex-direction: column; align-items: center;
+  gap: 3px; font-size: 10px; font-weight: 600; cursor: pointer;
 }
-
-nav button:active {
-  transform: scale(0.92);
-}
-
 nav button.on {
   color: #fff;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--accent) 28%, rgba(255, 255, 255, 0.06)),
-    color-mix(in srgb, var(--accent) 12%, transparent)
-  );
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 30%, rgba(255, 255, 255, 0.08)), color-mix(in srgb, var(--accent) 12%, transparent));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
+nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
-nav button svg {
-  width: 20px;
-  height: 20px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 1.9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* 右下＋ボタン */
 .create {
-  position: fixed;
-  right: 18px;
-  bottom: calc(max(env(safe-area-inset-bottom, 0px), 12px) + 74px);
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  border: 0;
+  position: fixed; right: 18px; bottom: calc(max(env(safe-area-inset-bottom, 0px), 12px) + 74px);
+  width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.28);
   background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 65%, #000));
-  color: #fff;
-  font-size: 26px;
-  font-weight: 400;
-  z-index: 19;
-  box-shadow: 0 10px 26px color-mix(in srgb, var(--glow) 45%, rgba(0, 0, 0, 0.5));
+  color: #fff; font-size: 26px; z-index: 19;
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--glow) 45%, rgba(0, 0, 0, 0.5)), inset 0 1px 0 rgba(255, 255, 255, 0.35);
   cursor: pointer;
 }
 
 /* 設定画面 */
-.ds-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 4px 2px 12px;
-}
-
-.ds-top-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
+.ds-top { display: flex; align-items: center; justify-content: space-between; padding: 4px 2px 12px; }
+.ds-top-left { display: flex; align-items: center; gap: 12px; }
 .ds-close-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--text);
-  font-size: 18px;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
+  width: 36px; height: 36px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06); color: var(--text); font-size: 18px; display: grid; place-items: center; cursor: pointer;
 }
-
-.ds-title {
-  font-size: 18px;
-  font-weight: 800;
-}
-
-.ds-search-wrap {
-  position: relative;
-  margin-bottom: 12px;
-}
-
+.ds-title { font-size: 18px; font-weight: 800; }
+.ds-search-wrap { position: relative; margin-bottom: 12px; }
 .ds-search-input {
-  width: 100%;
-  background: #181A22;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 13px;
-  padding: 10px 14px 10px 38px;
-  color: var(--text);
-  font-size: 14px;
-  outline: none;
+  width: 100%; background: rgba(24, 26, 34, 0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 13px; padding: 10px 14px 10px 38px;
+  color: var(--text); font-size: 14px; outline: none;
 }
-
-.ds-search-ico {
-  position: absolute;
-  left: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--sub);
-  font-size: 14px;
-  pointer-events: none;
-}
-
-.ds-sec-title {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--sub);
-  margin: 16px 4px 8px;
-  letter-spacing: 0.03em;
-}
-
+.ds-search-ico { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--sub); font-size: 14px; pointer-events: none; }
+.ds-sec-title { font-size: 12px; font-weight: 700; color: var(--sub); margin: 16px 4px 8px; }
 .ds-group {
-  background: #181A22;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 18px;
-  overflow: hidden;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.09), rgba(24, 26, 34, 0.85));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)); -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 18px; overflow: hidden;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
-
 .ds-item {
-  width: 100%;
-  border: 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  background: transparent;
-  color: var(--text);
-  padding: 14px 15px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  text-align: left;
-  cursor: pointer;
+  width: 100%; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: transparent; color: var(--text); padding: 14px 15px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; cursor: pointer;
 }
-
-.ds-item:last-child {
-  border-bottom: 0;
-}
-
-.ds-item:active,
-.ds-item.open {
-  background: rgba(255, 255, 255, 0.05);
-}
-
-.ds-item-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-  flex: 1;
-}
-
+.ds-item:last-child { border-bottom: 0; }
+.ds-item:active, .ds-item.open { background: rgba(255, 255, 255, 0.06); }
+.ds-item-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
 .ds-item-ico {
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.06);
-  display: grid;
-  place-items: center;
-  font-size: 15px;
-  color: var(--text);
-  flex-shrink: 0;
+  width: 26px; height: 26px; border-radius: 8px; background: rgba(255, 255, 255, 0.08);
+  display: grid; place-items: center; font-size: 15px; flex-shrink: 0;
 }
-
-.ds-item-label {
-  font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.ds-item-val {
-  font-size: 11.5px;
-  color: var(--sub);
-  white-space: nowrap;
-}
-
-.ds-item-chev {
-  color: var(--sub);
-  font-size: 16px;
-  flex-shrink: 0;
-  transition: transform 0.16s ease;
-}
-
-.ds-item.open .ds-item-chev {
-  transform: rotate(90deg);
-}
-
-.ds-inline-panel {
-  margin: 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  background: rgba(10, 12, 20, 0.65);
-  padding: 14px 15px;
-}
+.ds-item-label { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ds-item-val { font-size: 11.5px; color: var(--sub); white-space: nowrap; }
+.ds-item-chev { color: var(--sub); font-size: 16px; flex-shrink: 0; transition: transform 0.16s ease; }
+.ds-item.open .ds-item-chev { transform: rotate(90deg); }
+.ds-inline-panel { border-bottom: 1px solid rgba(255, 255, 255, 0.07); background: rgba(8, 10, 18, 0.62); padding: 14px 15px; }
 
 /* プロフィール */
 .cover {
-  height: 128px;
-  border-radius: 22px;
+  height: 128px; border-radius: 22px;
   background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 45%, #111528), #0d101d);
-  background-size: cover;
-  background-position: center;
-  border: 1px solid var(--border);
+  background-size: cover; background-position: center; border: 1px solid rgba(255, 255, 255, 0.18);
 }
-
-.phead {
-  display: flex;
-  align-items: flex-end;
-  gap: 14px;
-  margin-top: -34px;
-  padding: 0 8px 12px;
-}
-
-.av-wrap {
-  position: relative;
-  width: 82px;
-  height: 82px;
-  flex-shrink: 0;
-}
-
+.phead { display: flex; align-items: flex-end; gap: 14px; margin-top: -34px; padding: 0 8px 12px; }
+.av-wrap { position: relative; width: 82px; height: 82px; flex-shrink: 0; }
 .avatar {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: #1b2032;
-  background-size: cover;
-  background-position: center;
-  border: 3px solid var(--bg);
-  display: grid;
-  place-items: center;
-  font-size: 26px;
-  font-weight: 800;
+  width: 100%; height: 100%; border-radius: 50%; background: #1b2032; background-size: cover; background-position: center;
+  border: 3px solid var(--bg); display: grid; place-items: center; font-size: 26px; font-weight: 800;
 }
-
 .av-wrap.aura-cosmos .avatar { box-shadow: 0 0 0 2px #818CF8, 0 0 22px rgba(129, 140, 248, 0.75); }
 .av-wrap.aura-prism .avatar { box-shadow: 0 0 0 2px #38BDF8, 0 0 22px rgba(56, 189, 248, 0.75); }
 .av-wrap.aura-gold .avatar { box-shadow: 0 0 0 2px #FBBF24, 0 0 22px rgba(251, 191, 36, 0.75); }
 .av-wrap.aura-rose .avatar { box-shadow: 0 0 0 2px #FB7185, 0 0 22px rgba(251, 113, 133, 0.75); }
+.av-acc { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); font-size: 22px; pointer-events: none; }
 
-.av-acc {
-  position: absolute;
-  top: -12px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 22px;
-  pointer-events: none;
-}
-
-.pname {
-  font-size: 19px;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.online-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #22C55E;
-  box-shadow: 0 0 8px #22C55E;
-}
-
+.pname { font-size: 19px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+.online-dot { width: 9px; height: 9px; border-radius: 50%; background: #22C55E; box-shadow: 0 0 8px #22C55E; }
+.offline-dot { width: 9px; height: 9px; border-radius: 50%; background: #6B7280; }
 .status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  margin-top: 5px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 11px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid var(--border);
-  cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px; margin-top: 5px; padding: 4px 10px; border-radius: 999px;
+  font-size: 11px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); cursor: pointer;
 }
 
-.now-status-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  align-items: center;
-  margin-bottom: 12px;
-}
-
+.now-status-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 12px; }
 .now-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 11.5px;
-  font-weight: 700;
-  background: color-mix(in srgb, var(--accent) 20%, var(--card));
-  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-  color: var(--text);
-  cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 700;
+  background: color-mix(in srgb, var(--accent) 22%, rgba(255, 255, 255, 0.06));
+  border: 1px solid rgba(255, 255, 255, 0.2); color: var(--text); cursor: pointer;
 }
-
 .now-sub-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  font-size: 11px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: var(--sub);
+  display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 999px;
+  font-size: 11px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); color: var(--sub);
 }
 
-.prof-hero-actions {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 14px;
-}
-
+.prof-hero-actions { display: flex; gap: 8px; margin-bottom: 14px; }
 .prof-edit-trigger {
-  flex: 1;
-  padding: 11px 14px;
-  border-radius: 15px;
-  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
-  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, var(--card)), var(--card));
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  cursor: pointer;
+  flex: 1; padding: 11px 14px; border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 24%, rgba(255, 255, 255, 0.06)), rgba(255, 255, 255, 0.03));
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  color: var(--text); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
 }
-
 .prof-gear-trigger {
-  width: 46px;
-  border-radius: 15px;
-  border: 1px solid var(--border);
-  background: var(--card);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  font-size: 17px;
+  width: 46px; border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  display: grid; place-items: center; cursor: pointer; font-size: 17px;
 }
 
-.stat-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-top: 10px;
-}
+.stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.stat-box { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 15px; padding: 10px 6px; text-align: center; }
+.stat-num { font-size: 18px; font-weight: 800; color: var(--accent); }
+.stat-lbl { font-size: 10.5px; color: var(--sub); margin-top: 2px; }
 
-.stat-box {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 15px;
-  padding: 10px 6px;
-  text-align: center;
-}
-
-.stat-num {
-  font-size: 18px;
-  font-weight: 800;
-  color: var(--accent);
-}
-
-.stat-lbl {
-  font-size: 10.5px;
-  color: var(--sub);
-  margin-top: 2px;
-}
-
-.wg {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
+.wg { display: flex; flex-direction: column; gap: 10px; }
 
 .np-card {
-  position: relative;
-  overflow: hidden;
-  border-radius: 18px;
-  padding: 13px 15px;
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--accent) 24%, var(--card)),
-    color-mix(in srgb, var(--card) 92%, #07080d)
-  );
-  border: 1px solid color-mix(in srgb, var(--accent) 38%, rgba(255, 255, 255, 0.12));
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  position: relative; overflow: hidden; border-radius: 18px; padding: 13px 15px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 26%, rgba(255, 255, 255, 0.07)), color-mix(in srgb, var(--card) 90%, #07080d));
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.2); display: flex; align-items: center; gap: 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
-
 .np-disc {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
+  width: 44px; height: 44px; border-radius: 50%;
   background: radial-gradient(circle at 50% 50%, var(--accent) 0 18%, #11131c 20% 45%, #23273a 47% 100%);
-  border: 2px solid rgba(255, 255, 255, 0.22);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.24); display: grid; place-items: center; flex-shrink: 0;
   animation: npSpin calc(9s / var(--anim-speed)) linear infinite;
 }
-
-@keyframes npSpin {
-  to { transform: rotate(360deg); }
-}
-
-.np-eq {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 2px;
-  height: 12px;
-  margin-left: 6px;
-}
-
-.np-eq span {
-  width: 2.5px;
-  background: var(--accent);
-  border-radius: 2px;
-  animation: eqBounce calc(0.9s / var(--anim-speed)) ease-in-out infinite alternate;
-}
+@keyframes npSpin { to { transform: rotate(360deg); } }
+.np-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; margin-left: 6px; }
+.np-eq span { width: 2.5px; background: var(--accent); border-radius: 2px; animation: eqBounce calc(0.9s / var(--anim-speed)) ease-in-out infinite alternate; }
 .np-eq span:nth-child(2) { animation-delay: 0.25s; }
 .np-eq span:nth-child(3) { animation-delay: 0.5s; }
+@keyframes eqBounce { from { height: 3px; } to { height: 12px; } }
 
-@keyframes eqBounce {
-  from { height: 3px; }
-  to { height: 12px; }
+.crop-stage {
+  position: relative; margin: 10px auto; background: #05060a;
+  border: 1px solid rgba(255, 255, 255, 0.2); overflow: hidden;
+  display: grid; place-items: center; touch-action: none; cursor: grab;
 }
+.crop-stage:active { cursor: grabbing; }
 
 /* チャット画面 */
-#v-chat {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-#v-chat.hidden {
-  display: none !important;
-}
+#v-chat { flex: 1; display: flex; flex-direction: column; height: 100%; }
+#v-chat.hidden { display: none !important; }
 
 .chat-hdr {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: color-mix(in srgb, var(--card) 84%, transparent);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 20px;
-  padding: 9px 12px;
-  margin-bottom: 10px;
+  display: flex; align-items: center; gap: 10px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.12), color-mix(in srgb, var(--card) 82%, transparent));
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 20px; padding: 9px 12px; margin-bottom: 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
-.chatbox {
-  flex: 1;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-  padding: 6px 4px 12px;
-}
+.chatbox { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 11px; padding: 6px 4px 12px; }
 
-.msg-row {
-  display: flex;
-  align-items: flex-end;
-  gap: 7px;
-  max-width: 84%;
-  position: relative;
-  touch-action: pan-y;
-  transition: transform 0.15s ease-out;
-}
+.msg-row { display: flex; align-items: flex-end; gap: 7px; max-width: 84%; position: relative; touch-action: pan-y; transition: transform 0.15s ease-out; }
+.msg-row.me { align-self: flex-end; flex-direction: row-reverse; }
+.msg-row.them { align-self: flex-start; }
 
-.msg-row.me {
-  align-self: flex-end;
-  flex-direction: row-reverse;
-}
-
-.msg-row.them {
-  align-self: flex-start;
-}
-
-.bub {
-  padding: 10px 14px;
-  border-radius: 20px;
-  font-size: 14px;
-  line-height: 1.5;
-  word-break: break-word;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-}
-
-.bub.unsent {
-  background: rgba(255, 255, 255, 0.04) !important;
-  border: 1px dashed var(--border) !important;
-  color: var(--sub) !important;
-  font-size: 12px;
-  font-style: italic;
-  box-shadow: none !important;
-}
-
-.reply-quote {
-  font-size: 11.5px;
-  padding: 5px 9px;
-  margin-bottom: 6px;
-  border-radius: 9px;
-  background: rgba(0, 0, 0, 0.24);
-  border-left: 3px solid rgba(255, 255, 255, 0.7);
-  opacity: 0.9;
-}
-
+.bub { padding: 10px 14px; border-radius: 20px; font-size: 14px; line-height: 1.5; word-break: break-word; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3); }
+.bub.unsent { background: rgba(255, 255, 255, 0.04) !important; border: 1px dashed var(--border) !important; color: var(--sub) !important; font-size: 12px; font-style: italic; box-shadow: none !important; }
+.reply-quote { font-size: 11.5px; padding: 5px 9px; margin-bottom: 6px; border-radius: 9px; background: rgba(0, 0, 0, 0.24); border-left: 3px solid rgba(255, 255, 255, 0.7); opacity: 0.9; }
 .swipe-reply-ico {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--accent) 28%, var(--card));
-  border: 1px solid var(--accent);
-  display: grid;
-  place-items: center;
-  font-size: 13px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.15s;
+  position: absolute; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 28%, var(--card)); border: 1px solid var(--accent);
+  display: grid; place-items: center; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity 0.15s;
 }
 .msg-row.me .swipe-reply-ico { left: -36px; }
 .msg-row.them .swipe-reply-ico { right: -36px; }
 
-.bub img {
-  max-width: 220px;
-  max-height: 260px;
-  border-radius: 12px;
-  display: block;
-  margin-top: 4px;
-  cursor: zoom-in;
-}
-
-.bub video {
-  max-width: 240px;
-  max-height: 280px;
-  border-radius: 12px;
-  display: block;
-  margin-top: 4px;
-  background: #000;
-}
-
-.bub audio {
-  max-width: 220px;
-  height: 36px;
-  display: block;
-  margin-top: 4px;
-}
+.bub img { max-width: 220px; max-height: 260px; border-radius: 12px; display: block; margin-top: 4px; cursor: zoom-in; }
+.bub video { max-width: 240px; max-height: 280px; border-radius: 12px; display: block; margin-top: 4px; background: #000; }
+.bub audio { max-width: 220px; height: 36px; display: block; margin-top: 4px; }
 
 .msg-row.me .bub {
   background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, #090a10));
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-bottom-right-radius: 6px;
+  color: #fff; border: 1px solid rgba(255, 255, 255, 0.24); border-bottom-right-radius: 6px;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--glow) 28%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
-
 .msg-row.them .bub {
-  background: color-mix(in srgb, var(--card) 92%, #1c2030);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-bottom-left-radius: 6px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.1), color-mix(in srgb, var(--card) 90%, #1c2030));
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16); border-bottom-left-radius: 6px;
 }
 
-.msg-meta {
-  font-size: 10px;
-  color: var(--sub);
-  line-height: 1.3;
-  white-space: nowrap;
-}
-
-.msg-meta .read-tag {
-  color: var(--accent);
-  font-weight: 700;
-  display: block;
-}
+.msg-meta { font-size: 10px; color: var(--sub); line-height: 1.3; white-space: nowrap; }
+.msg-meta .read-tag { color: var(--accent); font-weight: 700; display: block; }
 
 .call-log-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 14px;
-  border-radius: 16px;
-  background: color-mix(in srgb, var(--card) 88%, #1e2235);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  font-size: 13px;
-  font-weight: 600;
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 16px;
+  background: color-mix(in srgb, var(--card) 88%, #1e2235); border: 1px solid rgba(255, 255, 255, 0.14); font-size: 13px; font-weight: 600;
 }
+.call-log-pill.missed { border-color: rgba(255, 107, 122, 0.45); color: #FF8E9B; }
 
-.call-log-pill.missed {
-  border-color: rgba(255, 107, 122, 0.45);
-  color: #FF8E9B;
-}
-
-.chatin {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding-top: 8px;
-}
-
+.chatin { display: flex; align-items: center; gap: 6px; padding-top: 8px; }
 .ico {
-  width: 38px;
-  height: 38px;
-  border-radius: 13px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: color-mix(in srgb, var(--card) 86%, transparent);
-  color: var(--text);
-  display: grid;
-  place-items: center;
-  font-size: 16px;
-  cursor: pointer;
-  flex-shrink: 0;
+  width: 38px; height: 38px; border-radius: 13px; border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.07); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  color: var(--text); display: grid; place-items: center; font-size: 16px; cursor: pointer; flex-shrink: 0;
 }
 
-/* モーダル */
 .modal {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  background: rgba(4, 6, 12, 0.78);
-  backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
+  position: fixed; inset: 0; z-index: 50; background: rgba(4, 6, 12, 0.78);
+  backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 16px;
 }
+.modal .card { width: 100%; max-width: 460px; max-height: 86vh; overflow-y: auto; }
 
-.modal .card {
-  width: 100%;
-  max-width: 460px;
-  max-height: 86vh;
-  overflow-y: auto;
-}
-
-/* 全画面写真ビューア */
+/* メディア全画面表示＆ピンチズーム */
 #photoViewerModal {
-  position: fixed;
-  inset: 0;
-  z-index: 150;
-  background: rgba(3, 5, 10, 0.94);
-  backdrop-filter: blur(10px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
+  position: fixed; inset: 0; z-index: 150; background: rgba(3, 5, 10, 0.96);
+  backdrop-filter: blur(12px); display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 16px; touch-action: none; overflow: hidden;
 }
-#photoViewerModal img {
-  max-width: 100%;
-  max-height: 82vh;
-  border-radius: 12px;
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.75);
-  object-fit: contain;
+#photoViewerImg {
+  max-width: 100%; max-height: 82vh; border-radius: 12px; object-fit: contain;
+  transform-origin: center center; transition: transform 0.06s ease-out; touch-action: none;
 }
 #photoViewerClose {
-  position: fixed;
-  top: max(env(safe-area-inset-top, 0px), 34px);
-  right: 16px;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  background: rgba(20, 24, 36, 0.85);
-  color: #fff;
-  font-size: 18px;
-  cursor: pointer;
+  position: fixed; top: max(env(safe-area-inset-top, 0px), 34px); right: 16px;
+  width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(20, 24, 36, 0.85); color: #fff; font-size: 18px; cursor: pointer; z-index: 152;
+}
+#photoZoomBadge {
+  position: fixed; bottom: max(env(safe-area-inset-bottom, 0px), 24px);
+  padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+  background: rgba(20, 24, 36, 0.85); border: 1px solid rgba(255, 255, 255, 0.2); z-index: 152;
 }
 
-/* チェキプレビュー */
 .cheki-preview-box {
-  display: grid;
-  place-items: center;
-  background: #06070b;
-  border-radius: 16px;
-  padding: 12px;
-  margin: 10px 0;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: grid; place-items: center; background: #06070b;
+  border-radius: 16px; padding: 12px; margin: 10px 0; border: 1px solid rgba(255, 255, 255, 0.1);
 }
+.cheki-preview-box canvas { max-width: 100%; max-height: 290px; border-radius: 8px; }
 
-.cheki-preview-box canvas {
-  max-width: 100%;
-  max-height: 290px;
-  border-radius: 8px;
-}
-
-.grp-badge-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  margin-top: 8px;
-  max-height: 170px;
-  overflow-y: auto;
-}
+.grp-badge-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; max-height: 170px; overflow-y: auto; }
 .grp-badge-btn {
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 8px 4px;
-  background: rgba(255, 255, 255, 0.04);
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
+  border: 1px solid var(--border); border-radius: 12px; padding: 8px 4px;
+  background: rgba(255, 255, 255, 0.04); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px;
 }
-.grp-badge-btn.on {
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 22%, transparent);
-}
-.cal-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
-  margin-top: 8px;
-}
+.grp-badge-btn.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, transparent); }
+
+/* カレンダー（セル内色付きピル表示） */
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 8px; }
 .cal-cell {
-  height: 42px;
-  border-radius: 10px;
-  border: 1px solid transparent;
-  background: none;
-  color: var(--text);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  cursor: pointer;
+  min-height: 64px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.02); color: var(--text);
+  display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
+  padding: 4px 3px; font-size: 11px; cursor: pointer; overflow: hidden;
 }
-.cal-cell.sel {
-  background: var(--accent);
-  color: #fff;
-  font-weight: 700;
+.cal-cell-num { text-align: center; font-size: 12px; font-weight: 600; margin-bottom: 3px; }
+.cal-cell.sel { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, transparent); }
+.cal-cell-pill {
+  font-size: 9.5px; line-height: 1.25; padding: 2px 4px; border-radius: 5px;
+  color: #fff; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  margin-top: 2px; text-align: left;
 }
-.cal-dots {
-  display: flex;
-  gap: 3px;
-  margin-top: 2px;
-  height: 5px;
-}
-.cal-dot.ev {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #4DDB8A;
-}
-.chk-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 0;
-  font-size: 13px;
-}
-.chk-row.done span {
-  text-decoration: line-through;
-  opacity: 0.55;
-}
-.acc-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 9px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-.acc-item:last-child {
-  border-bottom: 0;
-}
-.cal-ev-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 8px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-.cal-ev-row:last-child {
-  border-bottom: 0;
-}
-.cal-lbl-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  display: inline-block;
-  flex-shrink: 0;
-}
+
+.chk-row { display: flex; align-items: center; gap: 8px; padding: 5px 0; font-size: 13px; }
+.chk-row.done span { text-decoration: line-through; opacity: 0.55; }
+
+.acc-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.acc-item:last-child { border-bottom: 0; }
+
+.cal-ev-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.cal-ev-row:last-child { border-bottom: 0; }
+.cal-lbl-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 </style>
 </head>
@@ -1341,7 +736,7 @@ nav button svg {
   <div class="pin-pad" id="lockPad"></div>
 </div>
 
-<!-- 認証画面 -->
+<!-- 認証画面（パスワード表示・非表示切り替え対応） -->
 <div id="auth">
   <div class="logo-hero">NOVI</div>
   <div class="note" style="text-align:center;margin-bottom:18px">友だちとゆるく繋がる、自分だけのプライベート空間</div>
@@ -1359,7 +754,10 @@ nav button svg {
     <div class="note" id="aEmailLbl">メールアドレス または ログインID</div>
     <input id="aEmail" type="text" class="in" style="margin-top:4px" placeholder="you@example.com または ID">
     <div class="note" style="margin-top:10px">パスワード</div>
-    <input id="aPass" type="password" class="in" style="margin-top:4px" placeholder="6文字以上">
+    <div class="pw-box">
+      <input id="aPass" type="password" class="in" placeholder="6文字以上">
+      <button type="button" class="pw-eye-btn" data-pw-toggle="aPass" aria-label="パスワード表示切替">👁️</button>
+    </div>
     <button id="aSubmit" class="primary" type="button">ログイン</button>
 
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
@@ -1403,20 +801,20 @@ nav button svg {
     <!-- 1. ホーム -->
     <div class="view" id="v-home">
       <div class="sec">
-        <h2><span>✨ 今のムードをシェア</span></h2>
+        <h2><span data-i18n="home_share">✨ 今のムードをシェア</span></h2>
         <div class="card">
           <div class="chips" id="moodChips"></div>
           <input id="moodText" class="in" style="margin-top:10px" maxlength="140" placeholder="いま何してる？気分を一言...">
-          <button id="moodPostBtn" class="primary" type="button">ムードを投稿</button>
+          <button id="moodPostBtn" class="primary" type="button" data-i18n="home_post">ムードを投稿</button>
         </div>
       </div>
       <div class="sec">
-        <h2><span>🌍 みんなのタイムライン</span><button id="btnRefreshFeed" class="refresh" type="button">更新</button></h2>
+        <h2><span data-i18n="home_tl">🌍 みんなのタイムライン</span><button id="btnRefreshFeed" class="refresh" type="button" data-i18n="btn_reload">更新</button></h2>
         <div id="feedList" class="wg"></div>
       </div>
     </div>
 
-    <!-- 2. 便利ツール（逆算アラーム / タイムカプセル / 動物と話す） -->
+    <!-- 2. 便利ツール -->
     <div class="view hidden" id="v-tools">
       <div class="tabs" id="toolTabs">
         <button type="button" class="on" data-tt="alarm">⏰ 逆算アラーム</button>
@@ -1424,17 +822,14 @@ nav button svg {
         <button type="button" data-tt="animal">🐾 動物と話す</button>
       </div>
 
-      <!-- 逆算アラーム（改善版・リアルタイムカウントダウン） -->
       <div id="tt-alarm" class="card">
         <div style="font-weight:800;font-size:15px;margin-bottom:6px">🚃 逆算アラーム（出発カウントダウン）</div>
         <div class="note">電車の出発時刻や予定の時刻から、移動時間と準備時間を逆算して「あと何分で向かわないといけないか」をリアルタイムで教えます。</div>
-
         <div class="chips" style="margin-top:10px">
           <button type="button" class="chip sm2" data-alpreset="commute">🚃 通学・移動（15分+10分）</button>
           <button type="button" class="chip sm2" data-alpreset="outing">🎒 お出かけ（25分+15分）</button>
           <button type="button" class="chip sm2" data-alpreset="rush">⚡ 急ぎ（5分+3分）</button>
         </div>
-
         <div class="note" style="margin-top:12px">予定・電車の出発時刻</div>
         <input id="alarmTarget" type="time" class="in" style="margin-top:5px">
         <div class="chips" style="margin-top:8px">
@@ -1443,19 +838,14 @@ nav button svg {
           <button type="button" class="chip sm2" data-quicktime="08:30">08:30</button>
           <button type="button" class="chip sm2" data-quicktime="18:00">18:00</button>
         </div>
-
         <div class="note" style="margin-top:10px">駅・目的地までの移動時間（分）</div>
         <input id="alarmTravel" type="number" class="in" style="margin-top:5px" value="15" min="0" max="300">
-
         <div class="note" style="margin-top:10px">家を出る前の準備・余裕時間（分）</div>
         <input id="alarmPrep" type="number" class="in" style="margin-top:5px" value="10" min="0" max="180">
-
         <div id="alarmPreviewHint" class="note" style="margin-top:8px;color:var(--accent);font-weight:700"></div>
-
         <input id="alarmLabel" class="in" style="margin-top:8px" maxlength="40" placeholder="予定メモ（例：東海道線 08:12発）">
         <button id="btnCalcAlarm" class="primary" type="button">逆算アラームをセットする</button>
         <button id="btnStopAlarm" class="logout hidden" type="button" style="width:100%;margin-top:8px;color:var(--danger);border-color:rgba(255,107,122,0.45)">アラームを解除する</button>
-
         <div id="alarmLiveBox" class="alarm-live-box hidden">
           <div class="note" id="alarmLiveSummary"></div>
           <div class="alarm-big-time" id="alarmLiveCountdown">--分 --秒</div>
@@ -1463,17 +853,15 @@ nav button svg {
         </div>
       </div>
 
-      <!-- タイムカプセル -->
       <div id="tt-capsule" class="hidden">
         <div class="card" style="margin-bottom:12px">
-          <div style="font-weight:800;font-size:15px;margin-bottom:6px">⏳ タイムカプセル（アプリ内で未来の自分に届く）</div>
-          <div class="note">今の気持ちや目標を書いて封印すると、指定した年数後にNOVIアプリ内へ届きます。開封日になると中身を読めるようになります。</div>
-          <select id="capYears" class="in" style="margin-top:10px">
+          <div style="font-weight:800;font-size:15px;margin-bottom:6px">⏳ タイムカプセル</div>
+          <select id="capYears" class="in" style="margin-top:8px">
             <option value="1">1年後の自分へ</option>
             <option value="3">3年後の自分へ</option>
             <option value="5">5年後の自分へ</option>
             <option value="10">10年後の自分へ</option>
-            <option value="0">今すぐ届く（動作確認テスト用）</option>
+            <option value="0">今すぐ届く（テスト用）</option>
           </select>
           <input id="capTitle" class="in" style="margin-top:10px" maxlength="40" placeholder="タイトル（例：未来の自分へ）">
           <textarea id="capBody" style="margin-top:10px" placeholder="未来の自分へのメッセージを書く..."></textarea>
@@ -1482,7 +870,6 @@ nav button svg {
         <div id="capsuleList" class="wg"></div>
       </div>
 
-      <!-- 動物と話す -->
       <div id="tt-animal" class="card hidden">
         <div class="chips" id="animalChips">
           <button type="button" class="chip on" data-ani="cat">🐱 ねこ</button>
@@ -1520,37 +907,33 @@ nav button svg {
             <label class="note" style="display:flex;align-items:center;gap:4px"><input id="memoPin" type="checkbox"> 📌 ピン</label>
           </div>
           <input id="memoDate" type="date" class="in" style="margin-top:8px">
-          <input id="memoChecklistIn" class="in" style="margin-top:8px" placeholder="チェックリスト項目（カンマ区切りで複数可）">
+          <input id="memoChecklistIn" class="in" style="margin-top:8px" placeholder="チェックリスト項目（カンマ区切り）">
           <textarea id="memoBody" style="margin-top:8px" placeholder="メモ内容を書く..."></textarea>
           <button id="memoSaveBtn" class="primary" type="button">メモを保存</button>
         </div>
         <div id="memoList" class="wg"></div>
       </div>
 
-      <!-- 共有メモ作成 -->
       <div id="mm-shared" class="hidden">
         <div class="card" style="margin-bottom:12px">
           <div style="font-weight:800;font-size:15px;margin-bottom:8px">🤝 新しい共有メモを作成</div>
           <input id="smTitle" class="in" placeholder="共有リスト名（例：週末の持ち物リスト）">
           <textarea id="smBody" style="margin-top:8px" placeholder="共有メモ内容..."></textarea>
-
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
             <span class="note" style="font-weight:700;color:var(--text)">☑️ 共有チェックリスト</span>
             <button id="btnAddSmChk" class="refresh" type="button">+ 項目追加</button>
           </div>
           <input id="smChkNewIn" class="in" style="margin-top:6px" placeholder="チェック項目を入力">
           <div id="smChkDraftList" style="margin-top:6px"></div>
-
           <div class="note" style="font-weight:700;color:var(--text);margin-top:12px">共有する友だちを選択</div>
           <div id="smFriendBox" style="margin-top:6px"></div>
-
           <button id="smSaveBtn" class="primary" type="button">共有メモを保存する</button>
           <button id="smClearBtn" class="logout" type="button">キャンセル</button>
         </div>
         <div id="sharedMemoList" class="wg"></div>
       </div>
 
-      <!-- カレンダー（ラベル追加・削除対応） -->
+      <!-- カレンダー（セル内ピル表示＋ラベル色・ラベル名変更＆削除） -->
       <div id="mm-cal" class="hidden">
         <div class="card" style="margin-bottom:12px">
           <div style="display:flex;justify-content:space-between;align-items:center">
@@ -1558,27 +941,33 @@ nav button svg {
             <strong id="calMonthTitle">カレンダー</strong>
             <button id="calNextBtn" class="refresh" type="button">翌月 ›</button>
           </div>
-          <div class="cal-grid" style="text-align:center;font-size:11px;color:var(--sub)">
+          <div class="cal-grid" style="text-align:center;font-size:11px;color:var(--sub);margin-bottom:4px">
             <div>日</div><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div>土</div>
           </div>
           <div class="cal-grid" id="calDays"></div>
         </div>
+
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
             <strong id="calSelLbl">選択日</strong>
             <button id="btnAddCalEv" class="refresh" type="button">＋ 予定追加</button>
           </div>
-          <input id="calEvTitle" class="in" placeholder="予定タイトル">
+          <input id="calEvTitle" class="in" placeholder="予定タイトル（例：自転車定期購・美容院）">
           <input id="calEvTime" type="time" class="in" style="margin-top:6px">
-          <div class="note" style="margin-top:8px">カラーラベル</div>
-          <div class="chips" id="calLabelChips" style="margin-top:5px">
-            <button type="button" class="chip sm2 on" data-calcol="#8B7CFF" data-callbl="パープル">🟣 パープル</button>
-            <button type="button" class="chip sm2" data-calcol="#4DDB8A" data-callbl="グリーン">🟢 グリーン</button>
-            <button type="button" class="chip sm2" data-calcol="#55B9FF" data-callbl="ブルー">🔵 ブルー</button>
-            <button type="button" class="chip sm2" data-calcol="#FF9A3D" data-callbl="オレンジ">🟠 オレンジ</button>
-            <button type="button" class="chip sm2" data-calcol="#FF6B7A" data-callbl="ピンク">🩷 ピンク</button>
+
+          <div class="note" style="margin-top:10px">ラベル名（自由に変更可）</div>
+          <input id="calLabelNameIn" class="in" style="margin-top:4px" maxlength="16" value="予定">
+
+          <div class="note" style="margin-top:8px">ラベル色（プリセットまたは自由選択）</div>
+          <div class="chips" id="calLabelChips" style="margin-top:5px;align-items:center">
+            <button type="button" class="chip sm2 on" data-calcol="#1F4D3A" data-callbl="定期・予定">🟢 グリーン</button>
+            <button type="button" class="chip sm2" data-calcol="#5A5D68" data-callbl="イベント">⚪ グレー</button>
+            <button type="button" class="chip sm2" data-calcol="#2563EB" data-callbl="美容・ケア">🔵 ブルー</button>
+            <button type="button" class="chip sm2" data-calcol="#9333EA" data-callbl="プライベート">🟣 パープル</button>
+            <input id="calCustomColIn" type="color" value="#1F4D3A" aria-label="カスタムラベル色" style="width:32px;height:28px;border:0;background:none;padding:0;cursor:pointer">
           </div>
-          <div id="calDayItems" style="margin-top:10px"></div>
+
+          <div id="calDayItems" style="margin-top:12px"></div>
         </div>
       </div>
     </div>
@@ -1588,19 +977,32 @@ nav button svg {
       <div class="tabs" id="fTabs">
         <button type="button" class="on" data-ft="msgs">💬 トーク一覧</button>
         <button type="button" data-ft="friends">👥 友だち</button>
-        <button type="button" data-ft="add">➕ 追加・振る</button>
+        <button type="button" data-ft="add">フレンド追加</button>
       </div>
       <div style="display:flex;justify-content:flex-end;margin-bottom:10px">
         <button id="btnOpenCreateGroup" class="refresh" type="button">＋ グループ作成</button>
       </div>
       <div id="ft-msgs" class="wg"></div>
       <div id="ft-friends" class="wg hidden"></div>
+
+      <!-- フレンド追加画面（申請・承認・消す・ブロック統合） -->
       <div id="ft-add" class="hidden">
         <div class="card" style="margin-bottom:12px">
-          <div class="note">友だちのNOVI IDを入力して追加</div>
+          <div style="font-weight:800;font-size:14px;margin-bottom:6px">フレンド申請</div>
+          <div class="note">相手のIDまたは表示名を入力してフレンド申請を送れます</div>
           <input id="searchIdIn" class="in" style="margin-top:8px" placeholder="例: novi_taro">
-          <button id="btnSearchUser" class="primary" type="button">検索して追加</button>
+          <button id="btnSearchUser" class="primary" type="button">フレンド申請を送る</button>
           <div id="searchUserRes" class="msg"></div>
+        </div>
+
+        <div class="card" style="margin-bottom:12px">
+          <div style="font-weight:800;font-size:14px;margin-bottom:6px">フレンド申請の承認</div>
+          <div id="pendingReqBox" class="note">届いているフレンド申請はありません</div>
+        </div>
+
+        <div class="card" style="margin-bottom:12px">
+          <div style="font-weight:800;font-size:14px;margin-bottom:6px">フレンド管理（消す・ブロック）</div>
+          <div id="friendManageBox" class="note">登録中のフレンドはありません</div>
         </div>
 
         <div class="card" style="margin-bottom:12px;text-align:center">
@@ -1650,7 +1052,7 @@ nav button svg {
           <div style="flex:1;min-width:0">
             <div class="pname">
               <span id="pName">NOVIユーザー</span>
-              <span class="online-dot" title="オンライン"></span>
+              <span id="pOnlineDot" class="online-dot" title="オンライン"></span>
             </div>
             <div id="pId" class="note">@novi_user</div>
             <div id="pStatusBtn" class="status-pill">🟢 オンライン</div>
@@ -1686,7 +1088,7 @@ nav button svg {
         <div class="wg" id="wgView"></div>
       </div>
 
-      <!-- プロフィールデザイン編集スタジオ -->
+      <!-- プロフィール編集スタジオ -->
       <div id="pt-edit" class="hidden">
         <div class="sec">
           <h2>
@@ -1695,8 +1097,8 @@ nav button svg {
           </h2>
           <div class="card">
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
-              <button id="btnPickAvatar" class="primary" type="button" style="margin-top:0">🖼️ アイコン変更</button>
-              <button id="btnPickCover" class="logout" type="button" style="margin-top:0">🌄 カバー画像</button>
+              <button id="btnPickAvatar" class="primary" type="button" style="margin-top:0">🖼️ アイコン変更・調整</button>
+              <button id="btnPickCover" class="logout" type="button" style="margin-top:0">🌄 カバー変更・調整</button>
             </div>
             <input id="fAvatar" type="file" accept="image/*" class="hidden">
             <input id="fCover" type="file" accept="image/*" class="hidden">
@@ -1741,12 +1143,12 @@ nav button svg {
       </div>
     </div>
 
-    <!-- 7. 設定画面（QRコードスキャン項目を削除・アカウント押下で下に展開） -->
+    <!-- 7. 設定画面 -->
     <div class="view hidden" id="v-settings">
       <div class="ds-top">
         <div class="ds-top-left">
           <button id="btnCloseSettings" class="ds-close-btn" type="button" aria-label="閉じる">✕</button>
-          <div class="ds-title">設定</div>
+          <div class="ds-title" data-i18n="settings_title">設定</div>
         </div>
       </div>
 
@@ -1762,15 +1164,119 @@ nav button svg {
           <span class="ds-item-chev">›</span>
         </button>
         <div id="inline-account" class="ds-inline-panel hidden">
-          <div class="note">ログイン中のメール：<strong id="secCurEmail">-</strong></div>
-          <div class="note" style="margin-top:8px">表示名</div>
-          <input id="accEditName" class="in" style="margin-top:4px" maxlength="30">
-          <div class="note" style="margin-top:8px">ユーザーID</div>
-          <input id="accEditId" class="in" style="margin-top:4px" maxlength="20">
-          <button id="btnAccSaveInfo" class="primary" type="button">アカウント情報を保存</button>
-          <div id="accSaveMsg" class="msg"></div>
-          <button id="btnLogout" class="danger-btn" type="button" style="margin-top:12px">ログアウト</button>
-          <button id="btnDeleteAcc" class="danger-btn" type="button" style="margin-top:8px">⚠️ アカウント削除</button>
+          <div class="note">登録のメールアドレス</div>
+          <div style="font-weight:700;font-size:13.5px;margin-top:2px" id="secCurEmail">-</div>
+          <input id="accNewEmailIn" type="email" class="in" style="margin-top:6px" placeholder="新しいメールアドレス">
+          <button id="btnAccUpdateEmail" class="refresh" type="button" style="margin-top:6px">メールアドレスを変更</button>
+          <div id="accEmailMsg" class="msg"></div>
+
+          <div class="note" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08)">パスワード設定・変更</div>
+          <input id="accCurPassIn" type="password" class="in" style="margin-top:6px" placeholder="現在のパスワード">
+          <input id="accNewPassIn" type="password" class="in" style="margin-top:6px" placeholder="新しいパスワード（6文字以上）">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px">
+            <button id="btnAccUpdatePass" class="refresh" type="button">パスワードを更新</button>
+            <button id="btnAccResetLink" type="button" style="background:none;border:0;color:var(--accent);font-size:12px;text-decoration:underline;cursor:pointer">パスワード再設定</button>
+          </div>
+          <div id="accPassMsg" class="msg"></div>
+
+          <div class="note" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08)">外部連携</div>
+          <div id="linkedProvidersInfo" class="note" style="margin-top:4px;color:var(--text)">連携状況：確認中</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px">
+            <button id="btnLinkGoogle" class="logout" type="button" style="margin-top:0">Google 連携</button>
+            <button id="btnLinkDiscord" class="logout" type="button" style="margin-top:0">Discord 連携</button>
+          </div>
+
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08)">
+            <div style="font-weight:700;font-size:13px;margin-bottom:6px">👥 端末内のアカウント切り替え</div>
+            <div id="multiAccList"></div>
+            <button id="btnAddAccount" class="logout" type="button">＋ 別のアカウントを追加</button>
+          </div>
+        </div>
+
+        <button type="button" class="ds-item" data-inline="inline-notif">
+          <span class="ds-item-left"><span class="ds-item-ico">🔔</span><span class="ds-item-label">通知</span></span>
+          <span class="ds-item-chev">›</span>
+        </button>
+        <div id="inline-notif" class="ds-inline-panel hidden">
+          <div class="trow">
+            <div><div>🌙 おやすみモード</div><div class="note">通知音・バイブを一時停止します</div></div>
+            <div id="swDnd" class="sw"></div>
+          </div>
+          <div class="trow">
+            <div>
+              <div>📲 端末への通知</div>
+              <div class="note" id="osNotifStatusTxt">許可されています(アプリを開いている間、裏に回ったときに通知します)</div>
+            </div>
+            <button id="btnReqOsNotif" class="refresh" type="button">許可確認</button>
+          </div>
+          <div class="trow">
+            <div><div>💬 メッセージ通知</div></div>
+            <div id="swNotifMsg" class="sw on"></div>
+          </div>
+          <div class="trow">
+            <div><div>👥 グループ通知</div></div>
+            <div id="swNotifGroup" class="sw on"></div>
+          </div>
+          <div class="trow">
+            <div><div>🤝 フレンド申請の通知</div></div>
+            <div id="swNotifFriend" class="sw on"></div>
+          </div>
+          <div class="trow">
+            <div><div>📞 通話の着信通知</div></div>
+            <div id="swNotifCall" class="sw on"></div>
+          </div>
+          <div class="trow">
+            <div>
+              <div>👁️ 通知に内容を表示</div>
+              <div class="note">オフにすると「新しいメッセージが届きました」とだけ出ます</div>
+            </div>
+            <div id="swNotifPreview" class="sw on"></div>
+          </div>
+          <div class="trow">
+            <div><div>🎵 通知音</div></div>
+            <div id="swNotifSound" class="sw on"></div>
+          </div>
+          <div class="trow">
+            <div><div>📱 着信音・通知音</div></div>
+            <select id="selRingtone" class="in" style="width:auto">
+              <option value="chime">NOVI チャイム</option>
+              <option value="crystal">クリスタル</option>
+              <option value="pulse">パルス</option>
+              <option value="silent">なし</option>
+            </select>
+          </div>
+          <div class="trow">
+            <div><div>📳 バイブ</div></div>
+            <div id="swNotifVib" class="sw on"></div>
+          </div>
+          <div class="trow">
+            <div><div>🔋 バッテリー20%以下キャラ通知</div><div class="note">残量20%以下でルナ／ゼクスが通知</div></div>
+            <select id="selBatChar" class="in" style="width:auto">
+              <option value="luna">🎀 ルナ</option>
+              <option value="zex">⚡ ゼクス</option>
+              <option value="off">オフ</option>
+            </select>
+          </div>
+
+          <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08)">
+            <div style="font-weight:700;font-size:13px;margin-bottom:6px">🔐 アプリの権限リクエスト</div>
+            <div class="trow">
+              <div><div>📷 カメラ</div><div class="note" id="permCamSt">未確認</div></div>
+              <button type="button" class="refresh" id="btnPermCam">リクエスト</button>
+            </div>
+            <div class="trow">
+              <div><div>🎤 マイク</div><div class="note" id="permMicSt">未確認</div></div>
+              <button type="button" class="refresh" id="btnPermMic">リクエスト</button>
+            </div>
+            <div class="trow">
+              <div><div>🔔 通知</div><div class="note" id="permNotifSt">未確認</div></div>
+              <button type="button" class="refresh" id="btnPermNotif">リクエスト</button>
+            </div>
+            <div class="trow">
+              <div><div>📍 位置情報</div><div class="note" id="permLocSt">未確認</div></div>
+              <button type="button" class="refresh" id="btnPermLoc">リクエスト</button>
+            </div>
+          </div>
         </div>
 
         <button type="button" class="ds-item" data-inline="inline-privacy">
@@ -1779,21 +1285,25 @@ nav button svg {
         </button>
         <div id="inline-privacy" class="ds-inline-panel hidden">
           <div class="trow">
-            <div><div>🟢 オンライン状態を公開</div><div class="note">友だちにオンライン表示を見せる</div></div>
+            <div><div>オンライン状態表示</div><div class="note">オフにすると相手にオフライン表示になります</div></div>
             <div id="swOnline" class="sw on"></div>
           </div>
           <div class="trow">
-            <div><div>👀 既読を表示する</div><div class="note">メッセージの既読をお互いに表示</div></div>
-            <div id="swReadReceipt" class="sw on"></div>
+            <div><div>IDで検索されるのを許可</div><div class="note">オフにすると、ID検索で見つからなくなります</div></div>
+            <div id="swAllowIdSearch" class="sw on"></div>
           </div>
           <div class="trow">
-            <div><div>🌙 おやすみモード</div><div class="note">通知音・バイブを一時停止</div></div>
-            <div id="swDnd" class="sw"></div>
+            <div><div>■ 入力中を表示する</div><div class="note">チャットで「入力中･･･」を相手に伝えます</div></div>
+            <div id="swShowTyping" class="sw on"></div>
+          </div>
+          <div class="trow">
+            <div><div>● 既読を表示する</div><div class="note">メッセージを読んだことが相手に伝わります</div></div>
+            <div id="swReadReceipt" class="sw on"></div>
           </div>
         </div>
 
         <button type="button" class="ds-item" data-inline="inline-devices">
-          <span class="ds-item-left"><span class="ds-item-ico">💻</span><span class="ds-item-label">マルチアカウント・パスコード</span></span>
+          <span class="ds-item-left"><span class="ds-item-ico">🔢</span><span class="ds-item-label">パスコードロック</span></span>
           <span class="ds-item-chev">›</span>
         </button>
         <div id="inline-devices" class="ds-inline-panel hidden">
@@ -1802,62 +1312,48 @@ nav button svg {
             <input id="passcodeIn" class="in" inputmode="numeric" maxlength="4" placeholder="4桁数字（空で解除）">
             <button id="btnSavePasscode" class="refresh" type="button">保存</button>
           </div>
-          <div style="font-weight:700;font-size:13px;margin:14px 0 6px">👥 端末内アカウント切り替え</div>
-          <div id="multiAccList"></div>
-          <button id="btnAddAccount" class="logout" type="button">＋ 別のアカウントを追加</button>
-        </div>
-      </div>
-
-      <!-- クイック設定＆プリセット -->
-      <div class="ds-sec-title">クイック設定 ＆ プリセット</div>
-      <div class="ds-group" style="padding:14px">
-        <div class="note" style="margin-bottom:8px">ワンタップ設定プリセット</div>
-        <div class="chips" id="quickPresetChips" style="margin-bottom:10px">
-          <button type="button" class="chip sm2 on" data-qpreset="standard">標準</button>
-          <button type="button" class="chip sm2" data-qpreset="privacy">プライバシー重視</button>
-          <button type="button" class="chip sm2" data-qpreset="creative">演出重視</button>
-          <button type="button" class="chip sm2" data-qpreset="eco">軽量・省電力</button>
-        </div>
-        <div class="trow">
-          <span>おやすみモード（通知音・バッジ抑制）</span>
-          <input id="chkQuickDnd" type="checkbox">
-        </div>
-        <div class="trow">
-          <span>文字サイズ拡大（アクセシビリティ）</span>
-          <input id="chkQuickLargeFont" type="checkbox">
-        </div>
-        <div class="trow">
-          <span>オンライン状態を表示する</span>
-          <input id="chkQuickOnline" type="checkbox" checked>
-        </div>
-        <div class="trow">
-          <span>メッセージの既読を表示する</span>
-          <input id="chkQuickRead" type="checkbox" checked>
-        </div>
-        <div class="trow">
-          <span>本日の連続利用時間</span>
-          <span id="wellbeingMinsLbl" style="color:var(--accent);font-weight:700">1分</span>
         </div>
       </div>
 
       <div class="ds-sec-title">アプリ設定</div>
       <div class="ds-group">
-        <button type="button" class="ds-item" data-inline="inline-wp-fx">
-          <span class="ds-item-left"><span class="ds-item-ico">✨</span><span class="ds-item-label">背景テーマ（24種）・パーティクル</span></span>
-          <span class="ds-item-val" id="dsValWp">galaxy / 60fps</span>
+        <button type="button" class="ds-item" data-inline="inline-font-lang">
+          <span class="ds-item-left"><span class="ds-item-ico">🔤</span><span class="ds-item-label">フォント ＆ 言語</span></span>
+          <span class="ds-item-val" id="dsValFontLang">標準 / 日本語</span>
           <span class="ds-item-chev">›</span>
         </button>
-        <div id="inline-wp-fx" class="ds-inline-panel hidden">
+        <div id="inline-font-lang" class="ds-inline-panel hidden">
           <div class="trow">
-            <div><div>✨ Canvasパーティクル描画</div></div>
+            <div>🌐 言語（日本語 / English / 한국어 / 中文）</div>
+            <select id="selLang" class="in" style="width:auto">
+              <option value="ja">日本語</option>
+              <option value="en">English</option>
+              <option value="ko">한국어</option>
+              <option value="zh">中文</option>
+            </select>
+          </div>
+          <div style="font-weight:800;font-size:14px;margin-top:10px">フォント</div>
+          <div class="note">選んだフォントがアプリ全体に適用されます</div>
+          <div class="font-radio-list" id="fontRadioList"></div>
+        </div>
+
+        <button type="button" class="ds-item" data-inline="inline-gfx">
+          <span class="ds-item-left"><span class="ds-item-ico">⚡</span><span class="ds-item-label">グラフィックFPS（10〜240）</span></span>
+          <span class="ds-item-val" id="dsValFps">60 FPS</span>
+          <span class="ds-item-chev">›</span>
+        </button>
+        <div id="inline-gfx" class="ds-inline-panel hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="note">ターゲットFPS：<strong id="lblFps">60</strong> FPS</div>
+            <button id="btnAutoDetectFps" class="refresh" type="button">端末に合わせて自動設定</button>
+          </div>
+          <input id="rngFps" type="range" min="10" max="240" step="5" value="60" style="margin-top:8px">
+          <div class="trow" style="margin-top:10px">
+            <div><div>✨ パーティクル描画</div></div>
             <div id="swParticles" class="sw on"></div>
           </div>
-          <div class="note" style="margin-top:8px">FPS上限：<span id="lblFps">60</span></div>
-          <input id="rngFps" type="range" min="15" max="120" step="5" value="60">
-          <div class="note" style="margin-top:10px">アニメーション速度：<span id="lblAnimSpd">1.0x</span></div>
+          <div class="note" style="margin-top:8px">アニメーション速度：<span id="lblAnimSpd">1.0x</span></div>
           <input id="rngAnimSpeed" type="range" min="0.2" max="2.5" step="0.1" value="1">
-          <div class="note" style="margin:12px 0 6px">背景テーマ（24種類）</div>
-          <div class="chips" id="wpChips"></div>
         </div>
 
         <button type="button" class="ds-item" data-inline="inline-glass">
@@ -1867,91 +1363,96 @@ nav button svg {
         </button>
         <div id="inline-glass" class="ds-inline-panel hidden">
           <div class="trow">
-            <div><div>🫧 リキッドグラス効果</div></div>
+            <div><div>🫧 リキッドグラス質感</div></div>
             <div id="swGlass" class="sw on"></div>
           </div>
-          <div class="note" style="margin-top:8px">ぼかし：<span id="lblBlur">18px</span></div>
-          <input id="rngBlur" type="range" min="0" max="40" value="18">
-          <div class="note" style="margin-top:8px">透明度：<span id="lblAlpha">72%</span></div>
-          <input id="rngAlpha" type="range" min="25" max="100" value="72">
-          <div class="note" style="margin-top:8px">彩度：<span id="lblSat">145%</span></div>
-          <input id="rngSat" type="range" min="80" max="220" value="145">
-          <div class="note" style="margin:10px 0 6px">グラス色プリセット</div>
+          <div class="note" style="margin-top:8px">ぼかし（Backdrop Blur）：<span id="lblBlur">22px</span></div>
+          <input id="rngBlur" type="range" min="0" max="44" value="22">
+          <div class="note" style="margin-top:10px">透明度：<span id="lblAlpha">68%</span></div>
+          <input id="rngAlpha" type="range" min="25" max="100" value="68">
+          <div class="note" style="margin-top:10px">彩度：<span id="lblSat">165%</span></div>
+          <input id="rngSat" type="range" min="80" max="240" value="165">
+          <div class="note" style="margin:10px 0 6px">背景光・反射カラープリセット</div>
           <div class="chips" id="glassTintChips">
-            <button type="button" class="chip sm2 on" data-tint="rgba(59, 130, 246, 0.08)">ブルー</button>
-            <button type="button" class="chip sm2" data-tint="rgba(139, 92, 246, 0.12)">バイオレット</button>
-            <button type="button" class="chip sm2" data-tint="rgba(16, 185, 129, 0.12)">ミント</button>
-            <button type="button" class="chip sm2" data-tint="rgba(244, 63, 94, 0.12)">ローズ</button>
-            <button type="button" class="chip sm2" data-tint="rgba(255, 255, 255, 0.06)">クリア</button>
+            <button type="button" class="chip sm2 on" data-tint="rgba(96, 165, 250, 0.11)">サファイア光</button>
+            <button type="button" class="chip sm2" data-tint="rgba(167, 139, 250, 0.13)">アメジスト光</button>
+            <button type="button" class="chip sm2" data-tint="rgba(52, 211, 153, 0.12)">エメラルド光</button>
+            <button type="button" class="chip sm2" data-tint="rgba(251, 113, 133, 0.12)">ローズ光</button>
+            <button type="button" class="chip sm2" data-tint="rgba(255, 255, 255, 0.08)">クリスタル</button>
           </div>
         </div>
 
-        <button type="button" class="ds-item" data-inline="inline-theme">
-          <span class="ds-item-left"><span class="ds-item-ico">🎨</span><span class="ds-item-label">テーマプリセット（18種）・カラー調合</span></span>
+        <button type="button" class="ds-item" data-inline="inline-wp-prep">
+          <span class="ds-item-left"><span class="ds-item-ico">🖼️</span><span class="ds-item-label">背景テーマ</span></span>
+          <span class="ds-item-val">準備中</span>
           <span class="ds-item-chev">›</span>
         </button>
-        <div id="inline-theme" class="ds-inline-panel hidden">
-          <div class="note" style="margin-bottom:8px">テーマプリセット（18種）</div>
-          <div class="chips" id="themePresetChips"></div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">
-            <label class="note">アクセント <input id="colAccent" type="color" value="#3B82F6"></label>
-            <label class="note">背景 <input id="colBg" type="color" value="#050817"></label>
-            <label class="note">カード <input id="colCard" type="color" value="#121520"></label>
-            <label class="note">光彩 <input id="colGlow" type="color" value="#60A5FA"></label>
-          </div>
+        <div id="inline-wp-prep" class="ds-inline-panel hidden">
+          <div class="note">背景テーマは現在準備中です。</div>
         </div>
 
-        <button type="button" class="ds-item" data-inline="inline-lang">
-          <span class="ds-item-left"><span class="ds-item-ico">🌐</span><span class="ds-item-label">言語（9言語）・バッテリー通知</span></span>
-          <span class="ds-item-val" id="dsValLang">ja</span>
+        <button type="button" class="ds-item" data-inline="inline-theme-prep">
+          <span class="ds-item-left"><span class="ds-item-ico">🎨</span><span class="ds-item-label">テーマプリセット</span></span>
+          <span class="ds-item-val">準備中</span>
           <span class="ds-item-chev">›</span>
         </button>
-        <div id="inline-lang" class="ds-inline-panel hidden">
-          <div class="trow">
-            <div>🌐 言語（9言語）</div>
-            <select id="selLang" class="in" style="width:auto">
-              <option value="ja">日本語</option>
-              <option value="en">English</option>
-              <option value="ko">한국어</option>
-              <option value="zh-CN">简体中文</option>
-              <option value="zh-TW">繁體中文</option>
-              <option value="es">Español</option>
-              <option value="fr">Français</option>
-              <option value="de">Deutsch</option>
-              <option value="pt">Português</option>
-            </select>
-          </div>
-          <div class="trow">
-            <div>🔋 20%以下キャラ通知</div>
-            <select id="selBatChar" class="in" style="width:auto">
-              <option value="luna">🎀 ルナ</option>
-              <option value="zex">⚡ ゼクス</option>
-              <option value="off">オフ</option>
-            </select>
-          </div>
+        <div id="inline-theme-prep" class="ds-inline-panel hidden">
+          <div class="note">テーマプリセットは現在準備中です。</div>
         </div>
       </div>
 
-      <div class="ds-sec-title">データ管理 ＆ お問い合わせ</div>
+      <div class="ds-sec-title">バージョン情報</div>
       <div class="ds-group" style="padding:14px">
-        <div class="note" style="color:#4ADE80">● 認証 / データベース / ストレージ / リアルタイム通信：正常稼働中</div>
-        <div class="note" style="margin-top:4px">NOVI v2.3（逆算アラーム・タイムカプセル・共有メモ統合版）</div>
-        <button id="btnInquiry" class="primary" type="button" style="margin-top:12px">📩 運営へお問い合わせ・メール送信</button>
-        <button id="btnExportJson" class="logout" type="button" style="width:100%;margin-top:8px">📦 個人設定・メモデータをJSON形式で書き出す</button>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div style="font-weight:700;font-size:13.5px">現在のバージョン：<span id="appVersionLbl">v2.5.0</span></div>
+            <div class="note" id="appUpdateStatusLbl">最新状態です</div>
+          </div>
+          <button id="btnCheckUpdateApply" class="refresh" type="button">更新確認・適用</button>
+        </div>
+        <button id="btnInquiry" class="logout" type="button" style="width:100%;margin-top:12px">📩 お問い合わせ（kr.official.jp@gmail.com）</button>
+        <button id="btnExportJson" class="logout" type="button" style="width:100%;margin-top:8px">📦 データをJSONエクスポート</button>
       </div>
 
+      <!-- 運営監視（kr.official.jp@gmail.com のみに表示） -->
       <div id="dsAdminBlock" class="hidden">
-        <div class="ds-sec-title">運営監視</div>
+        <div class="ds-sec-title">運営監視（管理者専用）</div>
         <div class="ds-group" style="padding:14px">
-          <div style="font-weight:700;font-size:14px;margin-bottom:8px">👑 運営監視パネル</div>
+          <div style="font-weight:800;font-size:14px;margin-bottom:8px">👑 運営監視パネル</div>
           <input id="admNoticeIn" class="in" placeholder="全ユーザーへのお知らせ">
           <button id="btnAdmSendNotice" class="primary" type="button">お知らせ配信</button>
-          <div id="admUsersBox" style="margin-top:12px"></div>
+
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08)">
+            <div style="font-weight:700;font-size:13px;margin-bottom:6px">🔑 管理者パスワード変更</div>
+            <input id="admNewPassIn" type="password" class="in" placeholder="新しいパスワード（6文字以上）">
+            <button id="btnAdmPassChange" class="refresh" type="button" style="margin-top:8px">パスワードを更新</button>
+          </div>
+
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08)">
+            <div style="font-weight:700;font-size:13px;margin-bottom:6px">📜 履歴・アカウント一覧</div>
+            <div id="admUsersBox"></div>
+          </div>
+
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08)">
+            <button id="btnAdmDeleteAcc" class="danger-btn" type="button">⚠️ 管理者アカウント削除</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1番下にログアウトとアカウント削除 -->
+      <div class="ds-sec-title">ログアウトとアカウント削除</div>
+      <div class="ds-group" style="padding:14px">
+        <button id="btnBottomLogout" class="logout" type="button" style="width:100%;margin-top:0">ログアウト</button>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08)">
+          <div class="note" style="color:#FF8E9B;margin-bottom:6px">設定しているパスワードを入力してアカウント削除を実行します</div>
+          <input id="delConfirmPassIn" type="password" class="in" placeholder="設定しているパスワードを入力">
+          <button id="btnExecDeleteAcc" class="danger-btn" type="button" style="margin-top:8px">アカウント削除</button>
+          <div id="delAccMsg" class="msg"></div>
         </div>
       </div>
     </div>
 
-    <!-- 8. チャット画面（定型文チップ削除済み） -->
+    <!-- 8. チャット画面 -->
     <div class="view hidden" id="v-chat">
       <div class="chat-hdr">
         <button id="chBack" class="ico" type="button">←</button>
@@ -2015,6 +1516,23 @@ nav button svg {
   </nav>
 </div>
 
+<!-- プロフィール・カバー画像 トリミング＆ドラッグズームモーダル -->
+<div class="modal hidden" id="profCropModal">
+  <div class="card">
+    <h2 style="margin-top:0" id="profCropTitle">🖼️ 画像の位置・サイズ調整</h2>
+    <div class="note">プレビューをドラッグして位置調整、下のスライダーでズームできます</div>
+    <div class="crop-stage" id="profCropStage">
+      <canvas id="profCropCanvas"></canvas>
+    </div>
+    <div class="note" style="margin-top:8px">拡大・縮小（ズーム）：<span id="profCropZoomLbl">100%</span></div>
+    <input id="profCropZoom" type="range" min="1" max="3" step="0.02" value="1">
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button id="btnProfCropApply" class="primary" type="button" style="flex:1;margin-top:0">この位置・サイズで保存</button>
+      <button id="btnProfCropCancel" class="logout" type="button" style="flex:1;margin-top:0">キャンセル</button>
+    </div>
+  </div>
+</div>
+
 <!-- グループ作成・編集モーダル -->
 <div class="modal hidden" id="groupModal">
   <div class="card">
@@ -2048,31 +1566,31 @@ nav button svg {
   </div>
 </div>
 
-<!-- 全画面写真ビューア -->
+<!-- メディア全画面表示＆ピンチズームビューア -->
 <div id="photoViewerModal" class="hidden">
   <button id="photoViewerClose" type="button" aria-label="閉じる">✕</button>
   <img id="photoViewerImg" src="" alt="拡大写真">
+  <div id="photoZoomBadge">100%（ピンチで拡大・縮小 / ダブルタップでリセット）</div>
 </div>
 
-<!-- 今してるよステータス設定モーダル -->
+<!-- オンライン／オフライン ＆ 今してるよステータス設定モーダル -->
 <div class="modal hidden" id="nowStatusModal">
   <div class="card">
-    <h2 style="margin-top:0">✨ 今してるよステータス</h2>
-    <div class="note">ワンタップで今の状況やゆるい近況を切り替えられます</div>
-    <div class="chips" id="nowPresetChips" style="margin-top:10px"></div>
+    <h2 style="margin-top:0">✨ オンライン状態 ＆ 今してるよ</h2>
+    <div class="note" style="margin-bottom:6px">表示ステータス（オンライン／オフライン切替）</div>
+    <div class="chips" id="onlineModeChips" style="margin-bottom:12px">
+      <button type="button" class="chip on" data-onmode="online">🟢 オンライン</button>
+      <button type="button" class="chip" data-onmode="offline">⚫ オフライン表示</button>
+    </div>
+    <div class="note">ワンタップで今の状況も切り替えられます</div>
+    <div class="chips" id="nowPresetChips" style="margin-top:8px"></div>
     <input id="nowCustomText" class="in" style="margin-top:8px" maxlength="24" placeholder="自由入力（例：🎧 新曲リピート中）">
     <div class="trow" style="margin-top:10px">
-      <div>
-        <div>🔋 電池残量をゆる共有</div>
-        <div class="note">現在のバッテリー％を近況バッジに表示</div>
-      </div>
+      <div><div>🔋 電池残量をゆる共有</div></div>
       <div id="swShareBatt" class="sw on"></div>
     </div>
     <div class="trow">
-      <div>
-        <div>📍 大まかなエリアを共有</div>
-        <div class="note">細かい住所ではなく周辺エリア状況のみ表示</div>
-      </div>
+      <div><div>📍 大まかなエリアを共有</div></div>
       <div id="swShareLoc" class="sw"></div>
     </div>
     <div style="display:flex;gap:8px;margin-top:14px">
@@ -2086,19 +1604,14 @@ nav button svg {
 <div class="modal hidden" id="chekiEditorModal">
   <div class="card">
     <h2 style="margin-top:0">📸 チェキ風フレーム・フィルター加工</h2>
-    <div class="note">枠・フィルター・日付スタンプを選んでそのまま送信できます</div>
-    <div class="cheki-preview-box">
-      <canvas id="chekiCanvas"></canvas>
-    </div>
-    <div class="note" style="font-weight:700;color:var(--text)">フレーム</div>
-    <div class="chips" id="chekiFrameChips" style="margin-top:4px">
+    <div class="cheki-preview-box"><canvas id="chekiCanvas"></canvas></div>
+    <div class="chips" id="chekiFrameChips">
       <button type="button" class="chip sm2" data-frame="none">なし</button>
       <button type="button" class="chip sm2 on" data-frame="white">🤍 白チェキ</button>
       <button type="button" class="chip sm2" data-frame="black">🖤 黒チェキ</button>
       <button type="button" class="chip sm2" data-frame="film">🎞️ フィルム</button>
     </div>
-    <div class="note" style="font-weight:700;color:var(--text);margin-top:8px">フィルター</div>
-    <div class="chips" id="chekiFilterChips" style="margin-top:4px">
+    <div class="chips" id="chekiFilterChips" style="margin-top:8px">
       <button type="button" class="chip sm2 on" data-filter="none">標準</button>
       <button type="button" class="chip sm2" data-filter="vintage">🌅 レトロ</button>
       <button type="button" class="chip sm2" data-filter="cool">❄️ クール</button>
@@ -2144,14 +1657,11 @@ nav button svg {
 </div>
 
 <script>
+const APP_VERSION = "v2.5.0";
 const SUPABASE_URL = "https://wnfcdvcxmcknngszqgby.supabase.co";
 const SUPABASE_KEY = "sb_publishable_lwUdAZRr69ZFUQxPVPVGgA_l9Z9eSLL";
 const ADMIN_EMAIL = "kr.official.jp@gmail.com";
 const OAUTH_REDIRECT = (window.cordova || location.protocol === "file:") ? "com.krofficialjp.novi://callback" : location.origin;
-
-const NOVI_BACKGROUNDS = {
-  galaxy: "./assets/backgrounds/galaxy.png"
-};
 
 const $ = (id) => document.getElementById(id);
 const mk = (tag, cls, txt) => {
@@ -2166,6 +1676,7 @@ let me = null;
 let currentUserEmail = "";
 let authMode = "login";
 let curView = "home";
+let viewStack = ["home"];
 let settingsReturnView = "profile";
 let appInitialized = false;
 let pendingMfaFactorId = null;
@@ -2184,24 +1695,41 @@ let prof = JSON.parse(localStorage.getItem("novi_prof_cache") || "null") || {
   bgm: ""
 };
 
+function detectDeviceRecommendedFps() {
+  const cores = navigator.hardwareConcurrency || 4;
+  const mem = navigator.deviceMemory || 4;
+  if (cores <= 2 || mem <= 2) return 30;
+  if (cores >= 8 && mem >= 6) return 120;
+  return 60;
+}
+
 let prefs = JSON.parse(localStorage.getItem("novi_prefs") || "null") || {
   online: true,
+  allowIdSearch: true,
+  showTyping: true,
   readReceipt: true,
   dnd: false,
-  largeFont: false,
+  notifMsg: true,
+  notifGroup: true,
+  notifFriend: true,
+  notifCall: true,
+  notifPreview: true,
+  notifSound: true,
+  notifVib: true,
+  ringtone: "chime",
+  font: "default",
   glass: true,
   particles: true,
-  blur: 18,
-  alpha: 72,
-  sat: 145,
-  glassTint: "rgba(59, 130, 246, 0.08)",
-  fps: 60,
+  blur: 22,
+  alpha: 68,
+  sat: 165,
+  glassTint: "rgba(96, 165, 250, 0.11)",
+  fps: detectDeviceRecommendedFps(),
   animSpeed: 1,
-  wp: localStorage.getItem("novi_background") || "galaxy",
   lang: "ja",
   batChar: "luna",
   accent: "#3B82F6",
-  bg: "#050817",
+  bg: "#08090D",
   card: "#121520",
   glow: "#60A5FA"
 };
@@ -2215,19 +1743,223 @@ let chat = {
 };
 
 /* =========================================================
-   背景コントローラー（galaxy.png + 24種テーマ連携）
+   12種類フォント＆4言語全画面適用
    ========================================================= */
-function setNoviBackground(theme) {
-  const image = NOVI_BACKGROUNDS[theme];
-  if (image) {
-    document.body.classList.add("novi-bg-galaxy");
-    document.body.style.backgroundColor = "#050817";
-    document.body.style.backgroundImage = `linear-gradient(rgba(3, 5, 18, 0.25), rgba(3, 5, 18, 0.55)), url("${image}")`;
-    localStorage.setItem("novi_background", theme);
-  } else {
-    document.body.classList.remove("novi-bg-galaxy");
-    document.body.style.backgroundImage = "";
-    localStorage.setItem("novi_background", theme || "star");
+const FONT_LIST = [
+  { id: "default", name: "標準", css: '-apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", sans-serif' },
+  { id: "maru", name: "まる文字", css: '"Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif' },
+  { id: "tegaki", name: "てがき風", css: '"Yomogi", "Zen Kurenaido", cursive, sans-serif' },
+  { id: "kawaii", name: "かわいい", css: '"M PLUS Rounded 1c", "Zen Maru Gothic", sans-serif' },
+  { id: "pop", name: "ポップ", css: '"Mochiy Pop One", "M PLUS Rounded 1c", sans-serif' },
+  { id: "mincho", name: "明朝", css: '"Shippori Mincho", "Hiragino Mincho ProN", serif' },
+  { id: "sukkiri", name: "すっきり", css: '"Zen Kurenaido", "Hiragino Sans", sans-serif' },
+  { id: "marugothic", name: "まるゴシック", css: '"Hiragino Maru Gothic ProN", "M PLUS Rounded 1c", sans-serif' },
+  { id: "hinamincho", name: "ひな明朝", css: '"Hina Mincho", "Shippori Mincho", serif' },
+  { id: "dot", name: "ドット文字", css: '"DotGothic16", monospace' },
+  { id: "rock", name: "ロック", css: '"Reggae One", "Kaisei Decol", sans-serif' },
+  { id: "pop3d", name: "ポップ立体", css: '"Mochiy Pop One", "Kaisei Decol", sans-serif' }
+];
+
+const LANG_TEXT = {
+  ja: {
+    nav: { home: "ホーム", tools: "便利", memo: "メモ帳", friends: "友だち", alerts: "通知", profile: "プロフィール" },
+    home_share: "✨ 今のムードをシェア",
+    home_post: "ムードを投稿",
+    home_tl: "🌍 みんなのタイムライン",
+    btn_reload: "更新",
+    settings_title: "設定"
+  },
+  en: {
+    nav: { home: "Home", tools: "Tools", memo: "Memo", friends: "Friends", alerts: "Alerts", profile: "Profile" },
+    home_share: "✨ Share Your Mood",
+    home_post: "Post Mood",
+    home_tl: "🌍 Timeline",
+    btn_reload: "Reload",
+    settings_title: "Settings"
+  },
+  ko: {
+    nav: { home: "홈", tools: "도구", memo: "메모", friends: "친구", alerts: "알림", profile: "프로필" },
+    home_share: "✨ 지금 무드 공유",
+    home_post: "무드 올리기",
+    home_tl: "🌍 타임라인",
+    btn_reload: "새로고침",
+    settings_title: "설정"
+  },
+  zh: {
+    nav: { home: "首页", tools: "工具", memo: "备忘录", friends: "好友", alerts: "通知", profile: "主页" },
+    home_share: "✨ 分享当前心情",
+    home_post: "发布心情",
+    home_tl: "🌍 大家的时间线",
+    btn_reload: "刷新",
+    settings_title: "设置"
+  }
+};
+
+function applyLanguageAllApp() {
+  const dict = LANG_TEXT[prefs.lang] || LANG_TEXT.ja;
+  document.documentElement.lang = prefs.lang || "ja";
+  document.querySelectorAll("#bottomNav button").forEach((b) => {
+    const sp = b.querySelector("span");
+    if (sp && dict.nav[b.dataset.v]) sp.textContent = dict.nav[b.dataset.v];
+  });
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const k = el.dataset.i18n;
+    if (dict[k]) el.textContent = dict[k];
+  });
+}
+
+function renderFontRadioList() {
+  const box = $("fontRadioList");
+  if (!box) return;
+  box.innerHTML = "";
+  FONT_LIST.forEach((f) => {
+    const isSel = (prefs.font || "default") === f.id;
+    const row = mk("button", "font-radio-row" + (isSel ? " on" : ""));
+    row.type = "button";
+    const lbl = mk("span", "font-radio-lbl", f.name);
+    lbl.style.fontFamily = f.css;
+    if (f.id === "pop3d") {
+      lbl.style.textShadow = "0 2px 0 rgba(0,0,0,0.85), 0 0 8px rgba(139,124,255,0.45)";
+    }
+    row.append(lbl, mk("span", "font-radio-circle"));
+    row.onclick = () => {
+      prefs.font = f.id;
+      applyVisualPrefs();
+      renderFontRadioList();
+    };
+    box.appendChild(row);
+  });
+}
+
+/* =========================================================
+   プロフィール・カバー画像 トリミング＆ドラッグズーム
+   ========================================================= */
+let cropEditor = {
+  target: "avatar",
+  img: null,
+  zoom: 1,
+  offsetX: 0,
+  offsetY: 0,
+  dragging: false,
+  startX: 0,
+  startY: 0
+};
+
+function openProfCropEditor(target, file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    const img = new Image();
+    img.onload = () => {
+      cropEditor.target = target;
+      cropEditor.img = img;
+      cropEditor.zoom = 1;
+      cropEditor.offsetX = 0;
+      cropEditor.offsetY = 0;
+      if ($("profCropZoom")) $("profCropZoom").value = "1";
+      if ($("profCropZoomLbl")) $("profCropZoomLbl").textContent = "100%";
+      if ($("profCropTitle")) {
+        $("profCropTitle").textContent = target === "avatar"
+          ? "🖼️ アイコン画像の位置・サイズ調整"
+          : "🌄 カバー画像の位置・サイズ調整";
+      }
+      const stage = $("profCropStage");
+      const canvas = $("profCropCanvas");
+      if (stage && canvas) {
+        if (target === "avatar") {
+          canvas.width = 260; canvas.height = 260;
+          stage.style.width = "260px"; stage.style.height = "260px"; stage.style.borderRadius = "50%";
+        } else {
+          canvas.width = 320; canvas.height = 140;
+          stage.style.width = "320px"; stage.style.height = "140px"; stage.style.borderRadius = "18px";
+        }
+      }
+      drawProfCropCanvas();
+      $("profCropModal")?.classList.remove("hidden");
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function drawProfCropCanvas() {
+  const canvas = $("profCropCanvas");
+  const img = cropEditor.img;
+  if (!canvas || !img) return;
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  const baseScale = Math.max(canvas.width / img.width, canvas.height / img.height);
+  const scale = baseScale * cropEditor.zoom;
+  const dw = img.width * scale;
+  const dh = img.height * scale;
+
+  const maxDx = Math.max(0, (dw - canvas.width) / 2);
+  const maxDy = Math.max(0, (dh - canvas.height) / 2);
+  cropEditor.offsetX = Math.max(-maxDx, Math.min(maxDx, cropEditor.offsetX));
+  cropEditor.offsetY = Math.max(-maxDy, Math.min(maxDy, cropEditor.offsetY));
+
+  const x = (canvas.width - dw) / 2 + cropEditor.offsetX;
+  const y = (canvas.height - dh) / 2 + cropEditor.offsetY;
+  ctx.drawImage(img, x, y, dw, dh);
+}
+
+/* =========================================================
+   メディア全画面表示＆ピンチズーム
+   ========================================================= */
+let pvScale = 1;
+let pvPinchStartDist = 0;
+let pvPinchStartScale = 1;
+let pvLastTapAt = 0;
+
+function applyMediaZoom(nextScale) {
+  pvScale = Math.max(1, Math.min(4, Number(nextScale) || 1));
+  const img = $("photoViewerImg");
+  if (img) img.style.transform = `scale(${pvScale.toFixed(2)})`;
+  if ($("photoZoomBadge")) {
+    $("photoZoomBadge").textContent = `${Math.round(pvScale * 100)}%（ピンチで拡大・縮小 / ダブルタップでリセット）`;
+  }
+}
+
+function openPhotoViewer(src) {
+  if (!src || !$("photoViewerImg") || !$("photoViewerModal")) return;
+  $("photoViewerImg").src = src;
+  applyMediaZoom(1);
+  $("photoViewerModal").classList.remove("hidden");
+}
+
+function getTouchDistance(t1, t2) {
+  const dx = t1.clientX - t2.clientX;
+  const dy = t1.clientY - t2.clientY;
+  return Math.hypot(dx, dy);
+}
+
+/* =========================================================
+   権限確認・リクエスト
+   ========================================================= */
+async function checkAllPermissionsStatus() {
+  if ("Notification" in window) {
+    const st = Notification.permission === "granted"
+      ? "許可されています(アプリを開いている間、裏に回ったときに通知します)"
+      : Notification.permission === "denied"
+      ? "ブロックされています（端末の設定から変更できます）"
+      : "未許可（タップしてリクエスト）";
+    if ($("osNotifStatusTxt")) $("osNotifStatusTxt").textContent = st;
+    if ($("permNotifSt")) $("permNotifSt").textContent = st;
+  }
+  if (navigator.permissions && navigator.permissions.query) {
+    try {
+      const c = await navigator.permissions.query({ name: "camera" });
+      if ($("permCamSt")) $("permCamSt").textContent = c.state === "granted" ? "許可済み" : c.state === "denied" ? "拒否" : "未確認";
+    } catch (_) {}
+    try {
+      const m = await navigator.permissions.query({ name: "microphone" });
+      if ($("permMicSt")) $("permMicSt").textContent = m.state === "granted" ? "許可済み" : m.state === "denied" ? "拒否" : "未確認";
+    } catch (_) {}
+    try {
+      const g = await navigator.permissions.query({ name: "geolocation" });
+      if ($("permLocSt")) $("permLocSt").textContent = g.state === "granted" ? "許可済み" : g.state === "denied" ? "拒否" : "未確認";
+    } catch (_) {}
   }
 }
 
@@ -2299,24 +2031,15 @@ async function loadLocalVideoBlob(id) {
 }
 
 /* =========================================================
-   ナビゲーション＆1回戻るでアプリ内留まり・2.5秒以内2回以上でホームへ戻る
+   NOVI — NAVIGATION GUARD
+   ・1回押したら通常どおり前の画面へ戻る
+   ・連続2回以上の連打では複数画面を一気に戻らず、意図しないホーム遷移を防止
+   ・ホーム移動はナビゲーションから明示選択時のみ
    ========================================================= */
-let lastBackAt = 0;
-const DOUBLE_BACK_WINDOW_MS = 2500;
+let guardCooldownUntil = 0;
+const GUARD_COOLDOWN_MS = 420;
 
-function exitToSystemHome() {
-  if (window.navigator && navigator.app && typeof navigator.app.exitApp === "function") {
-    navigator.app.exitApp();
-    return;
-  }
-  if (window.ReactNativeWebView && typeof window.ReactNativeWebView.postMessage === "function") {
-    window.ReactNativeWebView.postMessage("EXIT_TO_HOME");
-    return;
-  }
-  try { window.close(); } catch (_) {}
-}
-
-function go(view) {
+function renderViewOnly(view) {
   curView = view;
   document.body.classList.toggle("in-chat", view === "chat");
   document.body.classList.toggle("in-settings", view === "settings");
@@ -2336,19 +2059,41 @@ function go(view) {
 
   if (view === "home") loadFeed();
   if (view === "memo") { renderMemos(); renderSharedMemoFriends(); renderSharedMemos(); renderCalendar(); }
-  if (view === "friends") { renderFriendsAndChats(); renderQrCard(); }
+  if (view === "friends") { renderFriendsAndChats(); renderFriendManageLists(); renderQrCard(); }
   if (view === "tools") { renderCapsules(); updateAlarmPreviewHint(); }
   if (view === "alerts") renderNotifs();
   if (view === "settings") {
-    const isAdm = String(currentUserEmail || "").toLowerCase() === ADMIN_EMAIL.toLowerCase();
+    const isAdm = String(currentUserEmail || "").trim().toLowerCase() === ADMIN_EMAIL.toLowerCase();
     $("dsAdminBlock")?.classList.toggle("hidden", !isAdm);
-    syncQuickControls();
+    syncAllSwitches();
+    renderFontRadioList();
     renderMultiAccList();
+    checkAllPermissionsStatus();
     if (isAdm) renderAdminPanel();
   }
 }
 
-window.handleAppBackAction = function () {
+function go(view, fromExplicitNav = false) {
+  if (view === "home" && !fromExplicitNav && curView !== "home") {
+    return;
+  }
+  if (curView !== view) {
+    viewStack.push(view);
+    if (viewStack.length > 30) viewStack.shift();
+  }
+  if (view === "settings" && curView !== "settings") {
+    settingsReturnView = curView;
+  }
+  renderViewOnly(view);
+}
+
+function stepBackOnceGuarded() {
+  const now = Date.now();
+  if (now < guardCooldownUntil) {
+    return true;
+  }
+  guardCooldownUntil = now + GUARD_COOLDOWN_MS;
+
   const openModals = Array.from(document.querySelectorAll(".modal")).filter(
     (m) => !m.classList.contains("hidden")
   );
@@ -2357,27 +2102,36 @@ window.handleAppBackAction = function () {
     return true;
   }
 
-  const now = Date.now();
-  const isRepeat = now - lastBackAt <= DOUBLE_BACK_WINDOW_MS;
-  lastBackAt = now;
-
-  if (isRepeat) {
-    exitToSystemHome();
+  if ($("photoViewerModal") && !$("photoViewerModal").classList.contains("hidden")) {
+    $("photoViewerModal").classList.add("hidden");
     return true;
   }
 
+  if (viewStack.length > 1) {
+    viewStack.pop();
+    const prev = viewStack[viewStack.length - 1];
+    if (prev === "home" && curView !== "home") {
+      viewStack.push(curView);
+      return true;
+    }
+    renderViewOnly(prev);
+  }
+  return true;
+}
+
+window.handleAppBackAction = function () {
   try {
     if (window.history && typeof history.pushState === "function") {
-      history.pushState({ noviStay: true, ts: now }, "", location.href);
+      history.pushState({ noviGuard: true, ts: Date.now() }, "", location.href);
     }
   } catch (_) {}
-  return true;
+  return stepBackOnceGuarded();
 };
 
-(function initBackGuard() {
+(function initNavigationGuard() {
   try {
     if (window.history && typeof history.pushState === "function") {
-      history.pushState({ noviStay: true }, "", location.href);
+      history.pushState({ noviGuard: true }, "", location.href);
       window.addEventListener("popstate", () => {
         window.handleAppBackAction();
       });
@@ -2393,65 +2147,28 @@ window.handleAppBackAction = function () {
 })();
 
 /* =========================================================
-   テーマ・リキッドグラス・24種背景テーマ・Canvasパーティクル
+   テーマ・リキッドグラス・FPS・Canvasパーティクル
    ========================================================= */
-const WALLPAPERS = [
-  "galaxy", "star", "aurora", "nebula", "cyber", "sunset", "ocean", "forest",
-  "sakura", "gold", "crimson", "midnight", "lavender", "mint", "rose", "amber",
-  "violet", "ice", "ember", "void", "prism", "horizon", "velvet", "twilight"
-];
-
-const THEME_PRESETS = [
-  { name: "🌌 ギャラクシーブルー", accent: "#3B82F6", bg: "#050817", card: "#121520", glow: "#60A5FA" },
-  { name: "🔮 サイバーバイオレット", accent: "#8B5CF6", bg: "#090712", card: "#151126", glow: "#A78BFA" },
-  { name: "🌿 エメラルドナイト", accent: "#10B981", bg: "#060D0B", card: "#0F1F1A", glow: "#34D399" },
-  { name: "🌹 クリムゾン", accent: "#F43F5E", bg: "#0F070A", card: "#1F1016", glow: "#FB7185" },
-  { name: "✨ ミッドナイトゴールド", accent: "#F59E0B", bg: "#0D0A06", card: "#1C160E", glow: "#FBBF24" },
-  { name: "🌊 オーシャンネオン", accent: "#06B6D4", bg: "#050D12", card: "#0D1E26", glow: "#22D3EE" },
-  { name: "🌸 サクラノヴァ", accent: "#EC4899", bg: "#12070E", card: "#220E1B", glow: "#F472B6" },
-  { name: "🍋 シトラスパルス", accent: "#84CC16", bg: "#0B0E06", card: "#161D0D", glow: "#A3E635" },
-  { name: "🧊 アイスクリスタル", accent: "#38BDF8", bg: "#070E14", card: "#101E2B", glow: "#7DD3FC" },
-  { name: "🔥 サンフレア", accent: "#F97316", bg: "#120905", card: "#22130B", glow: "#FB923C" },
-  { name: "🍇 グレープミスト", accent: "#A855F7", bg: "#0C0714", card: "#191028", glow: "#C084FC" },
-  { name: "🪙 プラチナ", accent: "#94A3B8", bg: "#090B0E", card: "#14181F", glow: "#CBD5E1" },
-  { name: "🌙 ルナシルバー", accent: "#6366F1", bg: "#070812", card: "#111426", glow: "#818CF8" },
-  { name: "🍃 フォレスト", accent: "#22C55E", bg: "#071009", card: "#102114", glow: "#4ADE80" },
-  { name: "🍓 ベリー", accent: "#E11D48", bg: "#110609", card: "#210C12", glow: "#F43F5E" },
-  { name: "⚡ サンダー", accent: "#EAB308", bg: "#0F0D05", card: "#1E1A0B", glow: "#FACC15" },
-  { name: "💎 ターコイズ", accent: "#14B8A6", bg: "#050F0E", card: "#0C201E", glow: "#2DD4BF" },
-  { name: "🖤 オブシディアン", accent: "#60A5FA", bg: "#050507", card: "#101116", glow: "#93C5FD" }
-];
-
-const LANG_MAP = {
-  ja: { home: "ホーム", tools: "便利", memo: "メモ帳", friends: "友だち", alerts: "通知", profile: "プロフィール" },
-  en: { home: "Home", tools: "Tools", memo: "Memo", friends: "Friends", alerts: "Alerts", profile: "Profile" },
-  ko: { home: "홈", tools: "도구", memo: "메모", friends: "친구", alerts: "알림", profile: "프로필" },
-  "zh-CN": { home: "首页", tools: "工具", memo: "备忘", friends: "好友", alerts: "通知", profile: "我的" },
-  "zh-TW": { home: "首頁", tools: "工具", memo: "記事", friends: "好友", alerts: "通知", profile: "我的" },
-  es: { home: "Inicio", tools: "Tools", memo: "Notas", friends: "Amigos", alerts: "Alertas", profile: "Perfil" },
-  fr: { home: "Accueil", tools: "Outils", memo: "Notes", friends: "Amis", alerts: "Alertes", profile: "Profil" },
-  de: { home: "Start", tools: "Tools", memo: "Notizen", friends: "Freunde", alerts: "Infos", profile: "Profil" },
-  pt: { home: "Início", tools: "Ferram.", memo: "Notas", friends: "Amigos", alerts: "Alertas", profile: "Perfil" }
-};
-
-function applyLanguage() {
-  const dict = LANG_MAP[prefs.lang] || LANG_MAP.ja;
-  document.querySelectorAll("#bottomNav button").forEach((b) => {
-    const sp = b.querySelector("span");
-    if (sp && dict[b.dataset.v]) sp.textContent = dict[b.dataset.v];
+function syncAllSwitches() {
+  const map = {
+    swOnline: "online",
+    swAllowIdSearch: "allowIdSearch",
+    swShowTyping: "showTyping",
+    swReadReceipt: "readReceipt",
+    swDnd: "dnd",
+    swNotifMsg: "notifMsg",
+    swNotifGroup: "notifGroup",
+    swNotifFriend: "notifFriend",
+    swNotifCall: "notifCall",
+    swNotifPreview: "notifPreview",
+    swNotifSound: "notifSound",
+    swNotifVib: "notifVib",
+    swGlass: "glass",
+    swParticles: "particles"
+  };
+  Object.entries(map).forEach(([elId, key]) => {
+    $(elId)?.classList.toggle("on", !!prefs[key]);
   });
-}
-
-function syncQuickControls() {
-  if ($("chkQuickDnd")) $("chkQuickDnd").checked = !!prefs.dnd;
-  if ($("chkQuickLargeFont")) $("chkQuickLargeFont").checked = !!prefs.largeFont;
-  if ($("chkQuickOnline")) $("chkQuickOnline").checked = !!prefs.online;
-  if ($("chkQuickRead")) $("chkQuickRead").checked = !!prefs.readReceipt;
-  $("swOnline")?.classList.toggle("on", !!prefs.online);
-  $("swReadReceipt")?.classList.toggle("on", !!prefs.readReceipt);
-  $("swDnd")?.classList.toggle("on", !!prefs.dnd);
-  $("swGlass")?.classList.toggle("on", !!prefs.glass);
-  $("swParticles")?.classList.toggle("on", !!prefs.particles);
 }
 
 function applyVisualPrefs() {
@@ -2461,27 +2178,34 @@ function applyVisualPrefs() {
   r.setProperty("--glow", prefs.glow || prefs.accent);
   r.setProperty("--bg", prefs.bg);
   r.setProperty("--card", prefs.card);
-  r.setProperty("--glass-blur", (prefs.blur ?? 18) + "px");
-  r.setProperty("--glass-alpha", (prefs.alpha ?? 72) + "%");
-  r.setProperty("--glass-sat", (prefs.sat ?? 145) + "%");
-  r.setProperty("--glass-tint", prefs.glassTint || "rgba(59, 130, 246, 0.08)");
+  r.setProperty("--glass-blur", (prefs.blur ?? 22) + "px");
+  r.setProperty("--glass-alpha", (prefs.alpha ?? 68) + "%");
+  r.setProperty("--glass-sat", (prefs.sat ?? 165) + "%");
+  r.setProperty("--glass-tint", prefs.glassTint || "rgba(96, 165, 250, 0.11)");
   r.setProperty("--anim-speed", String(prefs.animSpeed ?? 1));
+
+  const fObj = FONT_LIST.find((x) => x.id === (prefs.font || "default")) || FONT_LIST[0];
+  r.setProperty("--app-font", fObj.css);
+  document.body.classList.toggle("font-pop3d", fObj.id === "pop3d");
   document.body.classList.toggle("glass-on", !!prefs.glass);
-  document.body.classList.toggle("large-font", !!prefs.largeFont);
 
-  setNoviBackground(prefs.wp || "galaxy");
+  const langLabelMap = { ja: "日本語", en: "English", ko: "한국어", zh: "中文" };
+  const langDisp = langLabelMap[prefs.lang] || "日本語";
 
-  if ($("lblBlur")) $("lblBlur").textContent = (prefs.blur ?? 18) + "px";
-  if ($("lblAlpha")) $("lblAlpha").textContent = (prefs.alpha ?? 72) + "%";
-  if ($("lblSat")) $("lblSat").textContent = (prefs.sat ?? 145) + "%";
+  if ($("lblBlur")) $("lblBlur").textContent = (prefs.blur ?? 22) + "px";
+  if ($("lblAlpha")) $("lblAlpha").textContent = (prefs.alpha ?? 68) + "%";
+  if ($("lblSat")) $("lblSat").textContent = (prefs.sat ?? 165) + "%";
   if ($("lblFps")) $("lblFps").textContent = String(prefs.fps ?? 60);
+  if ($("rngFps")) $("rngFps").value = String(prefs.fps ?? 60);
   if ($("lblAnimSpd")) $("lblAnimSpd").textContent = Number(prefs.animSpeed ?? 1).toFixed(1) + "x";
-  if ($("dsValWp")) $("dsValWp").textContent = `${prefs.wp || "galaxy"} / ${prefs.fps || 60}fps`;
+  if ($("dsValFps")) $("dsValFps").textContent = `${prefs.fps || 60} FPS`;
   if ($("dsValGlass")) $("dsValGlass").textContent = prefs.glass ? "ON" : "OFF";
-  if ($("dsValLang")) $("dsValLang").textContent = prefs.lang || "ja";
+  if ($("dsValFontLang")) $("dsValFontLang").textContent = `${fObj.name} / ${langDisp}`;
+  if ($("appVersionLbl")) $("appVersionLbl").textContent = APP_VERSION;
 
-  applyLanguage();
-  syncQuickControls();
+  applyLanguageAllApp();
+  syncAllSwitches();
+  renderOnlinePresenceUI();
   localStorage.setItem("novi_prefs", JSON.stringify(prefs));
 }
 
@@ -2507,7 +2231,8 @@ function initBgCanvas() {
 
   let lastDraw = 0;
   function draw(now) {
-    const interval = 1000 / Math.max(15, Number(prefs.fps) || 60);
+    const targetFps = Math.min(240, Math.max(10, Number(prefs.fps) || 60));
+    const interval = 1000 / targetFps;
     if (!lastDraw || now - lastDraw >= interval) {
       lastDraw = now;
       ctx.clearRect(0, 0, w, h);
@@ -2530,8 +2255,88 @@ function initBgCanvas() {
 }
 
 /* =========================================================
-   バッテリー20%以下キャラ通知（ルナ／ゼクス）
+   オンライン／オフライン制御（閉じてる時・バックグラウンド時はオフライン）
    ========================================================= */
+let isWindowVisible = document.visibilityState === "visible";
+
+function isEffectivelyOnline() {
+  return prefs.online !== false && isWindowVisible;
+}
+
+function setAppActivePresence(active) {
+  isWindowVisible = !!active;
+  renderOnlinePresenceUI();
+  if (sb && me) {
+    sb.from("profiles")
+      .update({ online_status: isEffectivelyOnline(), last_active: new Date().toISOString() })
+      .eq("user_id", me)
+      .then(() => {}, () => {});
+  }
+}
+
+document.addEventListener("visibilitychange", () => {
+  setAppActivePresence(document.visibilityState === "visible");
+});
+window.addEventListener("pagehide", () => {
+  setAppActivePresence(false);
+});
+window.addEventListener("beforeunload", () => {
+  setAppActivePresence(false);
+});
+
+function renderOnlinePresenceUI() {
+  const active = isEffectivelyOnline();
+  const dot = $("pOnlineDot");
+  if (dot) {
+    dot.className = active ? "online-dot" : "offline-dot";
+    dot.title = active ? "オンライン" : "オフライン";
+  }
+  const pill = $("pStatusBtn");
+  if (pill) {
+    pill.textContent = active ? "🟢 オンライン" : "⚫ オフライン";
+  }
+  document.querySelectorAll("#onlineModeChips button").forEach((b) => {
+    b.classList.toggle("on", (b.dataset.onmode === "online") === (prefs.online !== false));
+  });
+}
+
+/* =========================================================
+   通知ヘルパー
+   ========================================================= */
+function triggerInAppNotification(kind, rawBody) {
+  if (kind === "msg" && !prefs.notifMsg) return;
+  if (kind === "group" && !prefs.notifGroup) return;
+  if (kind === "friend" && !prefs.notifFriend) return;
+  if (kind === "call" && !prefs.notifCall) return;
+
+  const displayBody = prefs.notifPreview ? rawBody : "新しいメッセージが届きました";
+  pushNotif(displayBody);
+
+  if (prefs.dnd) return;
+
+  if (prefs.notifVib && navigator.vibrate) {
+    try { navigator.vibrate([110, 60, 110]); } catch (_) {}
+  }
+
+  if (prefs.notifSound && prefs.ringtone !== "silent") {
+    try {
+      const ac = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ac.createOscillator();
+      const g = ac.createGain();
+      osc.frequency.value = prefs.ringtone === "crystal" ? 1046 : prefs.ringtone === "pulse" ? 660 : 880;
+      g.gain.value = 0.06;
+      osc.connect(g);
+      g.connect(ac.destination);
+      osc.start();
+      setTimeout(() => { osc.stop(); ac.close(); }, 160);
+    } catch (_) {}
+  }
+
+  if ("Notification" in window && Notification.permission === "granted" && document.visibilityState !== "visible") {
+    try { new Notification("NOVI", { body: displayBody }); } catch (_) {}
+  }
+}
+
 let lowBattShown = false;
 function initBatteryWatch() {
   if (!navigator.getBattery) return;
@@ -2564,6 +2369,7 @@ function showAuthMsg(txt, type = "err") {
 }
 
 function showAuth() {
+  setAppActivePresence(false);
   appInitialized = false;
   me = null;
   document.body.classList.remove("in-chat");
@@ -2622,6 +2428,26 @@ function renderMultiAccList() {
   });
 }
 
+async function refreshLinkedProvidersDisplay() {
+  const infoEl = $("linkedProvidersInfo");
+  if (!infoEl) return;
+  if (!sb || !me) {
+    infoEl.textContent = "連携状況：未確認";
+    return;
+  }
+  try {
+    const { data } = await sb.auth.getUserIdentities();
+    const providers = (data?.identities || [])
+      .map((idObj) => idObj.provider)
+      .filter((p) => p === "google" || p === "discord");
+    infoEl.textContent = providers.length
+      ? "連携済み：" + providers.map((p) => p.toUpperCase()).join(" / ")
+      : "連携済み：なし";
+  } catch (_) {
+    infoEl.textContent = "連携済み：なし";
+  }
+}
+
 async function showApp(user) {
   const alreadyOpen = appInitialized && me === user.id && !$("app")?.classList.contains("hidden");
   $("auth")?.classList.add("hidden");
@@ -2652,7 +2478,10 @@ async function showApp(user) {
 
   await loadProfileFromDB();
   renderProfile();
-  go("home");
+  refreshLinkedProvidersDisplay();
+  viewStack = ["home"];
+  renderViewOnly("home");
+  setAppActivePresence(document.visibilityState === "visible");
   checkLockScreen();
   restoreAlarmIfSaved();
   initCallSignaling();
@@ -2708,8 +2537,6 @@ function renderProfile() {
   if ($("pName")) $("pName").textContent = prof.username || "NOVIユーザー";
   if ($("pId")) $("pId").textContent = "@" + (prof.novi_id || "novi_user");
   if ($("pBioText")) $("pBioText").textContent = prof.bio || "よろしくお願いします！";
-  if ($("accEditName")) $("accEditName").value = prof.username || "";
-  if ($("accEditId")) $("accEditId").value = prof.novi_id || "";
 
   const av = $("pAvatar");
   if (av) {
@@ -2741,6 +2568,7 @@ function renderProfile() {
   if ($("eBgm")) $("eBgm").value = prof.bgm || "";
   document.querySelectorAll("#auraChips button").forEach((b) => b.classList.toggle("on", b.dataset.aura === (prof.aura || "")));
   document.querySelectorAll("#accChips button").forEach((b) => b.classList.toggle("on", b.dataset.acc === (prof.acc || "")));
+  renderOnlinePresenceUI();
 }
 
 /* =========================================================
@@ -2808,7 +2636,7 @@ function renderNowStatusBar() {
 }
 
 /* =========================================================
-   逆算アラーム（リアルタイムカウントダウン＆自動計算プレビュー）
+   逆算アラーム
    ========================================================= */
 let alarmTickTimer = null;
 let alarmRung = false;
@@ -2991,7 +2819,7 @@ function renderChekiCanvas() {
 }
 
 /* =========================================================
-   ホームタイムライン・通知・メモ・カレンダー（ラベル追加・削除対応）
+   ホームタイムライン・通知・メモ・カレンダー（画像準拠ピル表示）
    ========================================================= */
 const MOODS = ["😊 うれしい", "😴 ねむい", "🔥 やる気", "🎧 音楽中", "💭 まったり", "🥺 ぴえん"];
 
@@ -3195,8 +3023,8 @@ function renderSharedMemos() {
 let calYear = new Date().getFullYear();
 let calMonth = new Date().getMonth();
 let calSelDate = new Date().toISOString().slice(0, 10);
-let calSelColor = "#8B7CFF";
-let calSelLabelName = "パープル";
+let calSelColor = "#1F4D3A";
+let calSelLabelName = "定期・予定";
 
 function renderCalendar() {
   const grid = $("calDays");
@@ -3219,9 +3047,16 @@ function renderCalendar() {
     const ds = `${calYear}-${String(calMonth + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
     const btn = mk("button", "cal-cell" + (ds === calSelDate ? " sel" : ""));
     btn.type = "button";
+    const numEl = mk("div", "cal-cell-num", String(d));
+    btn.appendChild(numEl);
+
     const dayList = evByDate[ds] || [];
-    const dotsHtml = dayList.slice(0, 3).map((ev) => `<span class="cal-dot ev" style="background:${ev.color || "#4DDB8A"}"></span>`).join("");
-    btn.innerHTML = `<span>${d}</span><span class="cal-dots">${dotsHtml}</span>`;
+    dayList.slice(0, 2).forEach((ev) => {
+      const pill = mk("div", "cal-cell-pill", ev.title);
+      pill.style.background = ev.color || "#1F4D3A";
+      btn.appendChild(pill);
+    });
+
     btn.onclick = () => { calSelDate = ds; renderCalendar(); };
     grid.appendChild(btn);
   }
@@ -3239,11 +3074,31 @@ function renderCalendar() {
       dayEvs.forEach((ev) => {
         const r = mk("div", "cal-ev-row");
         const left = mk("div", "");
-        left.style.display = "flex";
-        left.style.alignItems = "center";
-        left.style.gap = "8px";
-        left.innerHTML = `<span class="cal-lbl-dot" style="background:${ev.color || "#8B7CFF"}"></span>
-          <span>${ev.time ? ev.time + " " : ""}${ev.title} <span class="note">(${ev.labelName || "ラベル"})</span></span>`;
+        left.style.flex = "1";
+        left.style.minWidth = "0";
+        left.innerHTML = `<div style="display:flex;align-items:center;gap:6px">
+            <span class="cal-lbl-dot" style="background:${ev.color || "#1F4D3A"}"></span>
+            <strong>${ev.time ? ev.time + " " : ""}${ev.title}</strong>
+          </div>
+          <div class="note" style="margin-top:2px">ラベル：${ev.labelName || "予定"}</div>`;
+
+        const editBtn = mk("button", "refresh", "ラベル変更");
+        editBtn.type = "button";
+        editBtn.onclick = () => {
+          const nextName = prompt("新しいラベル名を入力", ev.labelName || "予定");
+          if (nextName === null) return;
+          const nextCol = prompt("新しいラベル色（#RRGGBB）を入力", ev.color || "#1F4D3A");
+          if (nextCol === null) return;
+          const all = JSON.parse(localStorage.getItem("novi_cal_events") || "[]");
+          if (all[ev.origIdx]) {
+            all[ev.origIdx].labelName = nextName.trim() || "予定";
+            if (/^#[0-9a-fA-F]{6}$/.test(nextCol.trim())) {
+              all[ev.origIdx].color = nextCol.trim();
+            }
+            localStorage.setItem("novi_cal_events", JSON.stringify(all));
+            renderCalendar();
+          }
+        };
 
         const delBtn = mk("button", "refresh", "削除");
         delBtn.type = "button";
@@ -3255,7 +3110,12 @@ function renderCalendar() {
           renderCalendar();
         };
 
-        r.append(left, delBtn);
+        const acts = mk("div", "");
+        acts.style.display = "flex";
+        acts.style.gap = "6px";
+        acts.append(editBtn, delBtn);
+
+        r.append(left, acts);
         dayBox.appendChild(r);
       });
     }
@@ -3263,7 +3123,96 @@ function renderCalendar() {
 }
 
 /* =========================================================
-   グループ・友だち・チャット・リプライ・長押し・写真拡大・動画・通話
+   フレンド申請・承認・消す・ブロック管理
+   ========================================================= */
+function getFriendState() {
+  return JSON.parse(localStorage.getItem("novi_friend_mgmt") || "null") || {
+    pendingIn: [{ id: "req_sample_1", name: "Reom", noviId: "reom_08" }],
+    blocked: []
+  };
+}
+
+function saveFriendState(st) {
+  localStorage.setItem("novi_friend_mgmt", JSON.stringify(st));
+}
+
+function renderFriendManageLists() {
+  const st = getFriendState();
+  const reqBox = $("pendingReqBox");
+  const mgBox = $("friendManageBox");
+  const store = getChatStore();
+
+  if (reqBox) {
+    reqBox.innerHTML = "";
+    if (!st.pendingIn || !st.pendingIn.length) {
+      reqBox.textContent = "届いているフレンド申請はありません";
+    } else {
+      st.pendingIn.forEach((rq, idx) => {
+        const row = mk("div", "acc-item");
+        row.innerHTML = `<div><strong>${rq.name}</strong><div class="note">@${rq.noviId}</div></div>`;
+        const okBtn = mk("button", "refresh", "承認");
+        okBtn.type = "button";
+        okBtn.onclick = () => {
+          const rid = "room_" + rq.noviId;
+          if (!store[rid]) store[rid] = { id: rid, peerId: rq.noviId, name: rq.name, isGroup: false, messages: [] };
+          saveChatStore(store);
+          st.pendingIn.splice(idx, 1);
+          saveFriendState(st);
+          renderFriendsAndChats();
+          renderFriendManageLists();
+        };
+        row.appendChild(okBtn);
+        reqBox.appendChild(row);
+      });
+    }
+  }
+
+  if (mgBox) {
+    mgBox.innerHTML = "";
+    const peers = Object.values(store).filter((r) => !r.isGroup);
+    if (!peers.length) {
+      mgBox.textContent = "登録中のフレンドはありません";
+    } else {
+      peers.forEach((p) => {
+        const row = mk("div", "acc-item");
+        row.innerHTML = `<div><strong>${p.name}</strong><div class="note">@${p.peerId || p.id}</div></div>`;
+        const btns = mk("div", "");
+        btns.style.display = "flex";
+        btns.style.gap = "6px";
+
+        const delBtn = mk("button", "refresh", "消す");
+        delBtn.type = "button";
+        delBtn.onclick = () => {
+          delete store[p.id];
+          saveChatStore(store);
+          renderFriendsAndChats();
+          renderFriendManageLists();
+        };
+
+        const blkBtn = mk("button", "danger-btn", "ブロック");
+        blkBtn.type = "button";
+        blkBtn.style.width = "auto";
+        blkBtn.style.padding = "7px 11px";
+        blkBtn.onclick = () => {
+          st.blocked = st.blocked || [];
+          st.blocked.push(p.name);
+          delete store[p.id];
+          saveFriendState(st);
+          saveChatStore(store);
+          renderFriendsAndChats();
+          renderFriendManageLists();
+        };
+
+        btns.append(delBtn, blkBtn);
+        row.appendChild(btns);
+        mgBox.appendChild(row);
+      });
+    }
+  }
+}
+
+/* =========================================================
+   グループ・友だち・チャット（初期メッセージなし・勝手に既読付与なし）
    ========================================================= */
 const GRP_BADGES = ["🌌", "👑", "🎧", "🎮", "📚", "🔥", "✨", "💎"];
 let grpEditId = null;
@@ -3311,21 +3260,13 @@ function getChatStore() {
       peerId: "novi_bot",
       name: "Reom",
       isGroup: false,
-      messages: [
-        { mine: false, text: "やっほー！NOVIへようこそ✨", time: "10:08", read: true }
-      ]
+      messages: []
     }
   };
 }
 
 function saveChatStore(store) {
   localStorage.setItem("novi_chats", JSON.stringify(store));
-}
-
-function openPhotoViewer(src) {
-  if (!src || !$("photoViewerImg") || !$("photoViewerModal")) return;
-  $("photoViewerImg").src = src;
-  $("photoViewerModal").classList.remove("hidden");
 }
 
 function setChatReply(msgObj) {
@@ -3423,7 +3364,7 @@ function renderFriendsAndChats() {
     const last = room.messages[room.messages.length - 1];
     const t = last ? String(last.text || "") : "";
     const preview = !last
-      ? "メッセージを送ってみよう"
+      ? ""
       : last.unsent
       ? "メッセージの送信を取り消しました"
       : t.startsWith("[NOVI_CALL]:")
@@ -3443,7 +3384,7 @@ function renderFriendsAndChats() {
         <strong>${room.isGroup ? "👥 " : ""}${room.name}</strong>
         <span class="note" style="font-size:11px">${last ? last.time : ""}</span>
       </div>
-      <div class="note" style="margin-top:4px">${preview}</div>
+      ${preview ? `<div class="note" style="margin-top:4px">${preview}</div>` : ""}
     `;
     card.onclick = () => openChatRoom(room.id);
     box.appendChild(card);
@@ -3452,7 +3393,8 @@ function renderFriendsAndChats() {
     fcard.style.display = "flex";
     fcard.style.justifyContent = "space-between";
     fcard.style.alignItems = "center";
-    fcard.innerHTML = `<div><strong>${room.name}</strong><div class="note">● オンライン</div></div>`;
+    const stText = isEffectivelyOnline() ? "● オンライン" : "○ オフライン";
+    fcard.innerHTML = `<div><strong>${room.name}</strong><div class="note">${stText}</div></div>`;
     const openBtn = mk("button", "primary", "トーク");
     openBtn.style.width = "auto";
     openBtn.style.marginTop = "0";
@@ -3472,6 +3414,7 @@ function openChatRoom(roomId) {
   chat.isGroup = !!room.isGroup;
   chat.messages = room.messages || [];
   if ($("chName")) $("chName").textContent = room.name;
+  if ($("chSub")) $("chSub").textContent = isEffectivelyOnline() ? "● オンライン" : "○ オフライン";
   $("chGrpManage")?.classList.toggle("hidden", !chat.isGroup);
   setChatReply(null);
   go("chat");
@@ -3513,7 +3456,7 @@ function renderChatMessages() {
         else if (status === "missed") label = `応答なし（${kind}）`;
         else if (status === "canceled") label = `${kind}をキャンセル`;
         else if (status === "rejected") label = `着信拒否（${kind}）`;
-        bub.appendChild(mk("div", "call-log-pill" + (isMissed ? " missed" : ""), `${missed ? "📵" : isVid ? "📹" : "📞"} ${label}`));
+        bub.appendChild(mk("div", "call-log-pill" + (isMissed ? " missed" : ""), `${isMissed ? "📵" : isVid ? "📹" : "📞"} ${label}`));
       } else if (vidMatch) {
         const vd = document.createElement("video");
         vd.controls = true;
@@ -3545,7 +3488,8 @@ function renderChatMessages() {
     }
 
     const meta = mk("div", "msg-meta");
-    const showRead = !m.unsent && m.mine && prefs.readReceipt && m.read;
+    // 相手が既読にした事実（m.read === true）があるときのみ表示
+    const showRead = !m.unsent && m.mine && prefs.readReceipt && m.read === true;
     meta.innerHTML = (showRead ? '<span class="read-tag">既読</span>' : "") + (m.time || "");
 
     row.append(bub, meta);
@@ -3574,19 +3518,6 @@ function appendChatMessage(text, mine = true) {
   chat.messages = store[chat.id].messages;
   setChatReply(null);
   renderChatMessages();
-
-  if (mine) {
-    setTimeout(() => {
-      const latestStore = getChatStore();
-      const target = latestStore[chat.id]?.messages.find((x) => x === msgObj || (x.time === timeStr && x.text === text));
-      if (target) {
-        target.read = true;
-        saveChatStore(latestStore);
-        chat.messages = latestStore[chat.id].messages;
-        if (curView === "chat") renderChatMessages();
-      }
-    }, 1200);
-  }
 }
 
 /* =========================================================
@@ -3622,6 +3553,7 @@ function initCallSignaling() {
         if ($("incCallerName")) $("incCallerName").textContent = payload.callerName || "友だち";
         if ($("incCallType")) $("incCallType").textContent = payload.isVideo ? "ビデオ通話の着信があります" : "音声通話の着信があります";
         $("incomingCallModal")?.classList.remove("hidden");
+        triggerInAppNotification("call", `${payload.callerName || "友だち"} から着信`);
       } else if (payload.type === "hangup") {
         $("incomingCallModal")?.classList.add("hidden");
         cleanupCallMedia();
@@ -3691,7 +3623,7 @@ function endCall() {
 }
 
 /* =========================================================
-   QRコード（更新機能付き）・振ってフレンド申請・運営監視
+   QRコード・振ってフレンド申請・運営監視
    ========================================================= */
 let qrStream = null, qrLoop = null;
 let myQrNonce = Date.now().toString(36);
@@ -3715,9 +3647,11 @@ function addFriendRoomById(rawId) {
   }
   if ($("searchUserRes")) {
     $("searchUserRes").className = "msg ok";
-    $("searchUserRes").textContent = `@${q} を友だち・トークに追加しました！`;
+    $("searchUserRes").textContent = `@${q} にフレンド申請を送りました！`;
   }
+  triggerInAppNotification("friend", `@${q} へフレンド申請を送信`);
   renderFriendsAndChats();
+  renderFriendManageLists();
 }
 
 let shakeOn = false, shakeChan = null;
@@ -3735,7 +3669,7 @@ function toggleShake() {
       if (!payload || payload.uid === me) return;
       if ($("shakePeers")) {
         $("shakePeers").innerHTML = `<div>📡 <strong>${payload.name}</strong> (@${payload.noviId}) を発見！</div>`;
-        const b = mk("button", "refresh", "友だち追加");
+        const b = mk("button", "refresh", "フレンド申請");
         b.type = "button";
         b.style.marginTop = "6px";
         b.onclick = () => addFriendRoomById(payload.noviId);
@@ -3761,13 +3695,20 @@ function toggleShake() {
 }
 
 function renderAdminPanel() {
+  if (String(currentUserEmail || "").trim().toLowerCase() !== ADMIN_EMAIL.toLowerCase()) return;
   const box = $("admUsersBox");
   if (!box) return;
   const accs = JSON.parse(localStorage.getItem("novi_multi_accs") || "[]");
-  box.innerHTML = `<div class="note">端末記録ユーザー数：${accs.length}</div>`;
+  const notifs = JSON.parse(localStorage.getItem("novi_notifs") || "[]");
+  box.innerHTML = `<div class="note">アカウント数：${accs.length} / 履歴件数：${notifs.length}件</div>`;
   accs.forEach((a) => {
     const r = mk("div", "acc-item");
     r.innerHTML = `<span>${a.name} (${a.email})</span>`;
+    box.appendChild(r);
+  });
+  notifs.slice(0, 10).forEach((n) => {
+    const r = mk("div", "acc-item");
+    r.innerHTML = `<span class="note">${n.time} - ${n.text}</span>`;
     box.appendChild(r);
   });
 }
@@ -3782,15 +3723,10 @@ function init() {
     initBatteryWatch();
     renderNotifs();
     renderQrCard();
+    renderFontRadioList();
     updateAlarmPreviewHint();
+    checkAllPermissionsStatus();
 
-    let elapsedMins = 1;
-    setInterval(() => {
-      elapsedMins++;
-      if ($("wellbeingMinsLbl")) $("wellbeingMinsLbl").textContent = `${elapsedMins}分`;
-    }, 60000);
-
-    // 4桁パスコードパッド生成
     const pad = $("lockPad");
     if (pad) {
       ["1","2","3","4","5","6","7","8","9","","0","⌫"].forEach((k) => {
@@ -3818,7 +3754,17 @@ function init() {
       });
     }
 
-    // Supabase初期化
+    // オンボーディング画面のパスワード表示・非表示切り替え
+    document.querySelectorAll("[data-pw-toggle]").forEach((btn) => {
+      btn.onclick = () => {
+        const inp = $(btn.dataset.pwToggle);
+        if (!inp) return;
+        const nextType = inp.type === "password" ? "text" : "password";
+        inp.type = nextType;
+        btn.textContent = nextType === "password" ? "👁️" : "🙈";
+      };
+    });
+
     if (typeof supabase !== "undefined") {
       sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
       sb.auth.onAuthStateChange((ev, session) => {
@@ -3840,7 +3786,6 @@ function init() {
       showAuth();
     }
 
-    // 認証タブ切替
     document.querySelectorAll("#authTabs button").forEach((btn) => {
       btn.onclick = () => {
         authMode = btn.dataset.mode;
@@ -3910,6 +3855,13 @@ function init() {
       $("mfaLogoutBtn").onclick = async () => { await sb?.auth.signOut(); showAuth(); };
     }
 
+    const sendResetMail = async (targetEmail) => {
+      if (!targetEmail || !targetEmail.includes("@")) return alert("メールアドレスを入力してください");
+      if (!sb) return alert("通信クライアント未初期化です");
+      const { error } = await sb.auth.resetPasswordForEmail(targetEmail, { redirectTo: OAUTH_REDIRECT });
+      alert(error ? "送信失敗：" + error.message : "パスワード再設定メールを送信しました");
+    };
+
     if ($("btnResetPw")) {
       $("btnResetPw").onclick = async () => {
         const em = ($("aEmail")?.value || "").trim();
@@ -3917,6 +3869,10 @@ function init() {
         const { error } = await sb.auth.resetPasswordForEmail(em, { redirectTo: OAUTH_REDIRECT });
         showAuthMsg(error ? error.message : "再設定メールを送信しました", error ? "err" : "ok");
       };
+    }
+
+    if ($("btnAccResetLink")) {
+      $("btnAccResetLink").onclick = () => sendResetMail(currentUserEmail);
     }
 
     const signInOAuth = async (provider) => {
@@ -3927,16 +3883,109 @@ function init() {
     };
     if ($("btnGoogle")) $("btnGoogle").onclick = () => signInOAuth("google");
     if ($("btnDiscord")) $("btnDiscord").onclick = () => signInOAuth("discord");
+    if ($("btnLinkGoogle")) $("btnLinkGoogle").onclick = () => signInOAuth("google");
+    if ($("btnLinkDiscord")) $("btnLinkDiscord").onclick = () => signInOAuth("discord");
 
-    // 下部ナビ・FAB
-    document.querySelectorAll("#bottomNav button").forEach((btn) => {
-      btn.onclick = () => go(btn.dataset.v);
-    });
-    if ($("fabCreate")) {
-      $("fabCreate").onclick = () => { go("home"); $("moodText")?.focus(); };
+    // メールアドレス変更
+    if ($("btnAccUpdateEmail")) {
+      $("btnAccUpdateEmail").onclick = async () => {
+        const nextMail = ($("accNewEmailIn")?.value || "").trim();
+        if (!nextMail.includes("@")) return alert("有効なメールアドレスを入力してください");
+        if (!sb) return;
+        const { error } = await sb.auth.updateUser({ email: nextMail });
+        if ($("accEmailMsg")) {
+          $("accEmailMsg").className = "msg " + (error ? "err" : "ok");
+          $("accEmailMsg").textContent = error ? "変更失敗：" + error.message : "確認メールを送信しました。メール内のリンクで確認を完了してください。";
+        }
+      };
     }
 
-    // 設定画面開閉・検索・直下展開パネル
+    // 現在のパスワード確認後に新しいパスワードへ更新
+    const updateAccountPasswordWithCurrent = async (curPass, newPass) => {
+      if (!curPass) return alert("現在のパスワードを入力してください");
+      if (!newPass || newPass.length < 6) return alert("新しいパスワードは6文字以上にしてください");
+      if (!sb || !currentUserEmail) return alert("ログイン状態を確認してください");
+
+      const { error: authErr } = await sb.auth.signInWithPassword({
+        email: currentUserEmail,
+        password: curPass
+      });
+      if (authErr) {
+        if ($("accPassMsg")) { $("accPassMsg").className = "msg err"; $("accPassMsg").textContent = "現在のパスワードが正しくありません"; }
+        return;
+      }
+
+      const { error } = await sb.auth.updateUser({ password: newPass });
+      if ($("accPassMsg")) {
+        $("accPassMsg").className = "msg " + (error ? "err" : "ok");
+        $("accPassMsg").textContent = error ? "更新失敗：" + error.message : "パスワードを更新しました";
+      }
+      if (!error) {
+        if ($("accCurPassIn")) $("accCurPassIn").value = "";
+        if ($("accNewPassIn")) $("accNewPassIn").value = "";
+        alert("パスワードを更新しました");
+      }
+    };
+
+    if ($("btnAccUpdatePass")) {
+      $("btnAccUpdatePass").onclick = () => {
+        updateAccountPasswordWithCurrent(($("accCurPassIn")?.value || "").trim(), ($("accNewPassIn")?.value || "").trim());
+      };
+    }
+
+    if ($("btnAdmPassChange")) {
+      $("btnAdmPassChange").onclick = async () => {
+        const np = ($("admNewPassIn")?.value || "").trim();
+        if (!np || np.length < 6) return alert("新しいパスワードは6文字以上にしてください");
+        if (!sb) return;
+        const { error } = await sb.auth.updateUser({ password: np });
+        if ($("admNewPassIn")) $("admNewPassIn").value = "";
+        alert(error ? "更新失敗：" + error.message : "パスワードを更新しました");
+      };
+    }
+
+    // パスワード入力後のアカウント削除
+    const runPasswordVerifiedDelete = async () => {
+      const pw = ($("delConfirmPassIn")?.value || "").trim();
+      const msgEl = $("delAccMsg");
+      if (!pw) {
+        if (msgEl) { msgEl.className = "msg err"; msgEl.textContent = "設定しているパスワードを入力してください"; }
+        return;
+      }
+      if (!currentUserEmail) {
+        if (msgEl) { msgEl.className = "msg err"; msgEl.textContent = "メールアドレスが確認できません"; }
+        return;
+      }
+      if (sb) {
+        const { error: reauthErr } = await sb.auth.signInWithPassword({ email: currentUserEmail, password: pw });
+        if (reauthErr) {
+          if (msgEl) { msgEl.className = "msg err"; msgEl.textContent = "パスワードが一致しません"; }
+          return;
+        }
+        try { await sb.rpc("delete_my_account"); } catch (_) {}
+        try { await sb.auth.signOut(); } catch (_) {}
+      }
+      localStorage.removeItem("novi_prof_cache");
+      showAuth();
+      alert("アカウントを削除しました");
+    };
+
+    if ($("btnExecDeleteAcc")) $("btnExecDeleteAcc").onclick = runPasswordVerifiedDelete;
+    if ($("btnAdmDeleteAcc")) {
+      $("btnAdmDeleteAcc").onclick = () => {
+        $("delConfirmPassIn")?.focus();
+      };
+    }
+
+    // ナビ・FAB（明示的ホーム遷移のみ許可）
+    document.querySelectorAll("#bottomNav button").forEach((btn) => {
+      btn.onclick = () => go(btn.dataset.v, true);
+    });
+    if ($("fabCreate")) {
+      $("fabCreate").onclick = () => { go("home", true); $("moodText")?.focus(); };
+    }
+
+    // 設定画面開閉・検索・直下展開
     const openSettings = () => {
       if (curView !== "settings") settingsReturnView = curView;
       go("settings");
@@ -3966,45 +4015,6 @@ function init() {
       };
     });
 
-    if ($("btnAccSaveInfo")) {
-      $("btnAccSaveInfo").onclick = async () => {
-        prof.username = ($("accEditName")?.value || "").trim() || "NOVIユーザー";
-        prof.novi_id = ($("accEditId")?.value || "").trim().toLowerCase().replace(/[^a-z0-9_]/g, "");
-        localStorage.setItem("novi_prof_cache", JSON.stringify(prof));
-        if (sb && me) {
-          try {
-            await sb.from("profiles").upsert({ user_id: me, username: prof.username, novi_id: prof.novi_id }, { onConflict: "user_id" });
-          } catch (_) {}
-        }
-        renderProfile();
-        renderQrCard();
-        if ($("accSaveMsg")) { $("accSaveMsg").className = "msg ok"; $("accSaveMsg").textContent = "アカウント情報を保存しました"; }
-      };
-    }
-
-    // クイック設定プリセット＆チェックボックス
-    document.querySelectorAll("#quickPresetChips button").forEach((btn) => {
-      btn.onclick = () => {
-        document.querySelectorAll("#quickPresetChips button").forEach((b) => b.classList.toggle("on", b === btn));
-        const mode = btn.dataset.qpreset;
-        if (mode === "standard") {
-          Object.assign(prefs, { online: true, readReceipt: true, dnd: false, largeFont: false, glass: true, particles: true, fps: 60, animSpeed: 1 });
-        } else if (mode === "privacy") {
-          Object.assign(prefs, { online: false, readReceipt: false });
-        } else if (mode === "creative") {
-          Object.assign(prefs, { glass: true, particles: true, fps: 120, animSpeed: 1.6 });
-        } else if (mode === "eco") {
-          Object.assign(prefs, { glass: false, particles: false, fps: 20, animSpeed: 0.4 });
-        }
-        applyVisualPrefs();
-      };
-    });
-
-    if ($("chkQuickDnd")) $("chkQuickDnd").onchange = (e) => { prefs.dnd = e.target.checked; applyVisualPrefs(); };
-    if ($("chkQuickLargeFont")) $("chkQuickLargeFont").onchange = (e) => { prefs.largeFont = e.target.checked; applyVisualPrefs(); };
-    if ($("chkQuickOnline")) $("chkQuickOnline").onchange = (e) => { prefs.online = e.target.checked; applyVisualPrefs(); };
-    if ($("chkQuickRead")) $("chkQuickRead").onchange = (e) => { prefs.readReceipt = e.target.checked; applyVisualPrefs(); };
-
     const bindSwitch = (id, key) => {
       const el = $(id);
       if (!el) return;
@@ -4013,13 +4023,76 @@ function init() {
         prefs[key] = !prefs[key];
         el.classList.toggle("on", prefs[key]);
         applyVisualPrefs();
+        if (key === "online") setAppActivePresence(document.visibilityState === "visible");
       };
     };
     bindSwitch("swOnline", "online");
+    bindSwitch("swAllowIdSearch", "allowIdSearch");
+    bindSwitch("swShowTyping", "showTyping");
     bindSwitch("swReadReceipt", "readReceipt");
     bindSwitch("swDnd", "dnd");
+    bindSwitch("swNotifMsg", "notifMsg");
+    bindSwitch("swNotifGroup", "notifGroup");
+    bindSwitch("swNotifFriend", "notifFriend");
+    bindSwitch("swNotifCall", "notifCall");
+    bindSwitch("swNotifPreview", "notifPreview");
+    bindSwitch("swNotifSound", "notifSound");
+    bindSwitch("swNotifVib", "notifVib");
     bindSwitch("swGlass", "glass");
     bindSwitch("swParticles", "particles");
+
+    if ($("selRingtone")) {
+      $("selRingtone").value = prefs.ringtone || "chime";
+      $("selRingtone").onchange = (e) => { prefs.ringtone = e.target.value; applyVisualPrefs(); };
+    }
+    if ($("btnReqOsNotif")) {
+      $("btnReqOsNotif").onclick = async () => {
+        if ("Notification" in window) {
+          await Notification.requestPermission();
+          checkAllPermissionsStatus();
+        }
+      };
+    }
+
+    if ($("btnPermCam")) {
+      $("btnPermCam").onclick = async () => {
+        try {
+          const s = await navigator.mediaDevices.getUserMedia({ video: true });
+          s.getTracks().forEach((t) => t.stop());
+          if ($("permCamSt")) $("permCamSt").textContent = "許可済み";
+        } catch (_) {
+          if ($("permCamSt")) $("permCamSt").textContent = "拒否または未対応";
+        }
+      };
+    }
+    if ($("btnPermMic")) {
+      $("btnPermMic").onclick = async () => {
+        try {
+          const s = await navigator.mediaDevices.getUserMedia({ audio: true });
+          s.getTracks().forEach((t) => t.stop());
+          if ($("permMicSt")) $("permMicSt").textContent = "許可済み";
+        } catch (_) {
+          if ($("permMicSt")) $("permMicSt").textContent = "拒否または未対応";
+        }
+      };
+    }
+    if ($("btnPermNotif")) {
+      $("btnPermNotif").onclick = async () => {
+        if ("Notification" in window) {
+          await Notification.requestPermission();
+          checkAllPermissionsStatus();
+        }
+      };
+    }
+    if ($("btnPermLoc")) {
+      $("btnPermLoc").onclick = () => {
+        if (!navigator.geolocation) return;
+        navigator.geolocation.getCurrentPosition(
+          () => { if ($("permLocSt")) $("permLocSt").textContent = "許可済み"; },
+          () => { if ($("permLocSt")) $("permLocSt").textContent = "拒否または未対応"; }
+        );
+      };
+    }
 
     if ($("selLang")) {
       $("selLang").value = prefs.lang || "ja";
@@ -4029,70 +4102,44 @@ function init() {
       $("selBatChar").value = prefs.batChar || "luna";
       $("selBatChar").onchange = (e) => { prefs.batChar = e.target.value; applyVisualPrefs(); };
     }
-    if ($("rngBlur")) {
-      $("rngBlur").value = prefs.blur ?? 18;
-      $("rngBlur").oninput = (e) => { prefs.blur = Number(e.target.value); applyVisualPrefs(); };
-    }
-    if ($("rngAlpha")) {
-      $("rngAlpha").value = prefs.alpha ?? 72;
-      $("rngAlpha").oninput = (e) => { prefs.alpha = Number(e.target.value); applyVisualPrefs(); };
-    }
-    if ($("rngSat")) {
-      $("rngSat").value = prefs.sat ?? 145;
-      $("rngSat").oninput = (e) => { prefs.sat = Number(e.target.value); applyVisualPrefs(); };
-    }
+
     if ($("rngFps")) {
-      $("rngFps").value = prefs.fps ?? 60;
-      $("rngFps").oninput = (e) => { prefs.fps = Number(e.target.value); applyVisualPrefs(); };
+      $("rngFps").value = String(prefs.fps ?? 60);
+      $("rngFps").oninput = (e) => {
+        prefs.fps = Math.min(240, Math.max(10, Number(e.target.value) || 60));
+        applyVisualPrefs();
+      };
+    }
+    if ($("btnAutoDetectFps")) {
+      $("btnAutoDetectFps").onclick = () => {
+        prefs.fps = detectDeviceRecommendedFps();
+        applyVisualPrefs();
+        alert(`このデバイスに合わせて ${prefs.fps} FPS に設定しました`);
+      };
     }
     if ($("rngAnimSpeed")) {
-      $("rngAnimSpeed").value = prefs.animSpeed ?? 1;
+      $("rngAnimSpeed").value = String(prefs.animSpeed ?? 1);
       $("rngAnimSpeed").oninput = (e) => { prefs.animSpeed = Number(e.target.value); applyVisualPrefs(); };
     }
 
+    if ($("rngBlur")) {
+      $("rngBlur").value = String(prefs.blur ?? 22);
+      $("rngBlur").oninput = (e) => { prefs.blur = Number(e.target.value); applyVisualPrefs(); };
+    }
+    if ($("rngAlpha")) {
+      $("rngAlpha").value = String(prefs.alpha ?? 68);
+      $("rngAlpha").oninput = (e) => { prefs.alpha = Number(e.target.value); applyVisualPrefs(); };
+    }
+    if ($("rngSat")) {
+      $("rngSat").value = String(prefs.sat ?? 165);
+      $("rngSat").oninput = (e) => { prefs.sat = Number(e.target.value); applyVisualPrefs(); };
+    }
     document.querySelectorAll("#glassTintChips button").forEach((btn) => {
       btn.onclick = () => {
         document.querySelectorAll("#glassTintChips button").forEach((b) => b.classList.toggle("on", b === btn));
         prefs.glassTint = btn.dataset.tint;
         applyVisualPrefs();
       };
-    });
-
-    // 24種背景テーマチップ
-    const wpBox = $("wpChips");
-    if (wpBox) {
-      WALLPAPERS.forEach((w) => {
-        const b = mk("button", "chip sm2" + (prefs.wp === w ? " on" : ""), w);
-        b.type = "button";
-        b.onclick = () => {
-          prefs.wp = w;
-          wpBox.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
-          applyVisualPrefs();
-        };
-        wpBox.appendChild(b);
-      });
-    }
-
-    // 18種テーマプリセット＆カスタムカラー
-    const tpBox = $("themePresetChips");
-    if (tpBox) {
-      THEME_PRESETS.forEach((p, idx) => {
-        const b = mk("button", "chip sm2" + (idx === 0 ? " on" : ""), p.name);
-        b.type = "button";
-        b.onclick = () => {
-          tpBox.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
-          Object.assign(prefs, { accent: p.accent, bg: p.bg, card: p.card, glow: p.glow });
-          applyVisualPrefs();
-        };
-        tpBox.appendChild(b);
-      });
-    }
-    ["Accent", "Bg", "Card", "Glow"].forEach((k) => {
-      const inp = $("col" + k);
-      if (inp) {
-        inp.value = prefs[k.toLowerCase()] || inp.value;
-        inp.oninput = (e) => { prefs[k.toLowerCase()] = e.target.value; applyVisualPrefs(); };
-      }
     });
 
     if ($("btnSavePasscode")) {
@@ -4124,23 +4171,25 @@ function init() {
       };
     }
 
-    if ($("btnLogout")) {
-      $("btnLogout").onclick = async () => {
-        localStorage.removeItem("novi_adding_acc");
-        await sb?.auth.signOut();
-        showAuth();
-      };
-    }
+    const doLogout = async () => {
+      setAppActivePresence(false);
+      localStorage.removeItem("novi_adding_acc");
+      await sb?.auth.signOut();
+      showAuth();
+    };
+    if ($("btnBottomLogout")) $("btnBottomLogout").onclick = doLogout;
 
-    if ($("btnDeleteAcc")) {
-      $("btnDeleteAcc").onclick = async () => {
-        if (!confirm("本当にアカウント情報を削除しますか？（元に戻せません）")) return;
-        if (sb && me) {
-          try { await sb.rpc("delete_my_account"); } catch (_) {}
-          try { await sb.auth.signOut(); } catch (_) {}
-        }
-        localStorage.removeItem("novi_prof_cache");
-        showAuth();
+    if ($("btnCheckUpdateApply")) {
+      $("btnCheckUpdateApply").onclick = async () => {
+        if ($("appUpdateStatusLbl")) $("appUpdateStatusLbl").textContent = "最新バージョンを確認・適用中...";
+        try {
+          if ("caches" in window) {
+            const keys = await caches.keys();
+            await Promise.all(keys.map((k) => caches.delete(k)));
+          }
+        } catch (_) {}
+        applyVisualPrefs();
+        if ($("appUpdateStatusLbl")) $("appUpdateStatusLbl").textContent = `${APP_VERSION} に適用済みです`;
       };
     }
 
@@ -4166,11 +4215,12 @@ function init() {
         if (!txt) return;
         pushNotif("📢 運営からのお知らせ：" + txt);
         if ($("admNoticeIn")) $("admNoticeIn").value = "";
+        renderAdminPanel();
         alert("お知らせを配信しました");
       };
     }
 
-    // プロフィール編集
+    // プロフィール編集＆画像トリミング・ドラッグズーム
     if ($("btnOpenProfEdit")) {
       $("btnOpenProfEdit").onclick = () => { $("pt-show")?.classList.add("hidden"); $("pt-edit")?.classList.remove("hidden"); };
     }
@@ -4181,22 +4231,59 @@ function init() {
     if ($("fAvatar")) {
       $("fAvatar").onchange = (e) => {
         const file = e.target.files?.[0];
-        if (!file) return;
-        const r = new FileReader();
-        r.onload = (ev) => { prof.avatar_url = ev.target.result; renderProfile(); };
-        r.readAsDataURL(file);
+        e.target.value = "";
+        if (file) openProfCropEditor("avatar", file);
       };
     }
     if ($("btnPickCover")) $("btnPickCover").onclick = () => $("fCover")?.click();
     if ($("fCover")) {
       $("fCover").onchange = (e) => {
         const file = e.target.files?.[0];
-        if (!file) return;
-        const r = new FileReader();
-        r.onload = (ev) => { prof.cover_url = ev.target.result; renderProfile(); };
-        r.readAsDataURL(file);
+        e.target.value = "";
+        if (file) openProfCropEditor("cover", file);
       };
     }
+
+    const cropStage = $("profCropStage");
+    if (cropStage) {
+      cropStage.addEventListener("pointerdown", (e) => {
+        cropEditor.dragging = true;
+        cropEditor.startX = e.clientX - cropEditor.offsetX;
+        cropEditor.startY = e.clientY - cropEditor.offsetY;
+        cropStage.setPointerCapture(e.pointerId);
+      });
+      cropStage.addEventListener("pointermove", (e) => {
+        if (!cropEditor.dragging) return;
+        cropEditor.offsetX = e.clientX - cropEditor.startX;
+        cropEditor.offsetY = e.clientY - cropEditor.startY;
+        drawProfCropCanvas();
+      });
+      cropStage.addEventListener("pointerup", () => { cropEditor.dragging = false; });
+      cropStage.addEventListener("pointercancel", () => { cropEditor.dragging = false; });
+    }
+    if ($("profCropZoom")) {
+      $("profCropZoom").oninput = (e) => {
+        cropEditor.zoom = Number(e.target.value);
+        if ($("profCropZoomLbl")) $("profCropZoomLbl").textContent = Math.round(cropEditor.zoom * 100) + "%";
+        drawProfCropCanvas();
+      };
+    }
+    if ($("btnProfCropCancel")) {
+      $("btnProfCropCancel").onclick = () => $("profCropModal")?.classList.add("hidden");
+    }
+    if ($("btnProfCropApply")) {
+      $("btnProfCropApply").onclick = () => {
+        const canvas = $("profCropCanvas");
+        if (!canvas) return;
+        const dataUrl = canvas.toDataURL("image/webp", 0.9);
+        if (cropEditor.target === "avatar") prof.avatar_url = dataUrl;
+        else prof.cover_url = dataUrl;
+        localStorage.setItem("novi_prof_cache", JSON.stringify(prof));
+        renderProfile();
+        $("profCropModal")?.classList.add("hidden");
+      };
+    }
+
     document.querySelectorAll("#auraChips button").forEach((btn) => {
       btn.onclick = () => { prof.aura = btn.dataset.aura; renderProfile(); };
     });
@@ -4221,7 +4308,7 @@ function init() {
       };
     }
 
-    // 今してるよステータス
+    // オンライン／オフライン＆今してるよステータス
     const presetBox = $("nowPresetChips");
     if (presetBox) {
       NOW_PRESETS.forEach((p) => {
@@ -4231,14 +4318,25 @@ function init() {
         presetBox.appendChild(b);
       });
     }
-    if ($("btnOpenNowStatus")) {
-      $("btnOpenNowStatus").onclick = () => {
-        if ($("nowCustomText")) $("nowCustomText").value = nowState.text || "";
-        $("swShareBatt")?.classList.toggle("on", !!nowState.shareBatt);
-        $("swShareLoc")?.classList.toggle("on", !!nowState.shareLoc);
-        $("nowStatusModal")?.classList.remove("hidden");
+
+    document.querySelectorAll("#onlineModeChips button").forEach((btn) => {
+      btn.onclick = () => {
+        prefs.online = btn.dataset.onmode === "online";
+        applyVisualPrefs();
+        setAppActivePresence(document.visibilityState === "visible");
       };
-    }
+    });
+
+    const openStatusModal = () => {
+      if ($("nowCustomText")) $("nowCustomText").value = nowState.text || "";
+      $("swShareBatt")?.classList.toggle("on", !!nowState.shareBatt);
+      $("swShareLoc")?.classList.toggle("on", !!nowState.shareLoc);
+      renderOnlinePresenceUI();
+      $("nowStatusModal")?.classList.remove("hidden");
+    };
+    if ($("btnOpenNowStatus")) $("btnOpenNowStatus").onclick = openStatusModal;
+    if ($("pStatusBtn")) $("pStatusBtn").onclick = openStatusModal;
+
     $("swShareBatt")?.addEventListener("click", () => $("swShareBatt")?.classList.toggle("on"));
     $("swShareLoc")?.addEventListener("click", () => $("swShareLoc")?.classList.toggle("on"));
     $("btnCloseNowStatus")?.addEventListener("click", () => $("nowStatusModal")?.classList.add("hidden"));
@@ -4423,6 +4521,7 @@ function init() {
         document.querySelectorAll("#memoMainTabs button").forEach((x) => x.classList.toggle("on", x === b));
         ["memo", "shared", "cal"].forEach((k) => $("mm-" + k)?.classList.toggle("hidden", k !== b.dataset.mm));
         if (b.dataset.mm === "shared") { renderSharedMemoFriends(); renderSharedMemos(); }
+        if (b.dataset.mm === "cal") renderCalendar();
       };
     });
 
@@ -4490,8 +4589,14 @@ function init() {
         document.querySelectorAll("#calLabelChips button").forEach((b) => b.classList.toggle("on", b === btn));
         calSelColor = btn.dataset.calcol;
         calSelLabelName = btn.dataset.callbl;
+        if ($("calCustomColIn")) $("calCustomColIn").value = calSelColor;
+        if ($("calLabelNameIn")) $("calLabelNameIn").value = calSelLabelName;
       };
     });
+
+    if ($("calCustomColIn")) {
+      $("calCustomColIn").oninput = (e) => { calSelColor = e.target.value; };
+    }
 
     if ($("calPrevBtn")) $("calPrevBtn").onclick = () => { calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendar(); };
     if ($("calNextBtn")) $("calNextBtn").onclick = () => { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar(); };
@@ -4499,33 +4604,41 @@ function init() {
       $("btnAddCalEv").onclick = () => {
         const title = ($("calEvTitle")?.value || "").trim();
         const time = $("calEvTime")?.value || "";
+        const labelName = ($("calLabelNameIn")?.value || "").trim() || calSelLabelName || "予定";
+        const color = $("calCustomColIn")?.value || calSelColor || "#1F4D3A";
         if (!title) return;
         const evs = JSON.parse(localStorage.getItem("novi_cal_events") || "[]");
-        evs.push({ date: calSelDate, title, time, color: calSelColor, labelName: calSelLabelName });
+        evs.push({ date: calSelDate, title, time, color, labelName });
         localStorage.setItem("novi_cal_events", JSON.stringify(evs));
         if ($("calEvTitle")) $("calEvTitle").value = "";
         renderCalendar();
       };
     }
 
-    // 友だちタブ・ID検索・QR更新・振って追加・グループ作成
+    // 友だちタブ・フレンド追加・QR更新・振って追加・グループ作成
     document.querySelectorAll("#fTabs button").forEach((btn) => {
       btn.onclick = () => {
         document.querySelectorAll("#fTabs button").forEach((b) => b.classList.toggle("on", b === btn));
         ["msgs", "friends", "add"].forEach((k) => $("ft-" + k)?.classList.toggle("hidden", k !== btn.dataset.ft));
+        if (btn.dataset.ft === "add") renderFriendManageLists();
       };
     });
 
     if ($("btnRefreshMyQr")) {
-      $("btnRefreshMyQr").onclick = () => {
-        renderQrCard(true);
-      };
+      $("btnRefreshMyQr").onclick = () => renderQrCard(true);
     }
 
     if ($("btnSearchUser")) {
       $("btnSearchUser").onclick = () => {
         const q = ($("searchIdIn")?.value || "").trim();
         if (!q) return;
+        if (!prefs.allowIdSearch) {
+          if ($("searchUserRes")) {
+            $("searchUserRes").className = "msg err";
+            $("searchUserRes").textContent = "ID検索がオフになっています（設定＞データ＆プライバシーから変更できます）";
+          }
+          return;
+        }
         addFriendRoomById(q);
       };
     }
@@ -4611,13 +4724,7 @@ function init() {
         const id = grpEditId || ("grp_" + Date.now().toString(36));
         store[id] = {
           ...(store[id] || { messages: [] }),
-          id,
-          name,
-          mono,
-          badge: grpSelBadge,
-          photo: grpPhotoData,
-          members,
-          isGroup: true
+          id, name, mono, badge: grpSelBadge, photo: grpPhotoData, members, isGroup: true
         };
         saveChatStore(store);
         $("groupModal")?.classList.add("hidden");
@@ -4635,19 +4742,35 @@ function init() {
       };
     }
 
-    // チャット送信・リプライ・長押し・写真拡大・動画・音声録音
-    if ($("chBack")) $("chBack").onclick = () => go("friends");
+    // チャット送信・入力中表示・リプライ・長押し・写真拡大ピンチズーム・動画・音声録音
+    if ($("chBack")) $("chBack").onclick = () => stepBackOnceGuarded();
+    let typingResetTimer = null;
+    if ($("chInput")) {
+      $("chInput").oninput = () => {
+        if (!prefs.showTyping || !$("chSub")) return;
+        const hasTxt = ($("chInput").value || "").trim().length > 0;
+        if (hasTxt) {
+          $("chSub").textContent = "入力中･･･";
+          clearTimeout(typingResetTimer);
+          typingResetTimer = setTimeout(() => {
+            if ($("chSub")) $("chSub").textContent = isEffectivelyOnline() ? "● オンライン" : "○ オフライン";
+          }, 1600);
+        } else {
+          $("chSub").textContent = isEffectivelyOnline() ? "● オンライン" : "○ オフライン";
+        }
+      };
+      $("chInput").onkeydown = (e) => {
+        if (e.key === "Enter") $("chSend")?.click();
+      };
+    }
+
     if ($("chSend")) {
       $("chSend").onclick = () => {
         const txt = ($("chInput")?.value || "").trim();
         if (!txt) return;
         appendChatMessage(txt, true);
         if ($("chInput")) $("chInput").value = "";
-      };
-    }
-    if ($("chInput")) {
-      $("chInput").onkeydown = (e) => {
-        if (e.key === "Enter") $("chSend")?.click();
+        if ($("chSub")) $("chSub").textContent = isEffectivelyOnline() ? "● オンライン" : "○ オフライン";
       };
     }
 
@@ -4682,10 +4805,35 @@ function init() {
       };
     }
 
+    // メディア全画面表示＆ピンチズーム操作
     if ($("photoViewerClose")) $("photoViewerClose").onclick = () => $("photoViewerModal")?.classList.add("hidden");
-    $("photoViewerModal")?.addEventListener("click", (e) => {
-      if (e.target === $("photoViewerModal")) $("photoViewerModal")?.classList.add("hidden");
-    });
+    const pvModal = $("photoViewerModal");
+    if (pvModal) {
+      pvModal.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 2) {
+          pvPinchStartDist = getTouchDistance(e.touches[0], e.touches[1]);
+          pvPinchStartScale = pvScale;
+        } else if (e.touches.length === 1) {
+          const now = Date.now();
+          if (now - pvLastTapAt < 300) {
+            applyMediaZoom(pvScale > 1.05 ? 1 : 2);
+          }
+          pvLastTapAt = now;
+        }
+      }, { passive: true });
+
+      pvModal.addEventListener("touchmove", (e) => {
+        if (e.touches.length === 2 && pvPinchStartDist > 0) {
+          e.preventDefault();
+          const dist = getTouchDistance(e.touches[0], e.touches[1]);
+          applyMediaZoom(pvPinchStartScale * (dist / pvPinchStartDist));
+        }
+      }, { passive: false });
+
+      pvModal.addEventListener("touchend", (e) => {
+        if (e.touches.length < 2) pvPinchStartDist = 0;
+      });
+    }
 
     if ($("chImgBtn")) $("chImgBtn").onclick = () => $("chImgFile")?.click();
     if ($("chImgFile")) {
@@ -4751,7 +4899,6 @@ function init() {
       };
     }
 
-    // チェキモーダルイベント
     document.querySelectorAll("#chekiFrameChips button").forEach((btn) => {
       btn.onclick = () => {
         chekiState.frame = btn.dataset.frame;
@@ -4792,7 +4939,6 @@ function init() {
       };
     }
 
-    // 通話・画面共有ボタン
     if ($("chCallAudio")) $("chCallAudio").onclick = () => startCall(false);
     if ($("chCallVideo")) $("chCallVideo").onclick = () => startCall(true);
     if ($("chShareScreen")) {
