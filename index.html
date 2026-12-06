@@ -1377,8 +1377,8 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center">
           <div>
-            <div style="font-weight:700;font-size:13.5px">現在のバージョン：<span id="appVersionLbl">v3.3.0</span></div>
-            <div class="note" id="appUpdateStatusLbl">v3.3.0</div>
+            <div style="font-weight:700;font-size:13.5px">現在のバージョン：<span id="appVersionLbl">v3.3.1</span></div>
+            <div class="note" id="appUpdateStatusLbl">v3.3.1</div>
           </div>
           <button id="btnCheckUpdateApply" class="refresh" type="button">更新確認・適用</button>
         </div>
@@ -3957,7 +3957,7 @@ var qrcode = function() {
 
 </script>
 <script>
-const DEFAULT_APP_VERSION = "v3.3.0";
+const DEFAULT_APP_VERSION = "v3.3.1";
 let APP_VERSION = DEFAULT_APP_VERSION;
 const SUPABASE_URL = "https://wnfcdvcxmcknngszqgby.supabase.co";
 const SUPABASE_KEY = "sb_publishable_lwUdAZRr69ZFUQxPVPVGgA_l9Z9eSLL";
@@ -4849,6 +4849,51 @@ function initBgCanvas() {
 let profileSyncChannel = null;
 let friendReqChannel = null;
 let messageSyncChannel = null;
+const outboundSignalChannels = new Map();
+
+async function ensureRealtimeAuth() {
+  if (!sb?.auth || !sb?.realtime?.setAuth) return;
+  try {
+    const { data } = await sb.auth.getSession();
+    if (data?.session?.access_token) sb.realtime.setAuth(data.session.access_token);
+  } catch (_) {}
+}
+
+function privateBroadcastChannel(topic) {
+  return sb.channel(topic, {
+    config: { private: true, broadcast: { self: false } }
+  });
+}
+
+async function sendUserSignal(topic, event, payload) {
+  if (!sb || !topic) return false;
+  await ensureRealtimeAuth();
+  let ch = outboundSignalChannels.get(topic);
+  if (!ch) {
+    ch = privateBroadcastChannel(topic);
+    outboundSignalChannels.set(topic, ch);
+    const ok = await new Promise((resolve) => {
+      const timer = setTimeout(() => resolve(false), 5000);
+      ch.subscribe((status) => {
+        if (status === "SUBSCRIBED") { clearTimeout(timer); resolve(true); }
+        if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
+          clearTimeout(timer); resolve(false);
+        }
+      });
+    });
+    if (!ok) {
+      outboundSignalChannels.delete(topic);
+      try { sb.removeChannel(ch); } catch (_) {}
+      return false;
+    }
+  }
+  try {
+    const res = await ch.send({ type: "broadcast", event, payload });
+    return res === "ok";
+  } catch (_) {
+    return false;
+  }
+}
 let profileCacheBuster = Date.now();
 
 function withCacheBust(url) {
@@ -5033,6 +5078,7 @@ function handleIncomingFriendRejectPayload(payload) {
 
 function initGlobalRealtimeProfileSync() {
   if (!sb || !me) return;
+  ensureRealtimeAuth();
 
   if (profileSyncChannel) sb.removeChannel(profileSyncChannel);
   profileSyncChannel = sb.channel("novi-global-profile-sync")
@@ -5056,7 +5102,7 @@ function initGlobalRealtimeProfileSync() {
     .subscribe();
 
   if (friendReqChannel) sb.removeChannel(friendReqChannel);
-  friendReqChannel = sb.channel("novi-friend-requests", { config: { broadcast: { self: false } } })
+  friendReqChannel = privateBroadcastChannel(`novi-friend:${me}`)
     .on("broadcast", { event: "friend_req" }, ({ payload }) => {
       handleIncomingFriendRequestPayload(payload);
     })
@@ -5256,6 +5302,8 @@ function cleanupRealtimeChannels() {
   messageSyncChannel = null;
   callChannel = null;
   shakeChan = null;
+  outboundSignalChannels.forEach((ch) => { try { sb.removeChannel(ch); } catch (_) {} });
+  outboundSignalChannels.clear();
   shakeOn = false;
 }
 function resetAccountStateForUser(user) {
@@ -6419,10 +6467,7 @@ function renderFriendManageLists() {
               .eq("from_user", rq.fromUid).eq("to_user", me);
           } catch (_) {}
         }
-        friendReqChannel?.send({
-          type: "broadcast",
-          event: "friend_accept",
-          payload: {
+        sendUserSignal(`novi-friend:${rq.fromUid}`, "friend_accept", {
             targetUid: rq.fromUid,
             fromUid: me || "",
             fromNoviId: prof.novi_id || "",
@@ -6430,7 +6475,6 @@ function renderFriendManageLists() {
             fromAvatar: prof.avatar_url || "",
             online_status: isEffectivelyOnline(),
             last_active: new Date().toISOString()
-          }
         });
         syncAllProfilesFromServer();
         renderFriendList();
@@ -6451,11 +6495,7 @@ function renderFriendManageLists() {
               .eq("from_user", rq.fromUid).eq("to_user", me);
           } catch (_) {}
         }
-        friendReqChannel?.send({
-          type: "broadcast",
-          event: "friend_reject",
-          payload: { targetUid: rq.fromUid, fromUid: me || "" }
-        });
+        sendUserSignal(`novi-friend:${rq.fromUid}`, "friend_reject", { targetUid: rq.fromUid, fromUid: me || "" });
         renderFriendManageLists();
       };
       actions.append(okBtn, ngBtn);
@@ -6998,8 +7038,8 @@ function cleanupCallMedia() {
 }
 
 function sendCallSignal(payload) {
-  if (!callChannel || !payload?.to) return;
-  callChannel.send({ type: "broadcast", event: "signal", payload: { ...payload, from: me } });
+  if (!payload?.to) return;
+  sendUserSignal(`novi-call:${payload.to}`, "signal", { ...payload, from: me });
 }
 
 function startCallTimer() {
@@ -7059,8 +7099,9 @@ function appendCallLogIfCurrentChat(text, mine = true) {
 
 function initCallSignaling() {
   if (!sb || !me) return;
+  ensureRealtimeAuth();
   if (callChannel) sb.removeChannel(callChannel);
-  callChannel = sb.channel("novi-calls", { config: { broadcast: { self: false } } });
+  callChannel = privateBroadcastChannel(`novi-call:${me}`);
   callChannel
     .on("broadcast", { event: "signal" }, async ({ payload }) => {
       if (!payload || payload.to !== me || !payload.from || payload.from === me) return;
@@ -7341,17 +7382,13 @@ async function sendFriendRequestToId(rawId) {
   });
   saveFriendState(st);
 
-  friendReqChannel?.send({
-    type: "broadcast",
-    event: "friend_req",
-    payload: {
+  sendUserSignal(`novi-friend:${targetUid}`, "friend_req", {
       targetNoviId: q,
       targetUid,
       fromUid: me,
       fromNoviId: prof.novi_id || "",
       fromName: prof.username || "NOVIユーザー",
       fromAvatar: prof.avatar_url || ""
-    }
   });
 
   setResult(true, `@${q} にフレンド申請を送りました。相手が承認するとトークに追加されます`);
@@ -7369,7 +7406,7 @@ function toggleShake() {
     return;
   }
   if (sb) {
-    shakeChan = sb.channel("novi-shake", { config: { broadcast: { self: false } } });
+    shakeChan = privateBroadcastChannel("novi-shake");
     shakeChan.on("broadcast", { event: "ping" }, ({ payload }) => {
       if (!payload || !payload.uid || payload.uid === me || !/^[a-z0-9_]{3,20}$/.test(String(payload.noviId || ""))) return;
       if ($("shakePeers")) {
@@ -7552,6 +7589,7 @@ function init() {
     if (typeof supabase !== "undefined") {
       sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
       sb.auth.onAuthStateChange((ev, session) => {
+        if (session?.access_token && sb.realtime?.setAuth) sb.realtime.setAuth(session.access_token);
         if (ev === "TOKEN_REFRESHED") return;
         if (session && session.user) {
           showApp(session.user);
