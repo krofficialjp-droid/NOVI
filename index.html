@@ -1377,8 +1377,8 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center">
           <div>
-            <div style="font-weight:700;font-size:13.5px">現在のバージョン：<span id="appVersionLbl">v3.3.8</span></div>
-            <div class="note" id="appUpdateStatusLbl">v3.3.8</div>
+            <div style="font-weight:700;font-size:13.5px">現在のバージョン：<span id="appVersionLbl">v3.4.0</span></div>
+            <div class="note" id="appUpdateStatusLbl">v3.4.0</div>
           </div>
           <button id="btnCheckUpdateApply" class="refresh" type="button">更新確認・適用</button>
         </div>
@@ -1395,20 +1395,48 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
       </div>
 
       <div id="dsAdminBlock" class="hidden">
-        <div class="ds-sec-title">端末内アカウント確認（管理者専用）</div>
+        <div class="ds-sec-title">NOVI ADMIN CENTER</div>
         <div class="ds-group" style="padding:14px">
-          <div style="font-weight:800;font-size:14px;margin-bottom:8px">👑 この端末で使ったアカウント</div>
-          <div class="note" style="margin-bottom:8px">全ユーザー一覧やログイン履歴ではありません。</div>
-          <input id="admNoticeIn" class="in" placeholder="全体お知らせは準備中です" disabled>
-          <button id="btnAdmSendNotice" class="primary" type="button" disabled>お知らせ配信（準備中）</button>
-          <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08)">
+          <div style="font-weight:800;font-size:15px;margin-bottom:4px">🛡️ NOVI ADMIN CENTER</div>
+          <div id="admRoleTxt" class="note" style="margin-bottom:8px">権限を確認中...</div>
+          <div id="admCenterMsg" class="msg"></div>
+
+          <div style="font-weight:700;font-size:13px;margin:12px 0 6px">センター一覧</div>
+          <div id="admCentersGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:6px"></div>
+
+          <div style="font-weight:700;font-size:13px;margin:16px 0 6px">📊 ADMIN DASHBOARD</div>
+          <div id="admDashboardBox" style="display:grid;grid-template-columns:1fr 1fr;gap:6px"></div>
+
+          <div style="font-weight:700;font-size:13px;margin:16px 0 6px">👥 USER MANAGEMENT / ADMIN MANAGEMENT</div>
+          <div style="display:flex;gap:6px">
+            <input id="admUserSearch" class="in" placeholder="ID・名前・メールで検索" style="flex:1">
+            <button id="admUserSearchBtn" class="refresh" type="button">検索</button>
+          </div>
+          <div id="admUsersBox" style="margin-top:8px"></div>
+
+          <div style="font-weight:700;font-size:13px;margin:16px 0 6px">🚨 REPORT CENTER</div>
+          <div id="admReportsBox"></div>
+
+          <div style="font-weight:700;font-size:13px;margin:16px 0 6px">📢 NOTIFICATION CENTER（全体お知らせ）</div>
+          <input id="admAnnTitleIn" class="in" placeholder="お知らせのタイトル">
+          <textarea id="admAnnBodyIn" style="margin-top:6px" placeholder="お知らせ本文"></textarea>
+          <button id="btnAdmAnnCreate" class="primary" type="button">お知らせを配信</button>
+
+          <div style="font-weight:700;font-size:13px;margin:16px 0 6px">🛠️ MAINTENANCE CENTER</div>
+          <div id="admMaintStatus" class="note" style="margin-bottom:6px">状態：未確認</div>
+          <input id="admMaintMsgIn" class="in" placeholder="メンテナンス中の表示メッセージ">
+          <div style="display:flex;gap:6px;margin-top:6px">
+            <button id="btnAdmMaintOn" class="danger-btn" type="button" style="flex:1">メンテナンス開始</button>
+            <button id="btnAdmMaintOff" class="refresh" type="button" style="flex:1">メンテナンス終了</button>
+          </div>
+
+          <div style="font-weight:700;font-size:13px;margin:16px 0 6px">📜 ADMIN AUDIT LOG</div>
+          <div id="admAuditBox"></div>
+
+          <div style="margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08)">
             <div style="font-weight:700;font-size:13px;margin-bottom:6px">🔑 管理者パスワード変更</div>
             <input id="admNewPassIn" type="password" class="in" placeholder="新しいパスワード（8文字以上・英字と数字）">
             <button id="btnAdmPassChange" class="refresh" type="button" style="margin-top:8px">パスワードを更新</button>
-          </div>
-          <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08)">
-            <div style="font-weight:700;font-size:13px;margin-bottom:6px">📜 この端末のアカウントと通知履歴</div>
-            <div id="admUsersBox"></div>
           </div>
           <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08)">
             <button id="btnAdmDeleteAcc" class="danger-btn" type="button">⚠️ 管理者アカウント削除</button>
@@ -3957,7 +3985,7 @@ var qrcode = function() {
 
 </script>
 <script>
-const DEFAULT_APP_VERSION = "v3.3.8";
+const DEFAULT_APP_VERSION = "v3.4.0";
 let APP_VERSION = DEFAULT_APP_VERSION;
 const SUPABASE_URL = "https://wnfcdvcxmcknngszqgby.supabase.co";
 const SUPABASE_KEY = "sb_publishable_lwUdAZRr69ZFUQxPVPVGgA_l9Z9eSLL";
@@ -4649,15 +4677,14 @@ function renderViewOnly(view) {
   if (view === "tools") { renderCapsules(); updateAlarmPreviewHint(); }
   if (view === "alerts") renderNotifs();
   if (view === "settings") {
-    const isAdm = String(currentUserEmail || "").trim().toLowerCase() === ADMIN_EMAIL.toLowerCase();
-    $("dsAdminBlock")?.classList.toggle("hidden", !isAdm);
+    $("dsAdminBlock")?.classList.add("hidden");
     syncAllSwitches();
     renderSoundCustomizationUI();
     renderFontRadioList();
     renderMultiAccList();
     checkAllPermissionsStatus();
     refreshTotpStatusUI();
-    if (isAdm) renderAdminPanel();
+    loadAdminCenter();
   }
 }
 
@@ -5820,6 +5847,8 @@ async function showApp(user) {
     if ($("secCurEmail")) $("secCurEmail").textContent = currentUserEmail || "未設定";
 
     const profileExists = await loadProfileFromDB();
+    if (profileExists === "suspended") return;
+    if (!(await checkMaintenanceAndAnnouncements())) return;
     if (!profileExists && sb) {
       const { error } = await sb.from("profiles").upsert({
         user_id: me,
@@ -5863,6 +5892,13 @@ async function loadProfileFromDB() {
     const { data, error } = await sb.from("profiles").select("*").eq("user_id", me).maybeSingle();
     if (error) return false;
     if (data) {
+      if (data.is_suspended) {
+        const reason = data.suspended_reason ? `（理由：${data.suspended_reason}）` : "";
+        showAuth();
+        showAuthMsg(`このアカウントは停止されています${reason}`);
+        try { await sb.auth.signOut(); } catch (_) {}
+        return "suspended";
+      }
       prof.username = data.username || prof.username;
       prof.novi_id = data.novi_id || prof.novi_id;
       prof.bio = data.bio || prof.bio;
@@ -7839,23 +7875,265 @@ function toggleShake() {
   }
 }
 
-function renderAdminPanel() {
-  if (String(currentUserEmail || "").trim().toLowerCase() !== ADMIN_EMAIL.toLowerCase()) return;
+let myAdminRole = null;
+
+async function checkMaintenanceAndAnnouncements() {
+  if (!sb || !me) return true;
+  try {
+    const [{ data: setting }, { data: anns }, { data: role }] = await Promise.all([
+      sb.from("app_settings").select("value").eq("key", "maintenance").maybeSingle(),
+      sb.from("announcements").select("id, title, body, created_at")
+        .eq("active", true).order("created_at", { ascending: false }).limit(1),
+      sb.rpc("my_admin_role")
+    ]);
+    myAdminRole = role || null;
+    const maint = setting?.value || {};
+    if (maint.enabled && !myAdminRole) {
+      showAuth();
+      showAuthMsg(maint.message || "現在メンテナンス中です。しばらくお待ちください。");
+      try { await sb.auth.signOut(); } catch (_) {}
+      return false;
+    }
+    const ann = Array.isArray(anns) ? anns[0] : null;
+    if (ann?.id && lsGet("novi_seen_announcement") !== ann.id) {
+      lsSet("novi_seen_announcement", ann.id);
+      triggerInAppNotification("system", `📢 ${ann.title}${ann.body ? "：" + ann.body : ""}`);
+    }
+  } catch (_) {}
+  return true;
+}
+
+function admMsg(text, ok = false) {
+  const el = $("admCenterMsg");
+  if (!el) return;
+  el.className = "msg " + (ok ? "ok" : "err");
+  el.textContent = text || "";
+}
+
+const ADMIN_CENTERS = [
+  ["ADMIN DASHBOARD", "実装済み"],
+  ["USER MANAGEMENT", "実装済み"],
+  ["SECURITY CENTER", "一部実装（停止・監査）"],
+  ["CONTENT MODERATION", "準備中（通報対応は可）"],
+  ["REPORT CENTER", "実装済み"],
+  ["NOTIFICATION CENTER", "実装済み（全体お知らせ）"],
+  ["SYSTEM MONITORING", "準備中（件数のみ）"],
+  ["ADMIN MANAGEMENT", "実装済み（SUPER_ADMIN）"],
+  ["ADMIN AUDIT LOG", "実装済み"],
+  ["NOVI INSIGHTS", "一部実装（件数）"],
+  ["DATA & BACKUP CENTER", "準備中"],
+  ["SUPPORT CENTER", "一部実装（通報・お知らせ）"],
+  ["MAINTENANCE CENTER", "実装済み"],
+  ["AI SAFETY MONITORING", "準備中"],
+  ["SETTINGS & CONFIGURATION", "一部実装（メンテナンス）"]
+];
+
+async function loadAdminUsers() {
   const box = $("admUsersBox");
-  if (!box) return;
-  const accs = getMultiAccounts();
-  const notifs = readJson("novi_notifs", []);
-  box.innerHTML = `<div class="note">この端末のアカウント数：${accs.length} / 通知履歴：${notifs.length}件</div>`;
-  accs.forEach((a) => {
-    const r = mk("div", "acc-item");
-    r.innerHTML = `<div><strong>${esc(a.name || "NOVIユーザー")}</strong><div class="note">メールアドレス: ${esc(a.email || "未設定")}</div></div>`;
-    box.appendChild(r);
+  if (!box || !sb) return;
+  const q = ($("admUserSearch")?.value || "").trim();
+  const { data, error } = await sb.rpc("admin_list_users", { p_search: q });
+  if (error) { box.innerHTML = `<div class="note">${esc(error.message)}</div>`; return; }
+  box.innerHTML = "";
+  if (!Array.isArray(data) || !data.length) {
+    box.innerHTML = `<div class="note">ユーザーがいません</div>`;
+    return;
+  }
+  const roles = ["", "SUPER_ADMIN", "ADMIN", "MODERATOR", "SUPPORT", "SECURITY_ADMIN", "ANALYST"];
+  data.forEach((u) => {
+    const row = mk("div", "acc-item");
+    row.style.flexWrap = "wrap";
+    const online = u.online_status && u.last_active &&
+      (Date.now() - new Date(u.last_active).getTime() < 90000);
+    row.innerHTML = `<div style="min-width:0;flex:1">
+      <strong>${esc(u.username || "NOVIユーザー")}</strong>
+      <div class="note">@${esc(u.novi_id || "")} / ${esc(u.email || "未設定")}</div>
+      <div class="note">${online ? "● オンライン" : "○ オフライン"}${u.is_suspended ? " / ⛔ 停止中" : ""}${u.role ? " / " + esc(u.role) : ""}</div>
+    </div>`;
+    const actions = mk("div", "");
+    actions.style.display = "flex";
+    actions.style.gap = "6px";
+    actions.style.flexWrap = "wrap";
+    const sel = document.createElement("select");
+    sel.className = "in";
+    sel.style.width = "auto";
+    sel.disabled = myAdminRole !== "SUPER_ADMIN";
+    roles.forEach((r) => {
+      const opt = document.createElement("option");
+      opt.value = r;
+      opt.textContent = r || "権限なし";
+      if ((u.role || "") === r) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    sel.onchange = async () => {
+      const { error: e2 } = await sb.rpc("admin_set_role", {
+        p_target: u.user_id, p_role: sel.value || null
+      });
+      if (e2) admMsg(e2.message); else { admMsg("権限を変更しました", true); loadAdminCenter(); }
+    };
+    const btn = mk("button", u.is_suspended ? "refresh" : "danger-btn",
+      u.is_suspended ? "停止解除" : "停止");
+    btn.type = "button";
+    btn.onclick = async () => {
+      let reason = "";
+      if (!u.is_suspended) {
+        reason = prompt("停止理由（任意）") || "";
+        if (!confirm(`@${u.novi_id || ""} を停止しますか？`)) return;
+      }
+      const { error: e2 } = await sb.rpc("admin_set_suspended", {
+        p_target: u.user_id, p_suspended: !u.is_suspended, p_reason: reason
+      });
+      if (e2) admMsg(e2.message); else { admMsg("更新しました", true); loadAdminCenter(); }
+    };
+    actions.append(sel, btn);
+    row.appendChild(actions);
+    box.appendChild(row);
   });
-  notifs.slice(0, 10).forEach((n) => {
-    const r = mk("div", "acc-item");
-    r.innerHTML = `<span class="note">${esc(n.time)} - ${esc(n.text)}</span>`;
-    box.appendChild(r);
+}
+
+async function loadAdminReports() {
+  const box = $("admReportsBox");
+  if (!box || !sb) return;
+  const { data, error } = await sb.rpc("admin_list_reports");
+  if (error) { box.innerHTML = `<div class="note">${esc(error.message)}</div>`; return; }
+  box.innerHTML = "";
+  if (!Array.isArray(data) || !data.length) {
+    box.innerHTML = `<div class="note">通報はありません</div>`;
+    return;
+  }
+  data.forEach((r) => {
+    const row = mk("div", "acc-item");
+    row.style.flexWrap = "wrap";
+    row.innerHTML = `<div style="min-width:0;flex:1">
+      <strong>@${esc(r.reported_novi_id || "?")}</strong>
+      <div class="note">通報者 @${esc(r.reporter_novi_id || "?")} / ${esc(r.status)} / ${esc(new Date(r.created_at).toLocaleString())}</div>
+      <div class="note">${esc(r.reason || "")}</div>
+    </div>`;
+    const actions = mk("div", "");
+    actions.style.display = "flex";
+    actions.style.gap = "4px";
+    actions.style.flexWrap = "wrap";
+    [["reviewing", "確認中"], ["resolved", "対応済み"], ["dismissed", "却下"]].forEach(([st, label]) => {
+      const b = mk("button", "refresh", label);
+      b.type = "button";
+      b.onclick = async () => {
+        const { error: e2 } = await sb.rpc("admin_set_report_status", { p_id: r.id, p_status: st });
+        if (e2) admMsg(e2.message); else { admMsg("通報を更新しました", true); loadAdminCenter(); }
+      };
+      actions.appendChild(b);
+    });
+    row.appendChild(actions);
+    box.appendChild(row);
   });
+}
+
+async function loadAdminAudit() {
+  const box = $("admAuditBox");
+  if (!box || !sb) return;
+  const { data, error } = await sb.rpc("admin_list_audit");
+  if (error) { box.innerHTML = `<div class="note">${esc(error.message)}</div>`; return; }
+  box.innerHTML = "";
+  if (!Array.isArray(data) || !data.length) {
+    box.innerHTML = `<div class="note">監査ログはありません</div>`;
+    return;
+  }
+  data.slice(0, 50).forEach((a) => {
+    const row = mk("div", "acc-item");
+    row.innerHTML = `<span class="note">${esc(new Date(a.created_at).toLocaleString())} / @${esc(a.actor_novi_id || "?")} / ${esc(a.action)} / ${esc(a.target || "")}</span>`;
+    box.appendChild(row);
+  });
+}
+
+async function loadAdminCenter() {
+  const block = $("dsAdminBlock");
+  if (!block || !sb || !me) { block?.classList.add("hidden"); return; }
+  try {
+    const { data: role, error } = await sb.rpc("my_admin_role");
+    if (error || !role) {
+      myAdminRole = null;
+      block.classList.add("hidden");
+      return;
+    }
+    myAdminRole = role;
+    block.classList.remove("hidden");
+    if ($("admRoleTxt")) $("admRoleTxt").textContent = `あなたの権限：${role}`;
+    admMsg("", true);
+
+    const grid = $("admCentersGrid");
+    if (grid) {
+      grid.innerHTML = ADMIN_CENTERS.map(([name, st]) =>
+        `<div class="note" style="border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:8px">
+          <strong style="color:inherit">${esc(name)}</strong><br>${esc(st)}
+        </div>`).join("");
+    }
+
+    const dash = $("admDashboardBox");
+    if (dash) {
+      const { data: d, error: dErr } = await sb.rpc("admin_dashboard");
+      if (dErr) {
+        dash.innerHTML = `<div class="note">${esc(dErr.message)}</div>`;
+      } else {
+        const cards = [
+          ["ユーザー", d?.users], ["オンライン", d?.online_users],
+          ["メッセージ", d?.messages], ["グループメッセージ", d?.group_messages],
+          ["グループ", d?.groups], ["未対応通報", d?.pending_reports],
+          ["管理者", d?.admins], ["停止中", d?.suspended_users]
+        ];
+        dash.innerHTML = cards.map(([label, v]) =>
+          `<div style="border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:10px">
+            <div class="note">${esc(label)}</div>
+            <div style="font-weight:800;font-size:18px">${esc(String(v ?? 0))}</div>
+          </div>`).join("");
+      }
+    }
+
+    const { data: setting } = await sb.from("app_settings")
+      .select("value").eq("key", "maintenance").maybeSingle();
+    const maint = setting?.value || {};
+    if ($("admMaintStatus")) {
+      $("admMaintStatus").textContent =
+        `状態：${maint.enabled ? "メンテナンス中" : "通常運用"}${maint.message ? " / " + maint.message : ""}`;
+    }
+    if ($("admMaintMsgIn") && maint.message) $("admMaintMsgIn").value = maint.message;
+
+    if ($("admUserSearchBtn")) $("admUserSearchBtn").onclick = () => loadAdminUsers();
+    if ($("btnAdmAnnCreate")) {
+      $("btnAdmAnnCreate").onclick = async () => {
+        const title = ($("admAnnTitleIn")?.value || "").trim();
+        const body = ($("admAnnBodyIn")?.value || "").trim();
+        if (!title) { admMsg("タイトルを入力してください"); return; }
+        const { error: e2 } = await sb.rpc("admin_create_announcement", {
+          p_title: title, p_body: body
+        });
+        if (e2) admMsg(e2.message);
+        else {
+          admMsg("お知らせを配信しました", true);
+          if ($("admAnnTitleIn")) $("admAnnTitleIn").value = "";
+          if ($("admAnnBodyIn")) $("admAnnBodyIn").value = "";
+          loadAdminAudit();
+        }
+      };
+    }
+    const setMaint = async (enabled) => {
+      if (enabled && !confirm("メンテナンスを開始しますか？一般ユーザーはログインできなくなります。")) return;
+      const { error: e2 } = await sb.rpc("admin_set_maintenance", {
+        p_enabled: enabled,
+        p_message: ($("admMaintMsgIn")?.value || "").trim()
+      });
+      if (e2) admMsg(e2.message);
+      else { admMsg(enabled ? "メンテナンスを開始しました" : "メンテナンスを終了しました", true); loadAdminCenter(); }
+    };
+    if ($("btnAdmMaintOn")) $("btnAdmMaintOn").onclick = () => setMaint(true);
+    if ($("btnAdmMaintOff")) $("btnAdmMaintOff").onclick = () => setMaint(false);
+
+    await Promise.all([loadAdminUsers(), loadAdminReports(), loadAdminAudit()]);
+  } catch (e) {
+    block.classList.add("hidden");
+  }
+}
+
+function renderAdminPanel() {
+  loadAdminCenter();
 }
 
 /* =========================================================
@@ -8553,14 +8831,7 @@ function init() {
     }
 
     if ($("btnAdmSendNotice")) {
-      $("btnAdmSendNotice").onclick = () => {
-        const txt = ($("admNoticeIn")?.value || "").trim();
-        if (!txt) return;
-        triggerInAppNotification("system", "📢 運営からのお知らせ：" + txt);
-        if ($("admNoticeIn")) $("admNoticeIn").value = "";
-        renderAdminPanel();
-        alert("全体お知らせは準備中です");
-      };
+      $("btnAdmSendNotice").onclick = () => loadAdminCenter();
     }
 
     if ($("btnOpenProfEdit")) {
@@ -9125,7 +9396,7 @@ function init() {
           }
           const rows = [me, ...memberUids].map((uid) => ({ group_id: serverGroupId, user_id: uid }));
           const { error: memberErr } = await sb.from("group_members")
-            .upsert(rows, { onConflict: "group_id,user_id" });
+            .upsert(rows, { onConflict: "group_id,user_id", ignoreDuplicates: true });
           if (memberErr) throw memberErr;
         } catch (e) {
           if ($("grpErrMsg")) $("grpErrMsg").textContent = "サーバーに保存できませんでした：" + (e?.message || e);
@@ -9183,9 +9454,21 @@ function init() {
     if ($("chReplyClear")) $("chReplyClear").onclick = () => setChatReply(null);
     if ($("lpCloseBtn")) $("lpCloseBtn").onclick = () => $("msgLongPressModal")?.classList.add("hidden");
     if ($("lpReportBtn")) {
-      $("lpReportBtn").onclick = () => {
+      $("lpReportBtn").onclick = async () => {
         $("msgLongPressModal")?.classList.add("hidden");
-        alert("通報機能は準備中です。まだ運営には送信されません");
+        if (!sb || !me || chat.isGroup || !chat.peerUid) {
+          alert("このトークでは通報できません（個人トークで相手が特定できる場合のみ通報できます）");
+          return;
+        }
+        const reason = prompt("通報理由を入力してください");
+        if (reason === null) return;
+        const { error } = await sb.from("reports").insert({
+          reporter: me,
+          reported_user: chat.peerUid,
+          reason: reason.trim()
+        });
+        if (error) alert("通報を送信できませんでした：" + error.message);
+        else alert("通報を送信しました。運営が確認します。");
       };
     }
     if ($("lpReplyBtn")) {
