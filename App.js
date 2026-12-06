@@ -2,18 +2,17 @@ import React, { useEffect, useRef, useState } from "react";
 import { StyleSheet, View, Text, TouchableOpacity, BackHandler, Platform } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { WebView } from "react-native-webview";
-import * as Notifications from "expo-notifications";
 import Constants from "expo-constants";
 
 const NOVI_URL = "https://novi-social.vercel.app/";
 
-Notifications.setNotificationHandler({
-  handleNotification: async () => ({
-    shouldShowAlert: true,
-    shouldPlaySound: true,
-    shouldSetBadge: true,
-  }),
-});
+function getNotificationsModule() {
+  try {
+    return require("expo-notifications");
+  } catch (_) {
+    return null;
+  }
+}
 
 function getAppVersionSafe() {
   try {
@@ -23,31 +22,45 @@ function getAppVersionSafe() {
   return "1.0.5";
 }
 
+async function ensureAndroidChannels(Notifications) {
+  if (!Notifications || Platform.OS !== "android") return;
+  try {
+    await Notifications.requestPermissionsAsync();
+    await Notifications.setNotificationChannelAsync("novi-messages", {
+      name: "メッセージ",
+      importance: Notifications.AndroidImportance.HIGH,
+      vibrationPattern: [0, 250, 150, 250],
+      sound: "default",
+    });
+    await Notifications.setNotificationChannelAsync("novi-calls", {
+      name: "通話",
+      importance: Notifications.AndroidImportance.MAX,
+      vibrationPattern: [0, 400, 200, 400],
+      sound: "default",
+    });
+  } catch (_) {}
+}
+
 export default function App() {
   const webViewRef = useRef(null);
   const [hasError, setHasError] = useState(false);
   const appVer = getAppVersionSafe();
 
   useEffect(() => {
-    (async () => {
-      if (Platform.OS === "android") {
-        try {
-          await Notifications.requestPermissionsAsync();
-          await Notifications.setNotificationChannelAsync("novi-messages", {
-            name: "メッセージ",
-            importance: Notifications.AndroidImportance.HIGH,
-            vibrationPattern: [0, 250, 150, 250],
-            sound: "default",
-          });
-          await Notifications.setNotificationChannelAsync("novi-calls", {
-            name: "通話",
-            importance: Notifications.AndroidImportance.MAX,
-            vibrationPattern: [0, 400, 200, 400],
-            sound: "default",
-          });
-        } catch (_) {}
-      }
-    })();
+    const Notifications = getNotificationsModule();
+    if (!Notifications) return;
+
+    try {
+      Notifications.setNotificationHandler({
+        handleNotification: async () => ({
+          shouldShowAlert: true,
+          shouldPlaySound: true,
+          shouldSetBadge: true,
+        }),
+      });
+    } catch (_) {}
+
+    ensureAndroidChannels(Notifications);
   }, []);
 
   useEffect(() => {
@@ -82,7 +95,32 @@ export default function App() {
   const handleWebMessage = async (event) => {
     try {
       const data = JSON.parse(event?.nativeEvent?.data || "{}");
-      if (data.type === "NOTIFY") {
+      const Notifications = getNotificationsModule();
+      if (!Notifications) return;
+
+      if (data.type === "REQUEST_NOTIF_PERMISSION" || data.type === "TEST_NOTIFY_CHANNELS") {
+        await ensureAndroidChannels(Notifications);
+
+        if (data.type === "TEST_NOTIFY_CHANNELS") {
+          await Notifications.scheduleNotificationAsync({
+            content: {
+              title: "NOVI メッセージ通知",
+              body: "メッセージチャンネル登録完了",
+              sound: "default",
+            },
+            trigger: Platform.OS === "android" ? { channelId: "novi-messages" } : null,
+          });
+          await Notifications.scheduleNotificationAsync({
+            content: {
+              title: "NOVI 通話通知",
+              body: "通話チャンネル登録完了",
+              sound: "default",
+            },
+            trigger: Platform.OS === "android" ? { channelId: "novi-calls" } : null,
+          });
+        }
+      } else if (data.type === "NOTIFY") {
+        await ensureAndroidChannels(Notifications);
         const isCall = data.channel === "call";
         await Notifications.scheduleNotificationAsync({
           content: {
@@ -134,10 +172,34 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#08090D" },
-  webview: { flex: 1, backgroundColor: "#08090D" },
-  errorBox: { flex: 1, backgroundColor: "#08090D", alignItems: "center", justifyContent: "center", padding: 24 },
-  errorText: { color: "#FFFFFF", fontSize: 16, marginBottom: 16 },
-  retryBtn: { backgroundColor: "#3B82F6", paddingHorizontal: 20, paddingVertical: 10, borderRadius: 8 },
-  retryText: { color: "#FFFFFF", fontWeight: "bold" },
+  container: {
+    flex: 1,
+    backgroundColor: "#08090D",
+  },
+  webview: {
+    flex: 1,
+    backgroundColor: "#08090D",
+  },
+  errorBox: {
+    flex: 1,
+    backgroundColor: "#08090D",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 24,
+  },
+  errorText: {
+    color: "#FFFFFF",
+    fontSize: 16,
+    marginBottom: 16,
+  },
+  retryBtn: {
+    backgroundColor: "#3B82F6",
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+    borderRadius: 8,
+  },
+  retryText: {
+    color: "#FFFFFF",
+    fontWeight: "bold",
+  },
 });
