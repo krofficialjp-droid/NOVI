@@ -25,7 +25,6 @@
   --glass-tint: rgba(96, 165, 250, 0.12);
   --anim-speed: 1;
   --app-font: "Noto Sans JP", "Inter", "Noto Sans KR", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
-  --lang-fallback: "Noto Sans JP", "Inter", "Noto Sans KR", "Noto Sans SC", sans-serif;
   --typo-size: 15px;
   --typo-weight: 500;
   --typo-spacing: 0.01em;
@@ -54,14 +53,14 @@ html, body {
   user-select: none;
 }
 
-body, button, input, textarea, select {
+body, button, input, textarea, select, div, span, strong, label {
   font-family: var(--app-font);
   letter-spacing: var(--typo-spacing);
 }
 
 body {
   padding-top: max(env(safe-area-inset-top, 0px), 28px);
-  transition: background 0.3s ease, color 0.3s ease;
+  transition: background calc(0.35s / var(--anim-speed)) ease, color calc(0.35s / var(--anim-speed)) ease;
 }
 
 body.font-pop3d {
@@ -72,6 +71,20 @@ body.font-neon {
 }
 body.font-emboss {
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25), 0 -1px 0 rgba(0, 0, 0, 0.85);
+}
+
+@keyframes viewEnter {
+  from { opacity: 0; transform: translateY(8px) scale(0.992); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 10px 24px color-mix(in srgb, var(--glow) 32%, rgba(0, 0, 0, 0.4)), inset 0 1px 0 rgba(255, 255, 255, 0.35); }
+  50% { box-shadow: 0 12px 30px color-mix(in srgb, var(--glow) 52%, rgba(0, 0, 0, 0.45)), inset 0 1px 0 rgba(255, 255, 255, 0.45); }
+}
+
+.view:not(.hidden) {
+  animation: viewEnter calc(0.24s / var(--anim-speed)) cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .hidden {
@@ -100,173 +113,69 @@ body.font-emboss {
   padding: 24px;
 }
 
-.pin-dots {
-  display: flex;
-  gap: 14px;
-  margin: 18px 0 22px;
-}
-
-.pin-dots i {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  border: 2px solid var(--sub);
-  display: block;
-}
-
-.pin-dots i.on {
-  background: var(--accent);
-  border-color: var(--accent);
-  box-shadow: 0 0 12px var(--glow);
-}
-
-.pin-pad {
-  display: grid;
-  grid-template-columns: repeat(3, 66px);
-  gap: 12px;
-}
-
+.pin-dots { display: flex; gap: 14px; margin: 18px 0 22px; }
+.pin-dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--sub); display: block; transition: all calc(0.18s / var(--anim-speed)) ease; }
+.pin-dots i.on { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 12px var(--glow); }
+.pin-pad { display: grid; grid-template-columns: repeat(3, 66px); gap: 12px; }
 .pin-btn {
-  width: 66px;
-  height: 66px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  color: var(--text);
-  font-size: 21px;
-  font-weight: 700;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
+  width: 66px; height: 66px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  color: var(--text); font-size: 21px; font-weight: 700; display: grid; place-items: center; cursor: pointer;
+  transition: transform calc(0.14s / var(--anim-speed)) ease;
 }
+.pin-btn:active { transform: scale(0.92); }
 
 /* 認証画面 */
 #auth, #mfa {
-  position: relative;
-  z-index: 2;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 24px;
-  max-width: 440px;
-  margin: 0 auto;
-  overflow-y: auto;
+  position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column;
+  justify-content: center; padding: 24px; max-width: 440px; margin: 0 auto; overflow-y: auto;
 }
 
 .logo-hero {
-  font-size: 34px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-align: center;
+  font-size: 34px; font-weight: 800; letter-spacing: 0.14em; text-align: center;
   background: linear-gradient(135deg, #fff, var(--accent));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  margin-bottom: 6px;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 6px;
 }
 
-.pw-box {
-  position: relative;
-  display: flex;
-  align-items: center;
-  margin-top: 4px;
-}
-.pw-box input {
-  padding-right: 44px;
-}
+.pw-box { position: relative; display: flex; align-items: center; margin-top: 4px; }
+.pw-box input { padding-right: 44px; }
 .pw-eye-btn {
-  position: absolute;
-  right: 8px;
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  border: 0;
-  background: transparent;
-  color: var(--sub);
-  font-size: 15px;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
+  position: absolute; right: 8px; width: 32px; height: 32px; border-radius: 10px;
+  border: 0; background: transparent; color: var(--sub); font-size: 15px; display: grid; place-items: center; cursor: pointer;
 }
 
 /* ヘッダー */
 header.top {
-  position: relative;
-  z-index: 5;
-  height: 54px;
-  padding: 0 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  position: relative; z-index: 5; height: 54px; padding: 0 16px;
+  display: flex; align-items: center; justify-content: space-between;
 }
-
 header.top .logo {
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
+  font-size: 20px; font-weight: 800; letter-spacing: 0.12em;
   background: linear-gradient(135deg, #fff, var(--accent));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
 }
-
-body.in-chat header.top,
-body.in-settings header.top {
-  display: none;
-}
+body.in-chat header.top, body.in-settings header.top { display: none; }
 
 .top-gear-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  width: 40px; height: 40px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.2);
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: transform 0.18s ease;
+  display: grid; place-items: center; cursor: pointer; transition: transform calc(0.18s / var(--anim-speed)) ease;
 }
-.top-gear-btn:active { transform: scale(0.92); }
-.top-gear-btn svg {
-  width: 20px; height: 20px; stroke: var(--text); fill: none;
-  stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
-}
+.top-gear-btn:active { transform: scale(0.92) rotate(25deg); }
+.top-gear-btn svg { width: 20px; height: 20px; stroke: var(--text); fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
 /* メインスクロール領域 */
-#app {
-  position: relative;
-  z-index: 2;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
-main {
-  flex: 1;
-  overflow-y: auto;
-  padding: 6px 14px 104px;
-  scroll-behavior: smooth;
-}
-
-body.in-chat main,
-body.in-settings main {
+#app { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; }
+main { flex: 1; overflow-y: auto; padding: 6px 14px 104px; scroll-behavior: smooth; }
+body.in-chat main, body.in-settings main {
   padding-top: max(env(safe-area-inset-top, 0px), 10px) !important;
-  padding-bottom: 36px;
-  display: flex;
-  flex-direction: column;
+  padding-bottom: 36px; display: flex; flex-direction: column;
 }
+.view { max-width: 600px; margin: 0 auto; width: 100%; }
 
-.view {
-  max-width: 600px;
-  margin: 0 auto;
-  width: 100%;
-}
-
-/* リキッドグラスカード＆奥行き表現 */
+/* リキッドグラスカード */
 .card, .wcard, .ncard {
   position: relative;
   background: linear-gradient(
@@ -283,38 +192,21 @@ body.in-settings main {
     0 2px 10px color-mix(in srgb, var(--glow) 18%, transparent),
     inset 0 1.5px 0 rgba(255, 255, 255, 0.34),
     inset 0 -1px 0 rgba(255, 255, 255, 0.08);
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+  transition: transform calc(0.2s / var(--anim-speed)) cubic-bezier(0.22, 1, 0.36, 1), border-color calc(0.25s / var(--anim-speed)) ease;
 }
 
-body.glass-on .card,
-body.glass-on .wcard,
-body.glass-on .ncard,
-body.glass-on .modal .card,
-body.glass-on .ds-group,
-body.glass-on .ds-inline-panel {
+body.glass-on .card, body.glass-on .wcard, body.glass-on .ncard, body.glass-on .modal .card, body.glass-on .ds-group, body.glass-on .ds-inline-panel {
   backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) contrast(1.05);
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) contrast(1.05);
 }
 
 .card::after, .wcard::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 12%;
-  right: 12%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.58), transparent);
-  pointer-events: none;
+  content: ""; position: absolute; top: 0; left: 12%; right: 12%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.58), transparent); pointer-events: none;
 }
 
-body:not(.glass-on) .card,
-body:not(.glass-on) .wcard,
-body:not(.glass-on) .ncard,
-body:not(.glass-on) .ds-group,
-body:not(.glass-on) .ds-inline-panel {
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  background: var(--card);
+body:not(.glass-on) .card, body:not(.glass-on) .wcard, body:not(.glass-on) .ncard, body:not(.glass-on) .ds-group, body:not(.glass-on) .ds-inline-panel {
+  backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--card);
 }
 
 .sec { margin-bottom: 22px; }
@@ -326,62 +218,38 @@ body:not(.glass-on) .ds-inline-panel {
 .note { font-size: 12px; color: var(--sub); line-height: var(--typo-line); }
 
 .in, textarea, select {
-  width: 100%;
-  background: rgba(8, 11, 20, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 14px;
-  padding: 12px 14px;
-  color: var(--text);
-  font-size: 14px;
-  outline: none;
+  width: 100%; background: rgba(8, 11, 20, 0.65); border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px; padding: 12px 14px; color: var(--text); font-size: 14px; outline: none;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: border-color calc(0.2s / var(--anim-speed)) ease, box-shadow calc(0.2s / var(--anim-speed)) ease;
 }
-
 .in:focus, textarea:focus, select:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--glow) 25%, transparent);
+  border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--glow) 25%, transparent);
 }
-
 textarea { resize: none; min-height: 82px; }
 
 .primary {
-  width: 100%;
-  margin-top: 12px;
-  padding: 13px 16px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  width: 100%; margin-top: 12px; padding: 13px 16px; border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: 16px;
   background: linear-gradient(145deg, color-mix(in srgb, var(--btn) 92%, #fff 8%), color-mix(in srgb, var(--btn) 68%, #070914));
-  color: #fff;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 10px 24px color-mix(in srgb, var(--glow) 36%, rgba(0, 0, 0, 0.4)), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  transition: transform 0.16s ease;
+  color: #fff; font-size: 14px; font-weight: 700; cursor: pointer;
+  animation: pulseGlow calc(3.2s / var(--anim-speed)) ease-in-out infinite;
+  transition: transform calc(0.16s / var(--anim-speed)) ease;
 }
 .primary:active { transform: scale(0.97); }
 
 .logout, .refresh {
-  padding: 9px 13px;
-  border-radius: 13px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 9px 13px; border-radius: 13px; border: 1px solid rgba(255, 255, 255, 0.16);
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
-  color: var(--text);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
+  color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: transform calc(0.15s / var(--anim-speed)) ease;
 }
+.logout:active, .refresh:active { transform: scale(0.95); }
 
 .danger-btn {
-  width: 100%;
-  padding: 11px;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 107, 122, 0.45);
-  background: rgba(255, 107, 122, 0.16);
-  color: #FF8E9B;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
+  width: 100%; padding: 11px; border-radius: 14px; border: 1px solid rgba(255, 107, 122, 0.45);
+  background: rgba(255, 107, 122, 0.16); color: #FF8E9B; font-size: 13px; font-weight: 700; cursor: pointer;
 }
 
 .msg { font-size: 12px; margin-top: 8px; min-height: 16px; }
@@ -391,9 +259,9 @@ textarea { resize: none; min-height: 82px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip {
   padding: 7px 13px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer;
+  background: rgba(255, 255, 255, 0.06); color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: all calc(0.18s / var(--anim-speed)) ease;
 }
 .chip.sm2 { padding: 6px 12px; font-size: 11.5px; }
 .chip.on {
@@ -410,6 +278,7 @@ textarea { resize: none; min-height: 82px; }
 .tabs button {
   flex: 1; white-space: nowrap; padding: 8px 10px; border: 0; border-radius: 12px;
   background: transparent; color: var(--sub); font-size: 12px; font-weight: 700; cursor: pointer;
+  transition: all calc(0.18s / var(--anim-speed)) ease;
 }
 .tabs button.on {
   background: color-mix(in srgb, var(--accent) 28%, rgba(255, 255, 255, 0.08));
@@ -424,136 +293,59 @@ textarea { resize: none; min-height: 82px; }
 
 .sw {
   width: 44px; height: 25px; border-radius: 999px; background: rgba(255, 255, 255, 0.14);
-  position: relative; cursor: pointer; flex-shrink: 0; transition: background 0.2s ease;
+  position: relative; cursor: pointer; flex-shrink: 0; transition: background calc(0.2s / var(--anim-speed)) ease;
 }
 .sw::after {
   content: ""; position: absolute; top: 3px; left: 3px; width: 19px; height: 19px;
-  border-radius: 50%; background: #fff; transition: transform 0.2s ease;
+  border-radius: 50%; background: #fff; transition: transform calc(0.2s / var(--anim-speed)) ease;
 }
 .sw.on { background: var(--accent); }
 .sw.on::after { transform: translateX(19px); }
 
-/* =========================================================
-   ADVANCED TYPOGRAPHY SYSTEM (36フォント・プレビュー・検索・お気に入り)
-   ========================================================= */
+/* タイポグラフィプレビュー＆リスト */
 .typo-preview-card {
-  margin-top: 10px;
-  padding: 14px;
-  border-radius: 18px;
+  margin-top: 10px; padding: 14px; border-radius: 18px;
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), color-mix(in srgb, var(--accent) 14%, rgba(10, 14, 26, 0.75)));
   border: 1px solid rgba(255, 255, 255, 0.22);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 24px rgba(0, 0, 0, 0.35);
 }
 .typo-preview-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 10.5px;
-  font-weight: 700;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--accent);
-  margin-bottom: 8px;
+  display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 700;
+  padding: 3px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); color: var(--accent); margin-bottom: 8px;
 }
 .typo-preview-sample {
-  font-size: var(--typo-size);
-  font-weight: var(--typo-weight);
-  letter-spacing: var(--typo-spacing);
-  line-height: var(--typo-line);
-  color: var(--text);
-  word-break: break-word;
+  font-size: var(--typo-size); font-weight: var(--typo-weight);
+  letter-spacing: var(--typo-spacing); line-height: var(--typo-line); color: var(--text); word-break: break-word;
 }
 .typo-sliders-box {
-  margin-top: 12px;
-  padding: 12px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: 12px; padding: 12px; border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1);
 }
-.typo-slider-row {
-  margin-bottom: 10px;
-}
-.typo-slider-row:last-child {
-  margin-bottom: 0;
-}
-.typo-slider-hdr {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  color: var(--sub);
-  margin-bottom: 4px;
-}
-.typo-slider-hdr strong {
-  color: var(--text);
-}
+.typo-slider-row { margin-bottom: 10px; }
+.typo-slider-row:last-child { margin-bottom: 0; }
+.typo-slider-hdr { display: flex; justify-content: space-between; font-size: 12px; color: var(--sub); margin-bottom: 4px; }
+.typo-slider-hdr strong { color: var(--text); }
 
 .font-radio-list {
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 16px;
-  overflow-y: auto;
-  max-height: 360px;
-  background: rgba(255, 255, 255, 0.03);
-  margin-top: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 16px; overflow-y: auto;
+  max-height: 360px; background: rgba(255, 255, 255, 0.03); margin-top: 10px;
 }
 .font-radio-row {
-  width: 100%;
-  border: 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  background: transparent;
-  color: var(--text);
-  padding: 13px 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  cursor: pointer;
-  text-align: left;
+  width: 100%; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: transparent; color: var(--text); padding: 13px 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; text-align: left;
 }
 .font-radio-row:last-child { border-bottom: 0; }
-.font-radio-row.on {
-  background: color-mix(in srgb, var(--accent) 16%, rgba(255, 255, 255, 0.04));
-}
-.font-radio-main {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  flex: 1;
-}
-.font-radio-lbl {
-  font-size: 15.5px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.font-radio-sub {
-  font-size: 10.5px;
-  color: var(--sub);
-  margin-top: 2px;
-}
-.font-radio-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
-}
+.font-radio-row.on { background: color-mix(in srgb, var(--accent) 16%, rgba(255, 255, 255, 0.04)); }
+.font-radio-main { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.font-radio-lbl { font-size: 15.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.font-radio-sub { font-size: 10.5px; color: var(--sub); margin-top: 2px; }
+.font-radio-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 .font-fav-btn {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--sub);
-  font-size: 14px;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
+  width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05); color: var(--sub); font-size: 14px; display: grid; place-items: center; cursor: pointer;
 }
-.font-fav-btn.fav {
-  color: #FBBF24;
-  border-color: rgba(251, 191, 36, 0.45);
-  background: rgba(251, 191, 36, 0.15);
-}
+.font-fav-btn.fav { color: #FBBF24; border-color: rgba(251, 191, 36, 0.45); background: rgba(251, 191, 36, 0.15); }
 .font-radio-circle {
   width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.45);
   display: grid; place-items: center; flex-shrink: 0;
@@ -568,26 +360,38 @@ textarea { resize: none; min-height: 82px; }
 }
 .alarm-big-time { font-size: 26px; font-weight: 800; color: var(--accent); margin: 4px 0; }
 
-/* 下部フローティングナビゲーション */
+/* 下部フローティングナビゲーション＆長押しスライド */
 nav {
   position: fixed; left: 12px; right: 12px; bottom: max(env(safe-area-inset-bottom, 0px), 12px);
   max-width: 580px; margin: 0 auto; z-index: 20; display: flex; gap: 4px; padding: 6px;
-  border-radius: 30px;
+  border-radius: 30px; touch-action: none;
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.14), color-mix(in srgb, var(--card) 78%, #08090d 22%));
   backdrop-filter: blur(22px) saturate(170%); -webkit-backdrop-filter: blur(22px) saturate(170%);
   border: 1px solid rgba(255, 255, 255, 0.22);
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform calc(0.22s / var(--anim-speed)) cubic-bezier(0.22, 1, 0.36, 1), box-shadow calc(0.22s / var(--anim-speed)) ease;
+}
+nav.sliding {
+  transform: translateY(-4px) scale(1.015);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.75), 0 0 22px color-mix(in srgb, var(--glow) 32%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.36);
 }
 body.in-chat nav, body.in-settings nav { display: none !important; }
 nav button {
   flex: 1; position: relative; border: 0; background: transparent; color: var(--sub);
   border-radius: 22px; padding: 7px 2px; display: flex; flex-direction: column; align-items: center;
   gap: 3px; font-size: 10px; font-weight: 600; cursor: pointer;
+  transition: transform calc(0.18s / var(--anim-speed)) ease, background calc(0.2s / var(--anim-speed)) ease, color calc(0.2s / var(--anim-speed)) ease;
 }
 nav button.on {
   color: #fff;
   background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 30%, rgba(255, 255, 255, 0.08)), color-mix(in srgb, var(--accent) 12%, transparent));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+nav button.slide-hover {
+  transform: translateY(-3px) scale(1.06);
+  color: #fff;
+  background: color-mix(in srgb, var(--accent) 42%, rgba(255, 255, 255, 0.14));
+  box-shadow: 0 0 16px color-mix(in srgb, var(--glow) 45%, transparent);
 }
 nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -597,8 +401,9 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
   background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 65%, #000));
   color: #fff; font-size: 26px; z-index: 19;
   box-shadow: 0 12px 28px color-mix(in srgb, var(--glow) 45%, rgba(0, 0, 0, 0.5)), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  cursor: pointer;
+  cursor: pointer; transition: transform calc(0.16s / var(--anim-speed)) ease;
 }
+.create:active { transform: scale(0.92); }
 
 /* 設定画面 */
 .ds-top { display: flex; align-items: center; justify-content: space-between; padding: 4px 2px 12px; }
@@ -635,26 +440,15 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
 }
 .ds-item-label { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ds-item-val { font-size: 11.5px; color: var(--sub); white-space: nowrap; }
-.ds-item-chev { color: var(--sub); font-size: 16px; flex-shrink: 0; transition: transform 0.16s ease; }
+.ds-item-chev { color: var(--sub); font-size: 16px; flex-shrink: 0; transition: transform calc(0.16s / var(--anim-speed)) ease; }
 .ds-item.open .ds-item-chev { transform: rotate(90deg); }
-.ds-inline-panel { border-bottom: 1px solid rgba(255, 255, 255, 0.07); background: rgba(8, 10, 18, 0.62); padding: 14px 15px; }
+.ds-inline-panel {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07); background: rgba(8, 10, 18, 0.62); padding: 14px 15px;
+  animation: viewEnter calc(0.2s / var(--anim-speed)) ease;
+}
 
-.sys-status-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: #4ADE80;
-}
-.sys-status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #4ADE80;
-  box-shadow: 0 0 8px #4ADE80;
-  flex-shrink: 0;
-}
+.sys-status-row { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; color: #4ADE80; }
+.sys-status-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 8px #4ADE80; flex-shrink: 0; }
 
 /* プロフィール */
 .cover {
@@ -702,8 +496,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
 }
 .prof-gear-trigger {
   width: 46px; border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.06);
-  display: grid; place-items: center; cursor: pointer; font-size: 17px;
+  background: rgba(255, 255, 255, 0.06); display: grid; place-items: center; cursor: pointer; font-size: 17px;
 }
 
 .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
@@ -752,17 +545,21 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
 
 .chatbox { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 11px; padding: 6px 4px 12px; }
 
-.msg-row { display: flex; align-items: flex-end; gap: 7px; max-width: 84%; position: relative; touch-action: pan-y; transition: transform 0.15s ease-out; }
+.msg-row {
+  display: flex; align-items: flex-end; gap: 7px; max-width: 84%; position: relative; touch-action: pan-y;
+  transition: transform calc(0.15s / var(--anim-speed)) ease-out;
+  animation: viewEnter calc(0.2s / var(--anim-speed)) ease both;
+}
 .msg-row.me { align-self: flex-end; flex-direction: row-reverse; }
 .msg-row.them { align-self: flex-start; }
 
-.bub { padding: 10px 14px; border-radius: 20px; font-size: 14px; line-height: 1.5; word-break: break-word; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3); }
+.bub { padding: 10px 14px; border-radius: 20px; font-size: 14px; line-height: var(--typo-line); word-break: break-word; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3); }
 .bub.unsent { background: rgba(255, 255, 255, 0.04) !important; border: 1px dashed var(--border) !important; color: var(--sub) !important; font-size: 12px; font-style: italic; box-shadow: none !important; }
 .reply-quote { font-size: 11.5px; padding: 5px 9px; margin-bottom: 6px; border-radius: 9px; background: rgba(0, 0, 0, 0.24); border-left: 3px solid rgba(255, 255, 255, 0.7); opacity: 0.9; }
 .swipe-reply-ico {
   position: absolute; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%;
   background: color-mix(in srgb, var(--accent) 28%, var(--card)); border: 1px solid var(--accent);
-  display: grid; place-items: center; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity 0.15s;
+  display: grid; place-items: center; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity calc(0.15s / var(--anim-speed));
 }
 .msg-row.me .swipe-reply-ico { left: -36px; }
 .msg-row.them .swipe-reply-ico { right: -36px; }
@@ -793,15 +590,14 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
 .chatin { display: flex; align-items: center; gap: 6px; padding-top: 8px; }
 .ico {
   width: 38px; height: 38px; border-radius: 13px; border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.07);
-  color: var(--text); display: grid; place-items: center; font-size: 16px; cursor: pointer; flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.07); color: var(--text); display: grid; place-items: center; font-size: 16px; cursor: pointer; flex-shrink: 0;
 }
 
 .modal {
   position: fixed; inset: 0; z-index: 50; background: rgba(4, 6, 12, 0.78);
   backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 16px;
 }
-.modal .card { width: 100%; max-width: 460px; max-height: 86vh; overflow-y: auto; }
+.modal .card { width: 100%; max-width: 460px; max-height: 86vh; overflow-y: auto; animation: viewEnter calc(0.2s / var(--anim-speed)) ease both; }
 
 /* メディア全画面表示＆ピンチズーム */
 #photoViewerModal {
@@ -811,7 +607,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
 }
 #photoViewerImg {
   max-width: 100%; max-height: 82vh; border-radius: 12px; object-fit: contain;
-  transform-origin: center center; transition: transform 0.06s ease-out; touch-action: none;
+  transform-origin: center center; transition: transform calc(0.06s / var(--anim-speed)) ease-out; touch-action: none;
 }
 #photoViewerClose {
   position: fixed; top: max(env(safe-area-inset-top, 0px), 34px); right: 16px;
@@ -881,7 +677,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
   <div class="pin-pad" id="lockPad"></div>
 </div>
 
-<!-- 認証画面（パスワード表示・非表示切り替え対応） -->
+<!-- 認証画面 -->
 <div id="auth">
   <div class="logo-hero">NOVI</div>
   <div class="note" style="text-align:center;margin-bottom:18px">A NEW SOCIAL ERA.</div>
@@ -959,7 +755,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
       </div>
     </div>
 
-    <!-- 2. 便利ツール -->
+    <!-- 2. 便利ツール（逆算アラーム改善版） -->
     <div class="view hidden" id="v-tools">
       <div class="tabs" id="toolTabs">
         <button type="button" class="on" data-tt="alarm" data-i18n="tab_alarm">⏰ 逆算アラーム</button>
@@ -968,14 +764,19 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
       </div>
 
       <div id="tt-alarm" class="card">
-        <div style="font-weight:800;font-size:15px;margin-bottom:6px">🚃 逆算アラーム（出発カウントダウン）</div>
-        <div class="note">電車の出発時刻や予定の時刻から、移動時間と準備時間を逆算して「あと何分で向かわないといけないか」をリアルタイムで教えます。</div>
+        <div style="font-weight:800;font-size:15px;margin-bottom:6px" data-i18n="alarm_title">🚃 逆算アラーム（出発カウントダウン）</div>
+        <div class="note" data-i18n="alarm_desc">電車の出発時刻や予定の時刻から、移動時間と準備時間を逆算して「あと何分で向かわないといけないか」をリアルタイムで教えます。</div>
+
         <div class="chips" style="margin-top:10px">
           <button type="button" class="chip sm2" data-alpreset="commute">🚃 通学・移動（15分+10分）</button>
           <button type="button" class="chip sm2" data-alpreset="outing">🎒 お出かけ（25分+15分）</button>
           <button type="button" class="chip sm2" data-alpreset="rush">⚡ 急ぎ（5分+3分）</button>
         </div>
-        <div class="note" style="margin-top:12px">予定・電車の出発時刻</div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+          <span class="note" data-i18n="alarm_target_lbl">予定・電車の出発時刻</span>
+          <button type="button" class="refresh" id="btnAlarmPlus30" style="padding:4px 10px">+30分先をセット</button>
+        </div>
         <input id="alarmTarget" type="time" class="in" style="margin-top:5px">
         <div class="chips" style="margin-top:8px">
           <button type="button" class="chip sm2" data-quicktime="07:30">07:30</button>
@@ -983,14 +784,27 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
           <button type="button" class="chip sm2" data-quicktime="08:30">08:30</button>
           <button type="button" class="chip sm2" data-quicktime="18:00">18:00</button>
         </div>
-        <div class="note" style="margin-top:10px">駅・目的地までの移動時間（分）</div>
+
+        <div class="note" style="margin-top:10px" data-i18n="alarm_travel_lbl">駅・目的地までの移動時間（分）</div>
         <input id="alarmTravel" type="number" class="in" style="margin-top:5px" value="15" min="0" max="300">
-        <div class="note" style="margin-top:10px">家を出る前の準備・余裕時間（分）</div>
+        <div class="chips" style="margin-top:6px">
+          <button type="button" class="chip sm2" data-adj-travel="-5">-5分</button>
+          <button type="button" class="chip sm2" data-adj-travel="5">+5分</button>
+          <button type="button" class="chip sm2" data-adj-travel="10">+10分</button>
+        </div>
+
+        <div class="note" style="margin-top:10px" data-i18n="alarm_prep_lbl">家を出る前の準備・余裕時間（分）</div>
         <input id="alarmPrep" type="number" class="in" style="margin-top:5px" value="10" min="0" max="180">
-        <div id="alarmPreviewHint" class="note" style="margin-top:8px;color:var(--accent);font-weight:700"></div>
+        <div class="chips" style="margin-top:6px">
+          <button type="button" class="chip sm2" data-adj-prep="-5">-5分</button>
+          <button type="button" class="chip sm2" data-adj-prep="5">+5分</button>
+          <button type="button" class="chip sm2" data-adj-prep="10">+10分</button>
+        </div>
+
+        <div id="alarmPreviewHint" class="note" style="margin-top:10px;color:var(--accent);font-weight:700"></div>
         <input id="alarmLabel" class="in" style="margin-top:8px" maxlength="40" placeholder="予定メモ（例：東海道線 08:12発）">
-        <button id="btnCalcAlarm" class="primary" type="button">逆算アラームをセットする</button>
-        <button id="btnStopAlarm" class="logout hidden" type="button" style="width:100%;margin-top:8px;color:var(--danger);border-color:rgba(255,107,122,0.45)">アラームを解除する</button>
+        <button id="btnCalcAlarm" class="primary" type="button" data-i18n="alarm_set_btn">逆算アラームをセットする</button>
+        <button id="btnStopAlarm" class="logout hidden" type="button" style="width:100%;margin-top:8px;color:var(--danger);border-color:rgba(255,107,122,0.45)" data-i18n="alarm_stop_btn">アラームを解除する</button>
         <div id="alarmLiveBox" class="alarm-live-box hidden">
           <div class="note" id="alarmLiveSummary"></div>
           <div class="alarm-big-time" id="alarmLiveCountdown">--分 --秒</div>
@@ -1006,7 +820,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
             <option value="3">3年後の自分へ</option>
             <option value="5">5年後の自分へ</option>
             <option value="10">10年後の自分へ</option>
-            <option value="0">今すぐ届く（動作確認テスト用）</option>
+            <option value="0">今すぐ届く（テスト用）</option>
           </select>
           <input id="capTitle" class="in" style="margin-top:10px" maxlength="40" placeholder="タイトル（例：未来の自分へ）">
           <textarea id="capBody" style="margin-top:10px" placeholder="未来の自分へのメッセージを書く..."></textarea>
@@ -1078,7 +892,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
         <div id="sharedMemoList" class="wg"></div>
       </div>
 
-      <!-- カレンダー -->
+      <!-- カレンダー（色拡充＆グリーンに名前入力可能） -->
       <div id="mm-cal" class="hidden">
         <div class="card" style="margin-bottom:12px">
           <div style="display:flex;justify-content:space-between;align-items:center">
@@ -1097,18 +911,25 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
             <strong id="calSelLbl">選択日</strong>
             <button id="btnAddCalEv" class="refresh" type="button">＋ 予定追加</button>
           </div>
-          <input id="calEvTitle" class="in" placeholder="予定タイトル（例：自転車定期購・美容院）">
+          <input id="calEvTitle" class="in" placeholder="予定タイトル">
           <input id="calEvTime" type="time" class="in" style="margin-top:6px">
 
-          <div class="note" style="margin-top:10px">ラベル名（自由に変更可）</div>
-          <input id="calLabelNameIn" class="in" style="margin-top:4px" maxlength="16" value="予定">
+          <div class="note" style="margin-top:10px" data-i18n="cal_green_name_lbl">グリーンラベルの名前</div>
+          <input id="calGreenNameIn" class="in" style="margin-top:4px" maxlength="16" placeholder="グリーンのラベル名（例：定期・通学）">
 
-          <div class="note" style="margin-top:8px">ラベル色（プリセットまたは自由選択）</div>
-          <div class="chips" id="calLabelChips" style="margin-top:5px;align-items:center">
-            <button type="button" class="chip sm2 on" data-calcol="#1F4D3A" data-callbl="定期・予定">🟢 グリーン</button>
+          <div class="note" style="margin-top:10px" data-i18n="cal_label_name_lbl">ラベル名（自由に変更可）</div>
+          <input id="calLabelNameIn" class="in" style="margin-top:4px" maxlength="16" value="定期">
+
+          <div class="note" style="margin-top:10px" data-i18n="cal_label_col_lbl">ラベル色（プリセットまたは自由選択）</div>
+          <div class="chips" id="calLabelChips" style="margin-top:6px;align-items:center">
+            <button type="button" class="chip sm2 on" data-calcol="#1F4D3A" data-callbl="定期">🟢 グリーン</button>
             <button type="button" class="chip sm2" data-calcol="#5A5D68" data-callbl="イベント">⚪ グレー</button>
-            <button type="button" class="chip sm2" data-calcol="#2563EB" data-callbl="美容・ケア">🔵 ブルー</button>
-            <button type="button" class="chip sm2" data-calcol="#9333EA" data-callbl="プライベート">🟣 パープル</button>
+            <button type="button" class="chip sm2" data-calcol="#2563EB" data-callbl="美容">🔵 ブルー</button>
+            <button type="button" class="chip sm2" data-calcol="#9333EA" data-callbl="予定">🟣 パープル</button>
+            <button type="button" class="chip sm2" data-calcol="#DB2777" data-callbl="記念日">🩷 ローズ</button>
+            <button type="button" class="chip sm2" data-calcol="#D97706" data-callbl="バイト">🟠 アンバー</button>
+            <button type="button" class="chip sm2" data-calcol="#0891B2" data-callbl="お出かけ">🩵 シアン</button>
+            <button type="button" class="chip sm2" data-calcol="#65A30D" data-callbl="部活">🍋 ライム</button>
             <input id="calCustomColIn" type="color" value="#1F4D3A" aria-label="カスタムラベル色" style="width:32px;height:28px;border:0;background:none;padding:0;cursor:pointer">
           </div>
 
@@ -1130,7 +951,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
       <div id="ft-msgs" class="wg"></div>
       <div id="ft-friends" class="wg hidden"></div>
 
-      <!-- フレンド追加画面（申請・承認・消す・ブロック統合） -->
+      <!-- フレンド追加画面 -->
       <div id="ft-add" class="hidden">
         <div class="card" style="margin-bottom:12px">
           <div style="font-weight:800;font-size:14px;margin-bottom:6px">フレンド申請</div>
@@ -1367,33 +1188,15 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
             </div>
             <button id="btnReqOsNotif" class="refresh" type="button">許可確認</button>
           </div>
+          <div class="trow"><div><div>💬 メッセージ通知</div></div><div id="swNotifMsg" class="sw on"></div></div>
+          <div class="trow"><div><div>👥 グループ通知</div></div><div id="swNotifGroup" class="sw on"></div></div>
+          <div class="trow"><div><div>🤝 フレンド申請の通知</div></div><div id="swNotifFriend" class="sw on"></div></div>
+          <div class="trow"><div><div>📞 通話の着信通知</div></div><div id="swNotifCall" class="sw on"></div></div>
           <div class="trow">
-            <div><div>💬 メッセージ通知</div></div>
-            <div id="swNotifMsg" class="sw on"></div>
-          </div>
-          <div class="trow">
-            <div><div>👥 グループ通知</div></div>
-            <div id="swNotifGroup" class="sw on"></div>
-          </div>
-          <div class="trow">
-            <div><div>🤝 フレンド申請の通知</div></div>
-            <div id="swNotifFriend" class="sw on"></div>
-          </div>
-          <div class="trow">
-            <div><div>📞 通話の着信通知</div></div>
-            <div id="swNotifCall" class="sw on"></div>
-          </div>
-          <div class="trow">
-            <div>
-              <div>👁️ 通知に内容を表示</div>
-              <div class="note">オフにすると「新しいメッセージが届きました」とだけ出ます</div>
-            </div>
+            <div><div>👁️ 通知に内容を表示</div><div class="note">オフにすると「新しいメッセージが届きました」とだけ出ます</div></div>
             <div id="swNotifPreview" class="sw on"></div>
           </div>
-          <div class="trow">
-            <div><div>🎵 通知音</div></div>
-            <div id="swNotifSound" class="sw on"></div>
-          </div>
+          <div class="trow"><div><div>🎵 通知音</div></div><div id="swNotifSound" class="sw on"></div></div>
           <div class="trow">
             <div><div>📱 着信音・通知音</div></div>
             <select id="selRingtone" class="in" style="width:auto">
@@ -1403,10 +1206,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
               <option value="silent">なし</option>
             </select>
           </div>
-          <div class="trow">
-            <div><div>📳 バイブ</div></div>
-            <div id="swNotifVib" class="sw on"></div>
-          </div>
+          <div class="trow"><div><div>📳 バイブ</div></div><div id="swNotifVib" class="sw on"></div></div>
           <div class="trow">
             <div><div>🔋 バッテリー20%以下キャラ通知</div><div class="note">残量20%以下でルナ／ゼクスが通知</div></div>
             <select id="selBatChar" class="in" style="width:auto">
@@ -1418,22 +1218,10 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
 
           <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08)">
             <div style="font-weight:700;font-size:13px;margin-bottom:6px">🔐 アプリの権限リクエスト</div>
-            <div class="trow">
-              <div><div>📷 カメラ</div><div class="note" id="permCamSt">未確認</div></div>
-              <button type="button" class="refresh" id="btnPermCam">リクエスト</button>
-            </div>
-            <div class="trow">
-              <div><div>🎤 マイク</div><div class="note" id="permMicSt">未確認</div></div>
-              <button type="button" class="refresh" id="btnPermMic">リクエスト</button>
-            </div>
-            <div class="trow">
-              <div><div>🔔 通知</div><div class="note" id="permNotifSt">未確認</div></div>
-              <button type="button" class="refresh" id="btnPermNotif">リクエスト</button>
-            </div>
-            <div class="trow">
-              <div><div>📍 位置情報</div><div class="note" id="permLocSt">未確認</div></div>
-              <button type="button" class="refresh" id="btnPermLoc">リクエスト</button>
-            </div>
+            <div class="trow"><div><div>📷 カメラ</div><div class="note" id="permCamSt">未確認</div></div><button type="button" class="refresh" id="btnPermCam">リクエスト</button></div>
+            <div class="trow"><div><div>🎤 マイク</div><div class="note" id="permMicSt">未確認</div></div><button type="button" class="refresh" id="btnPermMic">リクエスト</button></div>
+            <div class="trow"><div><div>🔔 通知</div><div class="note" id="permNotifSt">未確認</div></div><button type="button" class="refresh" id="btnPermNotif">リクエスト</button></div>
+            <div class="trow"><div><div>📍 位置情報</div><div class="note" id="permLocSt">未確認</div></div><button type="button" class="refresh" id="btnPermLoc">リクエスト</button></div>
           </div>
         </div>
 
@@ -1442,22 +1230,10 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
           <span class="ds-item-chev">›</span>
         </button>
         <div id="inline-privacy" class="ds-inline-panel hidden">
-          <div class="trow">
-            <div><div>オンライン状態表示</div><div class="note">オフにすると相手にオフライン表示になります</div></div>
-            <div id="swOnline" class="sw on"></div>
-          </div>
-          <div class="trow">
-            <div><div>IDで検索されるのを許可</div><div class="note">オフにすると、ID検索で見つからなくなります</div></div>
-            <div id="swAllowIdSearch" class="sw on"></div>
-          </div>
-          <div class="trow">
-            <div><div>■ 入力中を表示する</div><div class="note">チャットで「入力中･･･」を相手に伝えます</div></div>
-            <div id="swShowTyping" class="sw on"></div>
-          </div>
-          <div class="trow">
-            <div><div>● 既読を表示する</div><div class="note">メッセージを読んだことが相手に伝わります</div></div>
-            <div id="swReadReceipt" class="sw on"></div>
-          </div>
+          <div class="trow"><div><div>オンライン状態表示</div><div class="note">オフにすると相手にオフライン表示になります</div></div><div id="swOnline" class="sw on"></div></div>
+          <div class="trow"><div><div>IDで検索されるのを許可</div><div class="note">オフにすると、ID検索で見つからなくなります</div></div><div id="swAllowIdSearch" class="sw on"></div></div>
+          <div class="trow"><div><div>■ 入力中を表示する</div><div class="note">チャットで「入力中･･･」を相手に伝えます</div></div><div id="swShowTyping" class="sw on"></div></div>
+          <div class="trow"><div><div>● 既読を表示する</div><div class="note">メッセージを読んだことが相手に伝わります</div></div><div id="swReadReceipt" class="sw on"></div></div>
         </div>
 
         <button type="button" class="ds-item" data-inline="inline-devices">
@@ -1499,17 +1275,11 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
             <button id="btnResetTypo" class="refresh" type="button" data-i18n="btn_reset_typo">初期設定に戻す</button>
           </div>
 
-          <!-- リアルタイムプレビュー -->
           <div class="typo-preview-card">
-            <div class="typo-preview-badge" id="typoPreviewBadge">✨ リアルタイムプレビュー：標準</div>
-            <div class="typo-preview-sample" id="typoPreviewSample">
-              NOVI — A NEW SOCIAL ERA.<br>
-              新しい時代のソーシャル体験を、あなた好みのフォントで。<br>
-              오늘도 멋진 하루 보내세요! / 欢迎来到 NOVI 空间 ✨
-            </div>
+            <div class="typo-preview-badge" id="typoPreviewBadge">✨ プレビュー：標準</div>
+            <div class="typo-preview-sample" id="typoPreviewSample"></div>
           </div>
 
-          <!-- タイポグラフィ微調整スライダー -->
           <div class="typo-sliders-box">
             <div class="typo-slider-row">
               <div class="typo-slider-hdr"><span data-i18n="lbl_font_size">フォントサイズ</span><strong id="lblTypoSize">15px</strong></div>
@@ -1529,8 +1299,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
             </div>
           </div>
 
-          <!-- フォント検索＆カテゴリ・お気に入り絞り込み -->
-          <input id="fontSearchIn" class="in" style="margin-top:10px" type="search" placeholder="フォント名・スタイルで検索（例: 丸 / 明朝 / ポップ / 手書き）">
+          <input id="fontSearchIn" class="in" style="margin-top:10px" type="search" placeholder="フォント名・スタイルで検索...">
           <div class="chips" id="fontCatChips" style="margin-top:8px">
             <button type="button" class="chip sm2 on" data-fcat="all">すべて (36)</button>
             <button type="button" class="chip sm2" data-fcat="fav">★ お気に入り</button>
@@ -1554,10 +1323,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
             <button id="btnAutoDetectFps" class="refresh" type="button">端末に合わせて自動設定</button>
           </div>
           <input id="rngFps" type="range" min="10" max="240" step="5" value="60" style="margin-top:8px">
-          <div class="trow" style="margin-top:10px">
-            <div><div>✨ パーティクル描画</div></div>
-            <div id="swParticles" class="sw on"></div>
-          </div>
+          <div class="trow" style="margin-top:10px"><div><div>✨ パーティクル描画</div></div><div id="swParticles" class="sw on"></div></div>
           <div class="note" style="margin-top:8px">アニメーション速度：<span id="lblAnimSpd">1.0x</span></div>
           <input id="rngAnimSpeed" type="range" min="0.2" max="2.5" step="0.1" value="1">
         </div>
@@ -1568,10 +1334,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
           <span class="ds-item-chev">›</span>
         </button>
         <div id="inline-glass" class="ds-inline-panel hidden">
-          <div class="trow">
-            <div><div>🫧 リキッドグラス質感</div></div>
-            <div id="swGlass" class="sw on"></div>
-          </div>
+          <div class="trow"><div><div>🫧 リキッドグラス質感</div></div><div id="swGlass" class="sw on"></div></div>
           <div class="note" style="margin-top:8px">ぼかし（Backdrop Blur）：<span id="lblBlur">22px</span></div>
           <input id="rngBlur" type="range" min="0" max="44" value="22">
           <div class="note" style="margin-top:10px">透明度：<span id="lblAlpha">68%</span></div>
@@ -1593,18 +1356,14 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
           <span class="ds-item-val">準備中</span>
           <span class="ds-item-chev">›</span>
         </button>
-        <div id="inline-wp-prep" class="ds-inline-panel hidden">
-          <div class="note">背景テーマは現在準備中です。</div>
-        </div>
+        <div id="inline-wp-prep" class="ds-inline-panel hidden"><div class="note">背景テーマは現在準備中です。</div></div>
 
         <button type="button" class="ds-item" data-inline="inline-theme-prep">
           <span class="ds-item-left"><span class="ds-item-ico">🎨</span><span class="ds-item-label">テーマプリセット</span></span>
           <span class="ds-item-val">準備中</span>
           <span class="ds-item-chev">›</span>
         </button>
-        <div id="inline-theme-prep" class="ds-inline-panel hidden">
-          <div class="note">テーマプリセットは現在準備中です。</div>
-        </div>
+        <div id="inline-theme-prep" class="ds-inline-panel hidden"><div class="note">テーマプリセットは現在準備中です。</div></div>
       </div>
 
       <div class="ds-sec-title">バージョン情報・システム稼働</div>
@@ -1615,7 +1374,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center">
           <div>
-            <div style="font-weight:700;font-size:13.5px">現在のバージョン：<span id="appVersionLbl">v2.6.0</span></div>
+            <div style="font-weight:700;font-size:13.5px">現在のバージョン：<span id="appVersionLbl">v2.7.0</span></div>
             <div class="note" id="appUpdateStatusLbl">最新状態です</div>
           </div>
           <button id="btnCheckUpdateApply" class="refresh" type="button">更新確認・適用</button>
@@ -1624,32 +1383,27 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
         <button id="btnExportJson" class="logout" type="button" style="width:100%;margin-top:8px">📦 データをJSONエクスポート</button>
       </div>
 
-      <!-- 運営監視（kr.official.jp@gmail.com のみに表示） -->
       <div id="dsAdminBlock" class="hidden">
         <div class="ds-sec-title">運営監視（管理者専用）</div>
         <div class="ds-group" style="padding:14px">
           <div style="font-weight:800;font-size:14px;margin-bottom:8px">👑 運営監視パネル</div>
           <input id="admNoticeIn" class="in" placeholder="全ユーザーへのお知らせ">
           <button id="btnAdmSendNotice" class="primary" type="button">お知らせ配信</button>
-
           <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08)">
             <div style="font-weight:700;font-size:13px;margin-bottom:6px">🔑 管理者パスワード変更</div>
             <input id="admNewPassIn" type="password" class="in" placeholder="新しいパスワード（6文字以上）">
             <button id="btnAdmPassChange" class="refresh" type="button" style="margin-top:8px">パスワードを更新</button>
           </div>
-
           <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08)">
             <div style="font-weight:700;font-size:13px;margin-bottom:6px">📜 履歴・アカウント一覧</div>
             <div id="admUsersBox"></div>
           </div>
-
           <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08)">
             <button id="btnAdmDeleteAcc" class="danger-btn" type="button">⚠️ 管理者アカウント削除</button>
           </div>
         </div>
       </div>
 
-      <!-- 1番下にログアウトとアカウント削除 -->
       <div class="ds-sec-title">ログアウトとアカウント削除</div>
       <div class="ds-group" style="padding:14px">
         <button id="btnBottomLogout" class="logout" type="button" style="width:100%;margin-top:0">ログアウト</button>
@@ -1731,9 +1485,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
   <div class="card">
     <h2 style="margin-top:0" id="profCropTitle">🖼️ 画像の位置・サイズ調整</h2>
     <div class="note">プレビューをドラッグして位置調整、下のスライダーでズームできます</div>
-    <div class="crop-stage" id="profCropStage">
-      <canvas id="profCropCanvas"></canvas>
-    </div>
+    <div class="crop-stage" id="profCropStage"><canvas id="profCropCanvas"></canvas></div>
     <div class="note" style="margin-top:8px">拡大・縮小（ズーム）：<span id="profCropZoomLbl">100%</span></div>
     <input id="profCropZoom" type="range" min="1" max="3" step="0.02" value="1">
     <div style="display:flex;gap:8px;margin-top:12px">
@@ -1795,14 +1547,8 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
     <div class="note">ワンタップで今の状況も切り替えられます</div>
     <div class="chips" id="nowPresetChips" style="margin-top:8px"></div>
     <input id="nowCustomText" class="in" style="margin-top:8px" maxlength="24" placeholder="自由入力（例：🎧 新曲リピート中）">
-    <div class="trow" style="margin-top:10px">
-      <div><div>🔋 電池残量をゆる共有</div></div>
-      <div id="swShareBatt" class="sw on"></div>
-    </div>
-    <div class="trow">
-      <div><div>📍 大まかなエリアを共有</div></div>
-      <div id="swShareLoc" class="sw"></div>
-    </div>
+    <div class="trow" style="margin-top:10px"><div><div>🔋 電池残量をゆる共有</div></div><div id="swShareBatt" class="sw on"></div></div>
+    <div class="trow"><div><div>📍 大まかなエリアを共有</div></div><div id="swShareLoc" class="sw"></div></div>
     <div style="display:flex;gap:8px;margin-top:14px">
       <button id="btnSaveNowStatus" class="primary" type="button" style="flex:1;margin-top:0">反映する</button>
       <button id="btnCloseNowStatus" class="logout" type="button" style="flex:1;margin-top:0">閉じる</button>
@@ -1827,10 +1573,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
       <button type="button" class="chip sm2" data-filter="cool">❄️ クール</button>
       <button type="button" class="chip sm2" data-filter="mono">🎬 モノクロ</button>
     </div>
-    <div class="trow" style="margin-top:6px">
-      <div>📅 レトロ日付スタンプ</div>
-      <div id="swChekiDate" class="sw on"></div>
-    </div>
+    <div class="trow" style="margin-top:6px"><div>📅 レトロ日付スタンプ</div><div id="swChekiDate" class="sw on"></div></div>
     <input id="chekiCaption" class="in" style="margin-top:4px" maxlength="24" placeholder="チェキ下のひとことメモ（任意）">
     <div style="display:flex;gap:8px;margin-top:12px">
       <button id="btnChekiApply" class="primary" type="button" style="flex:1;margin-top:0">この写真を使う</button>
@@ -1867,7 +1610,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
 </div>
 
 <script>
-const APP_VERSION = "v2.6.0";
+const APP_VERSION = "v2.7.0";
 const SUPABASE_URL = "https://wnfcdvcxmcknngszqgby.supabase.co";
 const SUPABASE_KEY = "sb_publishable_lwUdAZRr69ZFUQxPVPVGgA_l9Z9eSLL";
 const ADMIN_EMAIL = "kr.official.jp@gmail.com";
@@ -1972,10 +1715,9 @@ let chat = {
 };
 
 /* =========================================================
-   GLOBAL TYPOGRAPHY SYSTEM（全36種類フォント＋多言語最適フォールバック）
+   GLOBAL TYPOGRAPHY SYSTEM（全36種フォント＆4言語全要素適用）
    ========================================================= */
 const FONT_LIST = [
-  // 既存12種
   { id: "default", name: "標準", cat: "gothic", desc: "バランスに優れた基本システム書体", stack: '"Noto Sans JP", "Inter", "Noto Sans KR", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif' },
   { id: "maru", name: "まる文字", cat: "round", desc: "柔らかく親しみやすい丸ゴシック", stack: '"Zen Maru Gothic", "Hiragino Maru Gothic ProN", "M PLUS Rounded 1c", sans-serif' },
   { id: "tegaki", name: "てがき風", cat: "round", desc: "ノートに書いたような自然な手書き感", stack: '"Yomogi", "Zen Kurenaido", cursive, sans-serif' },
@@ -1988,8 +1730,6 @@ const FONT_LIST = [
   { id: "dot", name: "ドット文字", cat: "display", desc: "レトロゲーム風のピクセルドット書体", stack: '"DotGothic16", "JetBrains Mono", monospace' },
   { id: "rock", name: "ロック", cat: "display", desc: "エッジの効いたシャープな筆致", stack: '"Reggae One", "Kaisei Decol", sans-serif' },
   { id: "pop3d", name: "ポップ立体", cat: "display", desc: "立体影付きのインパクトポップ", stack: '"Mochiy Pop One", "Kaisei Decol", sans-serif', fx: "font-pop3d" },
-
-  // 新規24種（合計36種）
   { id: "zen_kaku", name: "モダン角ゴシック", cat: "gothic", desc: "洗練された現代的サンセリフ", stack: '"Zen Kaku Gothic New", "Inter", sans-serif' },
   { id: "mplus_1p", name: "スマートゴシック", cat: "gothic", desc: "視認性の高いクリアな標準ゴシック", stack: '"M PLUS 1p", "Noto Sans JP", sans-serif' },
   { id: "biz_udg", name: "ユニバーサルゴシック", cat: "gothic", desc: "長文でも疲れにくいUD設計書体", stack: '"BIZ UDGothic", "Noto Sans JP", sans-serif' },
@@ -2013,11 +1753,7 @@ const FONT_LIST = [
   { id: "dela_gothic", name: "ウルトラヘビー", cat: "display", desc: "極太で力強いポスター風ゴシック", stack: '"Dela Gothic One", "Mochiy Pop One", sans-serif' },
   { id: "rocknroll", name: "ロックンロール", cat: "display", desc: "躍動感のあるストリート系書体", stack: '"RocknRoll One", "Reggae One", sans-serif' },
   { id: "rampart_3d", name: "ランパート立体枠", cat: "display", desc: "二重輪郭の立体デザインフォント", stack: '"Rampart One", "Mochiy Pop One", sans-serif' },
-  { id: "train_stripe", name: "トレイン・ライン", cat: "display", desc: "多重ラインで構成された個性派書体", stack: '"Train One", "Dela Gothic One", sans-serif' },
-  { id: "stick_sharp", name: "スティック直線", cat: "display", desc: "直線的でシャープな幾何学書体", stack: '"Stick", "Zen Kaku Gothic New", sans-serif' },
-  { id: "orbitron_cyber", name: "サイバーフューチャー", cat: "display", desc: "近未来SF・デジタルHUD風書体", stack: '"Orbitron", "Zen Kaku Gothic New", sans-serif', fx: "font-neon" },
-  { id: "jetbrains_code", name: "デジタル等幅コード", cat: "gothic", desc: "等幅で整列するエンジニア風書体", stack: '"JetBrains Mono", "BIZ UDGothic", monospace' },
-  { id: "cinzel_royal", name: "ロイヤルエレガンス", cat: "mincho", desc: "高級感あふれる欧文・和文ミックス", stack: '"Cinzel", "Cormorant Garamond", "Shippori Mincho", serif', fx: "font-emboss" }
+  { id: "train_stripe", name: "トレイン・ライン", cat: "display", desc: "多重ラインで構成された個性派書体", stack: '"Train One", "Dela Gothic One", sans-serif' }
 ];
 
 const LANG_FONT_FALLBACKS = {
@@ -2036,6 +1772,8 @@ const LANG_TEXT = {
     btn_reload: "更新",
     settings_title: "設定",
     mood_ph: "いま何してる？気分を一言...",
+    chat_ph: "メッセージを入力...",
+    chat_send: "送信",
     tab_alarm: "⏰ 逆算アラーム",
     tab_capsule: "⏳ カプセル",
     tab_animal: "🐾 動物と話す",
@@ -2062,6 +1800,16 @@ const LANG_TEXT = {
     lbl_font_weight: "文字の太さ",
     lbl_letter_spacing: "文字間隔",
     lbl_line_height: "行間",
+    alarm_title: "🚃 逆算アラーム（出発カウントダウン）",
+    alarm_desc: "電車の出発時刻や予定の時刻から、移動時間と準備時間を逆算して「あと何分で向かわないといけないか」をリアルタイムで教えます。",
+    alarm_target_lbl: "予定・電車の出発時刻",
+    alarm_travel_lbl: "駅・目的地までの移動時間（分）",
+    alarm_prep_lbl: "家を出る前の準備・余裕時間（分）",
+    alarm_set_btn: "逆算アラームをセットする",
+    alarm_stop_btn: "アラームを解除する",
+    cal_green_name_lbl: "グリーンラベルの名前",
+    cal_label_name_lbl: "ラベル名（自由に変更可）",
+    cal_label_col_lbl: "ラベル色（プリセットまたは自由選択）",
     preview_sample: "NOVI — A NEW SOCIAL ERA.\n新しい時代のソーシャル体験を、あなた好みのフォントで。\n今日という日が素敵な瞬間になりますように ✨"
   },
   en: {
@@ -2072,6 +1820,8 @@ const LANG_TEXT = {
     btn_reload: "Reload",
     settings_title: "Settings",
     mood_ph: "What's on your mind?",
+    chat_ph: "Type a message...",
+    chat_send: "Send",
     tab_alarm: "⏰ Alarm",
     tab_capsule: "⏳ Capsule",
     tab_animal: "🐾 Pet Talk",
@@ -2098,6 +1848,16 @@ const LANG_TEXT = {
     lbl_font_weight: "Font Weight",
     lbl_letter_spacing: "Letter Spacing",
     lbl_line_height: "Line Height",
+    alarm_title: "🚃 Departure Countdown Alarm",
+    alarm_desc: "Calculates when to leave based on travel and prep time before departure.",
+    alarm_target_lbl: "Departure / Event Time",
+    alarm_travel_lbl: "Travel Time (min)",
+    alarm_prep_lbl: "Prep Buffer (min)",
+    alarm_set_btn: "Set Countdown Alarm",
+    alarm_stop_btn: "Cancel Alarm",
+    cal_green_name_lbl: "Green Label Name",
+    cal_label_name_lbl: "Label Name",
+    cal_label_col_lbl: "Label Color",
     preview_sample: "NOVI — A NEW SOCIAL ERA.\nExperience a new social world in your favorite typography.\nEvery moment shines brighter with Liquid Glass ✨"
   },
   ko: {
@@ -2108,6 +1868,8 @@ const LANG_TEXT = {
     btn_reload: "새로고침",
     settings_title: "설정",
     mood_ph: "지금 기분을 한마디...",
+    chat_ph: "메시지 입력...",
+    chat_send: "전송",
     tab_alarm: "⏰ 역산 알람",
     tab_capsule: "⏳ 캡슐",
     tab_animal: "🐾 동물 대화",
@@ -2134,6 +1896,16 @@ const LANG_TEXT = {
     lbl_font_weight: "글꼴 굵기",
     lbl_letter_spacing: "자간",
     lbl_line_height: "줄 간격",
+    alarm_title: "🚃 출발 역산 알람",
+    alarm_desc: "출발 시각과 이동·준비 시간을 기준으로 출발 시각을 계산합니다.",
+    alarm_target_lbl: "출발·일정 시각",
+    alarm_travel_lbl: "이동 시간 (분)",
+    alarm_prep_lbl: "준비 시간 (분)",
+    alarm_set_btn: "역산 알람 설정",
+    alarm_stop_btn: "알람 해제",
+    cal_green_name_lbl: "그린 라벨 이름",
+    cal_label_name_lbl: "라벨 이름",
+    cal_label_col_lbl: "라벨 색상",
     preview_sample: "NOVI — A NEW SOCIAL ERA.\n나만의 감성 글꼴로 새로운 소셜 경험을 시작하세요.\n오늘 하루도 빛나는 순간이 되길 바랍니다 ✨"
   },
   zh: {
@@ -2144,6 +1916,8 @@ const LANG_TEXT = {
     btn_reload: "刷新",
     settings_title: "设置",
     mood_ph: "此刻在想什么？",
+    chat_ph: "输入消息...",
+    chat_send: "发送",
     tab_alarm: "⏰ 倒推闹钟",
     tab_capsule: "⏳ 胶囊",
     tab_animal: "🐾 动物对话",
@@ -2170,6 +1944,16 @@ const LANG_TEXT = {
     lbl_font_weight: "字体粗细",
     lbl_letter_spacing: "字间距",
     lbl_line_height: "行高",
+    alarm_title: "🚃 出发倒推闹钟",
+    alarm_desc: "根据出发时间和通勤·准备时间自动倒推出发时刻。",
+    alarm_target_lbl: "出发或日程时间",
+    alarm_travel_lbl: "移动时间（分钟）",
+    alarm_prep_lbl: "准备时间（分钟）",
+    alarm_set_btn: "设置倒推闹钟",
+    alarm_stop_btn: "取消闹钟",
+    cal_green_name_lbl: "绿色标签名称",
+    cal_label_name_lbl: "标签名称",
+    cal_label_col_lbl: "标签颜色",
     preview_sample: "NOVI — A NEW SOCIAL ERA.\n用你喜欢的字体风格开启全新的社交体验。\n愿每一个瞬间都如液态玻璃般闪耀 ✨"
   }
 };
@@ -2210,7 +1994,6 @@ function renderFontRadioList() {
     return f.name.toLowerCase().includes(query) || f.desc.toLowerCase().includes(query) || f.id.toLowerCase().includes(query);
   });
 
-  // お気に入りを先頭に並べる（all表示時）
   const sorted = currentFontCatFilter === "all"
     ? [...filtered].sort((a, b) => (favSet.has(b.id) ? 1 : 0) - (favSet.has(a.id) ? 1 : 0))
     : filtered;
@@ -2224,7 +2007,7 @@ function renderFontRadioList() {
     return;
   }
 
-  sorted.forEach((f, idx) => {
+  sorted.forEach((f) => {
     const isSel = (prefs.font || "default") === f.id;
     const isFav = favSet.has(f.id);
     const row = mk("button", "font-radio-row" + (isSel ? " on" : ""));
@@ -2621,13 +2404,10 @@ function applyVisualPrefs() {
   r.setProperty("--glass-tint", prefs.glassTint || "rgba(96, 165, 250, 0.12)");
   r.setProperty("--anim-speed", String(prefs.animSpeed ?? 1));
 
-  // 多言語ごとの最適フォントフォールバック合成
   const fObj = FONT_LIST.find((x) => x.id === (prefs.font || "default")) || FONT_LIST[0];
   const langFallback = LANG_FONT_FALLBACKS[prefs.lang] || LANG_FONT_FALLBACKS.ja;
-  const combinedFont = `${fObj.stack}, ${langFallback}`;
-  r.setProperty("--app-font", combinedFont);
+  r.setProperty("--app-font", `${fObj.stack}, ${langFallback}`);
 
-  // タイポグラフィ数値パラメータ適用
   const tSize = Number(prefs.typoSize) || 15;
   const tWeight = Number(prefs.typoWeight) || 500;
   const tSpacing = Number(prefs.typoSpacing ?? 0.01);
@@ -3114,7 +2894,7 @@ function renderNowStatusBar() {
 }
 
 /* =========================================================
-   逆算アラーム
+   逆算アラーム（微調整ボタン・+30分・ライブカウントダウン）
    ========================================================= */
 let alarmTickTimer = null;
 let alarmRung = false;
@@ -3502,7 +3282,7 @@ let calYear = new Date().getFullYear();
 let calMonth = new Date().getMonth();
 let calSelDate = new Date().toISOString().slice(0, 10);
 let calSelColor = "#1F4D3A";
-let calSelLabelName = "定期・予定";
+let calSelLabelName = "定期";
 
 function renderCalendar() {
   const grid = $("calDays");
@@ -3600,7 +3380,7 @@ function renderCalendar() {
 }
 
 /* =========================================================
-   フレンド申請・承認・消す・ブロック管理（デモなし）
+   フレンド申請・承認・消す・ブロック管理（botなし）
    ========================================================= */
 function getFriendState() {
   return JSON.parse(localStorage.getItem("novi_friend_mgmt") || "null") || {
@@ -3689,7 +3469,7 @@ function renderFriendManageLists() {
 }
 
 /* =========================================================
-   グループ・友だち・チャット（デモなし・勝手な既読なし）
+   グループ・友だち・チャット（botなし・勝手な既読なし）
    ========================================================= */
 const GRP_BADGES = ["🌌", "👑", "🎧", "🎮", "📚", "🔥", "✨", "💎"];
 let grpEditId = null;
@@ -3731,7 +3511,13 @@ function formatCallDuration(sec) {
 }
 
 function getChatStore() {
-  return JSON.parse(localStorage.getItem("novi_chats") || "{}");
+  const raw = JSON.parse(localStorage.getItem("novi_chats") || "{}");
+  // 旧デモデータ（novi_bot / demo_room）があれば自動除外
+  delete raw.demo_room;
+  Object.keys(raw).forEach((k) => {
+    if (raw[k]?.peerId === "novi_bot") delete raw[k];
+  });
+  return raw;
 }
 
 function saveChatStore(store) {
@@ -4195,6 +3981,76 @@ function renderAdminPanel() {
 }
 
 /* =========================================================
+   下部ナビゲーション「長押しスライドナビゲーション」
+   ========================================================= */
+function initBottomNavLongPressSlide() {
+  const nav = $("bottomNav");
+  if (!nav) return;
+
+  let longPressTimer = null;
+  let isSlideMode = false;
+  let hoveredBtn = null;
+
+  const getBtnAtX = (clientX) => {
+    const btns = Array.from(nav.querySelectorAll("button[data-v]"));
+    for (const b of btns) {
+      const rect = b.getBoundingClientRect();
+      if (clientX >= rect.left && clientX <= rect.right) return b;
+    }
+    return null;
+  };
+
+  const setSlideHighlight = (targetBtn) => {
+    nav.querySelectorAll("button[data-v]").forEach((b) => {
+      b.classList.toggle("slide-hover", b === targetBtn);
+    });
+    hoveredBtn = targetBtn;
+  };
+
+  nav.addEventListener("pointerdown", (e) => {
+    const startBtn = e.target.closest("button[data-v]");
+    if (!startBtn) return;
+    isSlideMode = false;
+    hoveredBtn = startBtn;
+
+    clearTimeout(longPressTimer);
+    longPressTimer = setTimeout(() => {
+      isSlideMode = true;
+      nav.classList.add("sliding");
+      if (navigator.vibrate) {
+        try { navigator.vibrate(25); } catch (_) {}
+      }
+      setSlideHighlight(startBtn);
+    }, 360);
+  });
+
+  nav.addEventListener("pointermove", (e) => {
+    if (!isSlideMode) return;
+    const hit = getBtnAtX(e.clientX);
+    if (hit && hit !== hoveredBtn) {
+      if (navigator.vibrate) {
+        try { navigator.vibrate(10); } catch (_) {}
+      }
+      setSlideHighlight(hit);
+    }
+  });
+
+  const finishPointer = () => {
+    clearTimeout(longPressTimer);
+    if (isSlideMode && hoveredBtn && hoveredBtn.dataset.v) {
+      go(hoveredBtn.dataset.v, true);
+    }
+    isSlideMode = false;
+    hoveredBtn = null;
+    nav.classList.remove("sliding");
+    nav.querySelectorAll("button[data-v]").forEach((b) => b.classList.remove("slide-hover"));
+  };
+
+  nav.addEventListener("pointerup", finishPointer);
+  nav.addEventListener("pointercancel", finishPointer);
+}
+
+/* =========================================================
    初期化イベント登録
    ========================================================= */
 function init() {
@@ -4207,6 +4063,7 @@ function init() {
     renderFontRadioList();
     updateAlarmPreviewHint();
     checkAllPermissionsStatus();
+    initBottomNavLongPressSlide();
 
     const pad = $("lockPad");
     if (pad) {
@@ -4235,7 +4092,6 @@ function init() {
       });
     }
 
-    // オンボーディング画面のパスワード表示・非表示切り替え
     document.querySelectorAll("[data-pw-toggle]").forEach((btn) => {
       btn.onclick = () => {
         const inp = $(btn.dataset.pwToggle);
@@ -4367,7 +4223,6 @@ function init() {
     if ($("btnLinkGoogle")) $("btnLinkGoogle").onclick = () => signInOAuth("google");
     if ($("btnLinkDiscord")) $("btnLinkDiscord").onclick = () => signInOAuth("discord");
 
-    // 2段階認証（TOTP）登録＆検証
     if ($("btnEnrollTotp")) {
       $("btnEnrollTotp").onclick = async () => {
         if (!sb) return;
@@ -4404,7 +4259,6 @@ function init() {
       };
     }
 
-    // メールアドレス変更
     if ($("btnAccUpdateEmail")) {
       $("btnAccUpdateEmail").onclick = async () => {
         const nextMail = ($("accNewEmailIn")?.value || "").trim();
@@ -4418,16 +4272,12 @@ function init() {
       };
     }
 
-    // 現在のパスワード確認後に新しいパスワードへ更新
     const updateAccountPasswordWithCurrent = async (curPass, newPass) => {
       if (!curPass) return alert("現在のパスワードを入力してください");
       if (!newPass || newPass.length < 6) return alert("新しいパスワードは6文字以上にしてください");
       if (!sb || !currentUserEmail) return alert("ログイン状態を確認してください");
 
-      const { error: authErr } = await sb.auth.signInWithPassword({
-        email: currentUserEmail,
-        password: curPass
-      });
+      const { error: authErr } = await sb.auth.signInWithPassword({ email: currentUserEmail, password: curPass });
       if (authErr) {
         if ($("accPassMsg")) { $("accPassMsg").className = "msg err"; $("accPassMsg").textContent = "現在のパスワードが正しくありません"; }
         return;
@@ -4462,7 +4312,6 @@ function init() {
       };
     }
 
-    // パスワード入力後のアカウント削除
     const runPasswordVerifiedDelete = async () => {
       const pw = ($("delConfirmPassIn")?.value || "").trim();
       const msgEl = $("delAccMsg");
@@ -4489,13 +4338,8 @@ function init() {
     };
 
     if ($("btnExecDeleteAcc")) $("btnExecDeleteAcc").onclick = runPasswordVerifiedDelete;
-    if ($("btnAdmDeleteAcc")) {
-      $("btnAdmDeleteAcc").onclick = () => {
-        $("delConfirmPassIn")?.focus();
-      };
-    }
+    if ($("btnAdmDeleteAcc")) $("btnAdmDeleteAcc").onclick = () => $("delConfirmPassIn")?.focus();
 
-    // ナビ・FAB（明示的ホーム遷移のみ許可）
     document.querySelectorAll("#bottomNav button").forEach((btn) => {
       btn.onclick = () => go(btn.dataset.v, true);
     });
@@ -4503,7 +4347,6 @@ function init() {
       $("fabCreate").onclick = () => { go("home", true); $("moodText")?.focus(); };
     }
 
-    // 設定画面開閉・検索・直下展開
     const openSettings = () => {
       if (curView !== "settings") settingsReturnView = curView;
       go("settings");
@@ -4533,10 +4376,7 @@ function init() {
       };
     });
 
-    // タイポグラフィカスタマイズ制御（検索・カテゴリ・スライダー・初期設定リセット）
-    if ($("fontSearchIn")) {
-      $("fontSearchIn").oninput = () => renderFontRadioList();
-    }
+    if ($("fontSearchIn")) $("fontSearchIn").oninput = () => renderFontRadioList();
     document.querySelectorAll("#fontCatChips button").forEach((btn) => {
       btn.onclick = () => {
         document.querySelectorAll("#fontCatChips button").forEach((b) => b.classList.toggle("on", b === btn));
@@ -4545,30 +4385,10 @@ function init() {
       };
     });
 
-    if ($("rngTypoSize")) {
-      $("rngTypoSize").oninput = (e) => {
-        prefs.typoSize = Number(e.target.value) || 15;
-        applyVisualPrefs();
-      };
-    }
-    if ($("rngTypoWeight")) {
-      $("rngTypoWeight").oninput = (e) => {
-        prefs.typoWeight = Number(e.target.value) || 500;
-        applyVisualPrefs();
-      };
-    }
-    if ($("rngTypoSpacing")) {
-      $("rngTypoSpacing").oninput = (e) => {
-        prefs.typoSpacing = Number(e.target.value);
-        applyVisualPrefs();
-      };
-    }
-    if ($("rngTypoLine")) {
-      $("rngTypoLine").oninput = (e) => {
-        prefs.typoLine = Number(e.target.value) || 1.5;
-        applyVisualPrefs();
-      };
-    }
+    if ($("rngTypoSize")) $("rngTypoSize").oninput = (e) => { prefs.typoSize = Number(e.target.value) || 15; applyVisualPrefs(); };
+    if ($("rngTypoWeight")) $("rngTypoWeight").oninput = (e) => { prefs.typoWeight = Number(e.target.value) || 500; applyVisualPrefs(); };
+    if ($("rngTypoSpacing")) $("rngTypoSpacing").oninput = (e) => { prefs.typoSpacing = Number(e.target.value); applyVisualPrefs(); };
+    if ($("rngTypoLine")) $("rngTypoLine").oninput = (e) => { prefs.typoLine = Number(e.target.value) || 1.5; applyVisualPrefs(); };
     if ($("btnResetTypo")) {
       $("btnResetTypo").onclick = () => {
         Object.assign(prefs, DEFAULT_TYPO);
@@ -4782,7 +4602,6 @@ function init() {
       };
     }
 
-    // プロフィール編集＆画像トリミング・ドラッグズーム
     if ($("btnOpenProfEdit")) {
       $("btnOpenProfEdit").onclick = () => { $("pt-show")?.classList.add("hidden"); $("pt-edit")?.classList.remove("hidden"); };
     }
@@ -4871,7 +4690,6 @@ function init() {
       };
     }
 
-    // オンライン／オフライン＆今してるよステータス
     const presetBox = $("nowPresetChips");
     if (presetBox) {
       NOW_PRESETS.forEach((p) => {
@@ -4915,7 +4733,6 @@ function init() {
     }
     refreshNowTelemetry();
 
-    // ホームムード投稿
     const moodBox = $("moodChips");
     let selectedMood = MOODS[0];
     if (moodBox) {
@@ -4947,7 +4764,7 @@ function init() {
     }
     if ($("btnRefreshFeed")) $("btnRefreshFeed").onclick = loadFeed;
 
-    // 便利ツール
+    // 便利ツール＆逆算アラーム操作強化
     document.querySelectorAll("#toolTabs button").forEach((b) => {
       b.onclick = () => {
         document.querySelectorAll("#toolTabs button").forEach((x) => x.classList.toggle("on", x === b));
@@ -4976,6 +4793,34 @@ function init() {
     document.querySelectorAll("[data-quicktime]").forEach((btn) => {
       btn.onclick = () => {
         if ($("alarmTarget")) $("alarmTarget").value = btn.dataset.quicktime;
+        updateAlarmPreviewHint();
+      };
+    });
+
+    if ($("btnAlarmPlus30")) {
+      $("btnAlarmPlus30").onclick = () => {
+        const d = new Date(Date.now() + 30 * 60000);
+        if ($("alarmTarget")) {
+          $("alarmTarget").value = `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+        }
+        updateAlarmPreviewHint();
+      };
+    }
+
+    document.querySelectorAll("[data-adj-travel]").forEach((btn) => {
+      btn.onclick = () => {
+        const delta = Number(btn.dataset.adjTravel) || 0;
+        const cur = parseInt($("alarmTravel")?.value || "0", 10);
+        if ($("alarmTravel")) $("alarmTravel").value = String(Math.max(0, cur + delta));
+        updateAlarmPreviewHint();
+      };
+    });
+
+    document.querySelectorAll("[data-adj-prep]").forEach((btn) => {
+      btn.onclick = () => {
+        const delta = Number(btn.dataset.adjPrep) || 0;
+        const cur = parseInt($("alarmPrep")?.value || "0", 10);
+        if ($("alarmPrep")) $("alarmPrep").value = String(Math.max(0, cur + delta));
         updateAlarmPreviewHint();
       };
     });
@@ -5078,7 +4923,6 @@ function init() {
       };
     }
 
-    // メモ帳・共有メモ・カレンダー
     document.querySelectorAll("#memoMainTabs button").forEach((b) => {
       b.onclick = () => {
         document.querySelectorAll("#memoMainTabs button").forEach((x) => x.classList.toggle("on", x === b));
@@ -5147,15 +4991,31 @@ function init() {
       };
     }
 
+    // カレンダーラベル色選択＆グリーン名入力同期
     document.querySelectorAll("#calLabelChips button").forEach((btn) => {
       btn.onclick = () => {
         document.querySelectorAll("#calLabelChips button").forEach((b) => b.classList.toggle("on", b === btn));
         calSelColor = btn.dataset.calcol;
-        calSelLabelName = btn.dataset.callbl;
+        const greenCustom = ($("calGreenNameIn")?.value || "").trim();
+        if (calSelColor === "#1F4D3A" && greenCustom) {
+          calSelLabelName = greenCustom;
+        } else {
+          calSelLabelName = btn.dataset.callbl;
+        }
         if ($("calCustomColIn")) $("calCustomColIn").value = calSelColor;
         if ($("calLabelNameIn")) $("calLabelNameIn").value = calSelLabelName;
       };
     });
+
+    if ($("calGreenNameIn")) {
+      $("calGreenNameIn").oninput = (e) => {
+        const gName = (e.target.value || "").trim();
+        if (calSelColor === "#1F4D3A" && gName && $("calLabelNameIn")) {
+          $("calLabelNameIn").value = gName;
+          calSelLabelName = gName;
+        }
+      };
+    }
 
     if ($("calCustomColIn")) {
       $("calCustomColIn").oninput = (e) => { calSelColor = e.target.value; };
@@ -5167,8 +5027,10 @@ function init() {
       $("btnAddCalEv").onclick = () => {
         const title = ($("calEvTitle")?.value || "").trim();
         const time = $("calEvTime")?.value || "";
-        const labelName = ($("calLabelNameIn")?.value || "").trim() || calSelLabelName || "予定";
         const color = $("calCustomColIn")?.value || calSelColor || "#1F4D3A";
+        const greenName = ($("calGreenNameIn")?.value || "").trim();
+        let labelName = ($("calLabelNameIn")?.value || "").trim() || calSelLabelName || "予定";
+        if (color === "#1F4D3A" && greenName) labelName = greenName;
         if (!title) return;
         const evs = JSON.parse(localStorage.getItem("novi_cal_events") || "[]");
         evs.push({ date: calSelDate, title, time, color, labelName });
@@ -5178,7 +5040,6 @@ function init() {
       };
     }
 
-    // 友だちタブ・フレンド追加・QR更新・振って追加・グループ作成
     document.querySelectorAll("#fTabs button").forEach((btn) => {
       btn.onclick = () => {
         document.querySelectorAll("#fTabs button").forEach((b) => b.classList.toggle("on", b === btn));
@@ -5187,9 +5048,7 @@ function init() {
       };
     });
 
-    if ($("btnRefreshMyQr")) {
-      $("btnRefreshMyQr").onclick = () => renderQrCard(true);
-    }
+    if ($("btnRefreshMyQr")) $("btnRefreshMyQr").onclick = () => renderQrCard(true);
 
     if ($("btnSearchUser")) {
       $("btnSearchUser").onclick = () => {
@@ -5306,7 +5165,6 @@ function init() {
       };
     }
 
-    // チャット送信・入力中表示・リプライ・長押し・写真拡大ピンチズーム・動画・音声録音
     if ($("chBack")) $("chBack").onclick = () => stepBackOnceGuarded();
     let typingResetTimer = null;
     if ($("chInput")) {
@@ -5369,7 +5227,6 @@ function init() {
       };
     }
 
-    // メディア全画面表示＆ピンチズーム操作
     if ($("photoViewerClose")) $("photoViewerClose").onclick = () => $("photoViewerModal")?.classList.add("hidden");
     const pvModal = $("photoViewerModal");
     if (pvModal) {
