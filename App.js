@@ -41,6 +41,27 @@ async function ensureAndroidChannels(Notifications) {
   } catch (_) {}
 }
 
+async function scheduleChannelNotification(Notifications, { title, body, channelId }) {
+  if (!Notifications) return;
+  const isCall = channelId === "novi-calls";
+  const trigger = Platform.OS === "android"
+    ? {
+        channelId: isCall ? "novi-calls" : "novi-messages",
+        seconds: 1,
+        repeats: false,
+      }
+    : null;
+
+  await Notifications.scheduleNotificationAsync({
+    content: {
+      title: title || (isCall ? "通話着信" : "新着メッセージ"),
+      body: body || "",
+      sound: "default",
+    },
+    trigger,
+  });
+}
+
 export default function App() {
   const webViewRef = useRef(null);
   const [hasError, setHasError] = useState(false);
@@ -102,35 +123,23 @@ export default function App() {
         await ensureAndroidChannels(Notifications);
 
         if (data.type === "TEST_NOTIFY_CHANNELS") {
-          await Notifications.scheduleNotificationAsync({
-            content: {
-              title: "NOVI メッセージ通知",
-              body: "メッセージチャンネル登録完了",
-              sound: "default",
-            },
-            trigger: Platform.OS === "android" ? { channelId: "novi-messages" } : null,
+          await scheduleChannelNotification(Notifications, {
+            title: "NOVI メッセージ通知",
+            body: "メッセージ通知テスト",
+            channelId: "novi-messages",
           });
-          await Notifications.scheduleNotificationAsync({
-            content: {
-              title: "NOVI 通話通知",
-              body: "通話チャンネル登録完了",
-              sound: "default",
-            },
-            trigger: Platform.OS === "android" ? { channelId: "novi-calls" } : null,
+          await scheduleChannelNotification(Notifications, {
+            title: "NOVI 通話通知",
+            body: "通話通知テスト",
+            channelId: "novi-calls",
           });
         }
       } else if (data.type === "NOTIFY") {
         await ensureAndroidChannels(Notifications);
-        const isCall = data.channel === "call";
-        await Notifications.scheduleNotificationAsync({
-          content: {
-            title: data.title || (isCall ? "通話着信" : "新着メッセージ"),
-            body: data.body || "",
-            sound: "default",
-          },
-          trigger: Platform.OS === "android"
-            ? { channelId: isCall ? "novi-calls" : "novi-messages" }
-            : null,
+        await scheduleChannelNotification(Notifications, {
+          title: data.title,
+          body: data.body,
+          channelId: data.channel === "call" ? "novi-calls" : "novi-messages",
         });
       }
     } catch (_) {}
