@@ -1377,8 +1377,8 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center">
           <div>
-            <div style="font-weight:700;font-size:13.5px">現在のバージョン：<span id="appVersionLbl">v3.3.1</span></div>
-            <div class="note" id="appUpdateStatusLbl">v3.3.1</div>
+            <div style="font-weight:700;font-size:13.5px">現在のバージョン：<span id="appVersionLbl">v3.3.2</span></div>
+            <div class="note" id="appUpdateStatusLbl">v3.3.2</div>
           </div>
           <button id="btnCheckUpdateApply" class="refresh" type="button">更新確認・適用</button>
         </div>
@@ -3957,7 +3957,7 @@ var qrcode = function() {
 
 </script>
 <script>
-const DEFAULT_APP_VERSION = "v3.3.1";
+const DEFAULT_APP_VERSION = "v3.3.2";
 let APP_VERSION = DEFAULT_APP_VERSION;
 const SUPABASE_URL = "https://wnfcdvcxmcknngszqgby.supabase.co";
 const SUPABASE_KEY = "sb_publishable_lwUdAZRr69ZFUQxPVPVGgA_l9Z9eSLL";
@@ -4645,7 +4645,7 @@ function renderViewOnly(view) {
 
   if (view === "home") loadFeed();
   if (view === "memo") { renderMemos(); renderSharedMemoFriends(); renderSharedMemos(); renderCalendar(); }
-  if (view === "friends") { renderChatList(); renderFriendList(); renderFriendManageLists(); renderQrCard(); }
+  if (view === "friends") { renderChatList(); renderFriendList(); renderFriendManageLists(); renderQrCard(); syncFriendRequestsFromDb(); syncMessagesFromDb(); }
   if (view === "tools") { renderCapsules(); updateAlarmPreviewHint(); }
   if (view === "alerts") renderNotifs();
   if (view === "settings") {
@@ -4848,6 +4848,7 @@ function initBgCanvas() {
    ========================================================= */
 let profileSyncChannel = null;
 let friendReqChannel = null;
+let friendDbChannel = null;
 let messageSyncChannel = null;
 const outboundSignalChannels = new Map();
 
@@ -5009,38 +5010,218 @@ async function handleIncomingFriendRequestPayload(payload) {
   renderFriendManageLists();
 }
 
-async function loadPendingFriendRequestsFromDb() {
-  if (!sb || !me) return;
+let liveSyncTimer = null;
+let friendSyncInFlight = false;
+let messageDbSyncInFlight = false;
+
+function ensureFriendChatRoom(peer) {
+  if (!peer?.novi_id || !peer?.user_id) return null;
+  const store = getChatStore();
+  const rid = "room_" + peer.novi_id;
+  if (!store[rid]) {
+    store[rid] = {
+      id: rid,
+      peerId: peer.novi_id,
+      peerUid: peer.user_id,
+      name: peer.username || peer.novi_id,
+      avatar_url: peer.avatar_url || "",
+      isGroup: false,
+      messages: []
+    };
+  } else {
+    store[rid].peerUid = peer.user_id;
+    store[rid].name = peer.username || store[rid].name;
+    store[rid].avatar_url = peer.avatar_url || store[rid].avatar_url || "";
+  }
+  saveChatStore(store);
+  return store[rid];
+}
+
+function addFriendFromProfile(peer) {
+  if (!peer?.novi_id || !peer?.user_id || peer.user_id === me) return false;
+  const dir = getFriendsDirectory();
+  const already = !!dir[peer.novi_id];
+  dir[peer.novi_id] = {
+    user_id: peer.user_id,
+    novi_id: peer.novi_id,
+    username: peer.username || peer.novi_id,
+    avatar_url: peer.avatar_url || "",
+    online_status: peer.online_status === true,
+    last_active: peer.last_active || ""
+  };
+  saveFriendsDirectory(dir);
+  ensureFriendChatRoom(dir[peer.novi_id]);
+  return !already;
+}
+
+async function syncFriendRequestsFromDb() {
+  if (!sb || !me || friendSyncInFlight) return;
+  friendSyncInFlight = true;
   try {
     const { data, error } = await sb.from("friend_requests")
-      .select("from_user, to_user")
-      .eq("to_user", me);
-    if (error || !Array.isArray(data) || !data.length) return;
+      .select("from_user, to_user, status")
+      .or(`from_user.eq.${me},to_user.eq.${me}`);
+    if (error || !Array.isArray(data)) return;
+
+    const peerIds = [...new Set(data.map((r) => r.from_user === me ? r.to_user : r.from_user).filter(Boolean))];
+    let profiles = [];
+    if (peerIds.length) {
+      const res = await sb.from("profiles")
+        .select("user_id, novi_id, username, avatar_url, online_status, last_active")
+        .in("user_id", peerIds);
+      if (!res.error && Array.isArray(res.data)) profiles = res.data;
+    }
+    const byUid = new Map(profiles.map((x) => [x.user_id, x]));
     const st = getFriendState();
-    let changed = false;
+    const incomingPending = [];
+    const outgoingPending = [];
+    let becameFriends = [];
+
     for (const row of data) {
-      if (!row.from_user || row.from_user === me) continue;
-      if (isFriendPeer("", row.from_user)) continue;
-      if (st.pendingIn.some((x) => x.fromUid === row.from_user)) continue;
-      const { data: sender } = await sb.from("profiles")
-        .select("user_id, novi_id, username, avatar_url")
-        .eq("user_id", row.from_user)
-        .maybeSingle();
-      if (!sender?.novi_id) continue;
-      st.pendingIn.unshift({
-        id: "req_" + row.from_user.slice(0, 8),
-        fromUid: row.from_user,
-        noviId: sender.novi_id,
-        name: sender.username || sender.novi_id,
-        avatar_url: sender.avatar_url || ""
-      });
-      changed = true;
+      const peerUid = row.from_user === me ? row.to_user : row.from_user;
+      const peer = byUid.get(peerUid);
+      if (!peer?.novi_id) continue;
+      const status = String(row.status || "pending").toLowerCase();
+      if (status === "accepted") {
+        if (addFriendFromProfile(peer)) becameFriends.push(peer);
+      } else if (row.to_user === me) {
+        if (!isFriendPeer(peer.novi_id, peerUid)) {
+          incomingPending.push({
+            id: "req_" + peerUid.slice(0, 8),
+            fromUid: peerUid,
+            noviId: peer.novi_id,
+            name: peer.username || peer.novi_id,
+            avatar_url: peer.avatar_url || ""
+          });
+        }
+      } else if (row.from_user === me) {
+        if (!isFriendPeer(peer.novi_id, peerUid)) {
+          outgoingPending.push({
+            toUid: peerUid,
+            noviId: peer.novi_id,
+            name: peer.username || peer.novi_id,
+            avatar_url: peer.avatar_url || ""
+          });
+        }
+      }
+    }
+
+    const beforeIn = st.pendingIn.map((x) => x.fromUid).join(",");
+    const beforeOut = st.pendingOut.map((x) => x.toUid).join(",");
+    st.pendingIn = incomingPending;
+    st.pendingOut = outgoingPending;
+    saveFriendState(st);
+    if (beforeIn !== incomingPending.map((x) => x.fromUid).join(",") && incomingPending.length) {
+      const newest = incomingPending[0];
+      triggerInAppNotification("friend_request", `🤝 ${newest.name || newest.noviId} からフレンド申請が届きました`);
+    }
+    becameFriends.forEach((peer) => {
+      triggerInAppNotification("friend_request", `🤝 ${peer.username || peer.novi_id} とフレンドになりました`);
+    });
+    renderFriendManageLists();
+    renderFriendList();
+    renderChatList();
+  } catch (_) {
+  } finally {
+    friendSyncInFlight = false;
+  }
+}
+
+async function loadPendingFriendRequestsFromDb() {
+  return syncFriendRequestsFromDb();
+}
+
+async function syncMessagesFromDb() {
+  if (!sb || !me || messageDbSyncInFlight) return;
+  messageDbSyncInFlight = true;
+  try {
+    const { data: convs, error: convErr } = await sb.from("conversations")
+      .select("id, user_a, user_b")
+      .or(`user_a.eq.${me},user_b.eq.${me}`);
+    if (convErr || !Array.isArray(convs) || !convs.length) return;
+    const dir = getFriendsDirectory();
+    const friendByUid = new Map(Object.values(dir).filter((f) => f.user_id).map((f) => [f.user_id, f]));
+    const usable = convs.filter((c) => friendByUid.has(c.user_a === me ? c.user_b : c.user_a));
+    if (!usable.length) return;
+    const convIds = usable.map((c) => c.id);
+    const { data: rows, error } = await sb.from("messages")
+      .select("id, conversation_id, sender, content, created_at")
+      .in("conversation_id", convIds)
+      .order("created_at", { ascending: false })
+      .limit(300);
+    if (error || !Array.isArray(rows)) return;
+
+    const store = getChatStore();
+    let changed = false;
+    const notifications = [];
+    for (const conv of usable) {
+      const peerUid = conv.user_a === me ? conv.user_b : conv.user_a;
+      const friend = friendByUid.get(peerUid);
+      const rid = "room_" + friend.novi_id;
+      if (!store[rid]) {
+        store[rid] = {
+          id: rid, peerId: friend.novi_id, peerUid,
+          name: friend.username || friend.novi_id,
+          avatar_url: friend.avatar_url || "",
+          isGroup: false, convId: conv.id, messages: []
+        };
+        changed = true;
+      }
+      store[rid].peerUid = peerUid;
+      store[rid].convId = conv.id;
+      store[rid].messages = store[rid].messages || [];
+      const known = new Set(store[rid].messages.map((m) => m.dbId).filter(Boolean));
+      const convRows = rows.filter((r) => r.conversation_id === conv.id).reverse();
+      for (const row of convRows) {
+        if (!row.id || known.has(row.id)) continue;
+        const d = new Date(row.created_at || Date.now());
+        const mine = row.sender === me;
+        const isOpen = chat.id === rid && document.visibilityState === "visible";
+        store[rid].messages.push({
+          dbId: row.id,
+          mine,
+          text: row.content,
+          time: `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`,
+          read: mine ? false : isOpen
+        });
+        known.add(row.id);
+        changed = true;
+        if (!mine && !isOpen && Date.now() - d.getTime() < 120000) {
+          notifications.push({ name: store[rid].name, content: row.content });
+        }
+      }
     }
     if (changed) {
-      saveFriendState(st);
-      renderFriendManageLists();
+      saveChatStore(store);
+      if (chat.id && store[chat.id]) {
+        chat.messages = store[chat.id].messages || [];
+        renderChatMessages();
+      }
+      renderChatList();
+      renderFriendList();
+      notifications.slice(-3).forEach((n) => {
+        const preview = String(n.content || "").startsWith("data:image") ? "📷 写真" : String(n.content || "");
+        triggerInAppNotification("message", `💬 ${n.name}: ${preview}`);
+      });
     }
-  } catch (_) {}
+  } catch (_) {
+  } finally {
+    messageDbSyncInFlight = false;
+  }
+}
+
+function startLiveSyncPolling() {
+  stopLiveSyncPolling();
+  const tick = () => {
+    if (!me || document.visibilityState !== "visible") return;
+    syncFriendRequestsFromDb();
+    syncMessagesFromDb();
+  };
+  liveSyncTimer = setInterval(tick, 4000);
+  setTimeout(tick, 600);
+}
+function stopLiveSyncPolling() {
+  if (liveSyncTimer) { clearInterval(liveSyncTimer); liveSyncTimer = null; }
 }
 
 function handleIncomingFriendAcceptPayload(payload) {
@@ -5059,6 +5240,7 @@ function handleIncomingFriendAcceptPayload(payload) {
       last_active: payload.last_active || ""
     };
     saveFriendsDirectory(dir);
+    ensureFriendChatRoom(dir[payload.fromNoviId]);
   }
   st.pendingOut = st.pendingOut.filter((x) => x.toUid !== payload.fromUid);
   saveFriendState(st);
@@ -5076,9 +5258,9 @@ function handleIncomingFriendRejectPayload(payload) {
   renderFriendManageLists();
 }
 
-function initGlobalRealtimeProfileSync() {
+async function initGlobalRealtimeProfileSync() {
   if (!sb || !me) return;
-  ensureRealtimeAuth();
+  await ensureRealtimeAuth();
 
   if (profileSyncChannel) sb.removeChannel(profileSyncChannel);
   profileSyncChannel = sb.channel("novi-global-profile-sync")
@@ -5111,6 +5293,13 @@ function initGlobalRealtimeProfileSync() {
     })
     .on("broadcast", { event: "friend_reject" }, ({ payload }) => {
       handleIncomingFriendRejectPayload(payload);
+    })
+    .subscribe();
+
+  if (friendDbChannel) sb.removeChannel(friendDbChannel);
+  friendDbChannel = sb.channel("novi-friend-requests-db")
+    .on("postgres_changes", { event: "*", schema: "public", table: "friend_requests" }, () => {
+      syncFriendRequestsFromDb();
     })
     .subscribe();
 
@@ -5201,6 +5390,8 @@ document.addEventListener("visibilitychange", () => {
   setAppActivePresence(vis);
   if (vis) {
     syncAllProfilesFromServer();
+    syncFriendRequestsFromDb();
+    syncMessagesFromDb();
     if (me && !$("app")?.classList.contains("hidden")) checkLockScreen();
   }
 });
@@ -5294,12 +5485,14 @@ function startPresenceHeartbeat() {
 }
 function cleanupRealtimeChannels() {
   if (!sb) return;
-  [profileSyncChannel, friendReqChannel, messageSyncChannel, callChannel, shakeChan].forEach((ch) => {
+  [profileSyncChannel, friendReqChannel, friendDbChannel, messageSyncChannel, callChannel, shakeChan].forEach((ch) => {
     if (ch) { try { sb.removeChannel(ch); } catch (_) {} }
   });
   profileSyncChannel = null;
   friendReqChannel = null;
+  friendDbChannel = null;
   messageSyncChannel = null;
+  stopLiveSyncPolling();
   callChannel = null;
   shakeChan = null;
   outboundSignalChannels.forEach((ch) => { try { sb.removeChannel(ch); } catch (_) {} });
@@ -5524,6 +5717,7 @@ async function showApp(user) {
     initGlobalRealtimeProfileSync();
     syncAllProfilesFromServer();
     loadPendingFriendRequestsFromDb();
+    startLiveSyncPolling();
     checkSystemStatus();
   } finally {
     if (showAppInProgressFor === user.id) showAppInProgressFor = null;
@@ -6458,6 +6652,7 @@ function renderFriendManageLists() {
           last_active: ""
         };
         saveFriendsDirectory(latestDir);
+        ensureFriendChatRoom(latestDir[rq.noviId]);
         const latestSt = getFriendState();
         latestSt.pendingIn = latestSt.pendingIn.filter((x) => x.fromUid !== rq.fromUid);
         saveFriendState(latestSt);
