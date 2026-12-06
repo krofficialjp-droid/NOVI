@@ -4994,14 +4994,21 @@ function init() {
     bindSwitch("swNotifVib", "notifVib");
     bindSwitch("swParticles", "particles");
 
-    if ($("btnReqOsNotif")) {
-      $("btnReqOsNotif").onclick = async () => {
-        if ("Notification" in window) {
-          await Notification.requestPermission();
-          checkAllPermissionsStatus();
+    const triggerNativeNotifChannelSetup = async () => {
+      try {
+        if (window.ReactNativeWebView && typeof window.ReactNativeWebView.postMessage === "function") {
+          window.ReactNativeWebView.postMessage(JSON.stringify({ type: "TEST_NOTIFY_CHANNELS" }));
         }
-      };
-    }
+      } catch (_) {}
+      if ("Notification" in window && typeof Notification.requestPermission === "function") {
+        try { await Notification.requestPermission(); } catch (_) {}
+      }
+      if ($("permNotifSt")) $("permNotifSt").textContent = "通知チャンネル送信済み（1〜2秒後に通知バーを確認）";
+      if ($("osNotifStatusTxt")) $("osNotifStatusTxt").textContent = "端末通知リクエストを送信しました";
+    };
+
+    if ($("btnReqOsNotif")) $("btnReqOsNotif").onclick = triggerNativeNotifChannelSetup;
+    if ($("btnPermNotif")) $("btnPermNotif").onclick = triggerNativeNotifChannelSetup;
 
     if ($("btnPermCam")) {
       $("btnPermCam").onclick = async () => {
@@ -5022,14 +5029,6 @@ function init() {
           if ($("permMicSt")) $("permMicSt").textContent = "許可済み";
         } catch (_) {
           if ($("permMicSt")) $("permMicSt").textContent = "拒否または未対応";
-        }
-      };
-    }
-    if ($("btnPermNotif")) {
-      $("btnPermNotif").onclick = async () => {
-        if ("Notification" in window) {
-          await Notification.requestPermission();
-          checkAllPermissionsStatus();
         }
       };
     }
