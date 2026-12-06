@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>NOVI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -701,7 +701,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
   <div class="card">
     <div class="tabs" id="authTabs">
       <button type="button" class="on" data-mode="login">ログイン</button>
-      <button type="button" class="on" data-mode="signup" style="background:transparent">新規登録</button>
+      <button type="button" data-mode="signup" style="background:transparent">新規登録</button>
     </div>
     <div id="signupExtraBox" class="hidden" style="margin-bottom:10px">
       <div class="note">ログインID（英小文字・数字・_ の3〜20文字）</div>
@@ -713,7 +713,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
     <input id="aEmail" type="text" class="in" style="margin-top:4px" placeholder="you@example.com または ID">
     <div class="note" style="margin-top:10px">パスワード</div>
     <div class="pw-box">
-      <input id="aPass" type="password" class="in" placeholder="6文字以上">
+      <input id="aPass" type="password" class="in" placeholder="8文字以上・英字と数字">
       <button type="button" class="pw-eye-btn" data-pw-toggle="aPass" aria-label="パスワード表示切替">👁️</button>
     </div>
     <button id="aSubmit" class="primary" type="button">ログイン</button>
@@ -767,7 +767,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
         </div>
       </div>
       <div class="sec">
-        <h2><span>🌍 みんなのタイムライン</span><button id="btnRefreshFeed" class="refresh" type="button">更新</button></h2>
+        <h2><span>🌍 タイムライン（この端末内）</span><button id="btnRefreshFeed" class="refresh" type="button">更新</button></h2>
         <div id="feedList" class="wg"></div>
       </div>
     </div>
@@ -782,7 +782,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
 
       <div id="tt-alarm" class="card">
         <div style="font-weight:800;font-size:15px;margin-bottom:6px">🚃 逆算アラーム（出発カウントダウン）</div>
-        <div class="note">電車の出発時刻や予定の時刻から、移動時間と準備時間を逆算して「あと何分で向かわないといけないか」をリアルタイムで教えます。</div>
+        <div class="note">電車の出発時刻や予定の時刻から、移動時間と準備時間を逆算して「あと何分で向かわないといけないか」をリアルタイムで教えます。アプリを開いている間だけ動作します。</div>
 
         <div class="chips" style="margin-top:10px">
           <button type="button" class="chip sm2" data-alpreset="commute">🚃 通学・移動（15分+10分）</button>
@@ -882,6 +882,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
       <div id="mm-shared" class="hidden">
         <div class="card" style="margin-bottom:12px">
           <div style="font-weight:800;font-size:15px;margin-bottom:8px">🤝 新しい共有メモを作成</div>
+          <div class="note" style="margin-bottom:8px">現在はこの端末内だけに保存されます。相手にはまだ届きません。</div>
           <input id="smTitle" class="in" placeholder="共有リスト名（例：週末の持ち物リスト）">
           <textarea id="smBody" style="margin-top:8px" placeholder="共有メモ内容..."></textarea>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
@@ -976,8 +977,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
 
         <div class="card" style="margin-bottom:12px;text-align:center">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-            <span class="note">自分のQRコード（あなた専用）</span>
-            <button id="btnRefreshMyQr" class="refresh" type="button">🔄 QR更新</button>
+            <span class="note">自分のQRコード（端末内で生成）</span>
           </div>
           <img id="myQrImg" alt="QR" style="width:148px;height:148px;border-radius:14px;background:#fff;padding:6px;margin:0 auto;display:block">
           <div id="myQrText" class="note" style="margin-top:6px"></div>
@@ -1049,7 +1049,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
           <div class="note" style="font-weight:700;color:var(--text)">📊 あなたの活動分析</div>
           <div class="stat-grid">
             <div class="stat-box"><div class="stat-num" id="insMoods">0</div><div class="stat-lbl">ムード投稿</div></div>
-            <div class="stat-box"><div class="stat-num" id="insReacts">0</div><div class="stat-lbl">もらった共感</div></div>
+            <div class="stat-box"><div class="stat-num" id="insReacts">0</div><div class="stat-lbl">友だち</div></div>
             <div class="stat-box"><div class="stat-num" id="insMoments">0</div><div class="stat-lbl">メモ・記録</div></div>
           </div>
         </div>
@@ -1141,7 +1141,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
 
           <div class="note" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08)">パスワード設定・変更</div>
           <input id="accCurPassIn" type="password" class="in" style="margin-top:6px" placeholder="現在のパスワード">
-          <input id="accNewPassIn" type="password" class="in" style="margin-top:6px" placeholder="新しいパスワード（6文字以上）">
+          <input id="accNewPassIn" type="password" class="in" style="margin-top:6px" placeholder="新しいパスワード（8文字以上・英字と数字）">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px">
             <button id="btnAccUpdatePass" class="refresh" type="button">パスワードを更新</button>
             <button id="btnAccResetLink" type="button" style="background:none;border:0;color:var(--accent);font-size:12px;text-decoration:underline;cursor:pointer">パスワード再設定</button>
@@ -1251,9 +1251,9 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
         </button>
         <div id="inline-privacy" class="ds-inline-panel hidden">
           <div class="trow"><div><div>オンライン状態表示</div><div class="note">オフにすると相手にオフライン表示になります</div></div><div id="swOnline" class="sw on"></div></div>
-          <div class="trow"><div><div>IDで検索されるのを許可</div><div class="note">オフにすると、ID検索で見つからなくなります</div></div><div id="swAllowIdSearch" class="sw on"></div></div>
-          <div class="trow"><div><div>■ 入力中を表示する</div><div class="note">チャットで「入力中･･･」を相手に伝えます</div></div><div id="swShowTyping" class="sw on"></div></div>
-          <div class="trow"><div><div>● 既読を表示する</div><div class="note">メッセージを読んだことが相手に伝わります</div></div><div id="swReadReceipt" class="sw on"></div></div>
+          <div class="trow"><div><div>IDで検索されるのを許可</div><div class="note">検索可否の最終制御はサーバー側設定が必要です</div></div><div id="swAllowIdSearch" class="sw on"></div></div>
+          <div class="trow"><div><div>■ 入力中を表示する</div><div class="note">相手への入力中表示は準備中です</div></div><div id="swShowTyping" class="sw on"></div></div>
+          <div class="trow"><div><div>● 既読を表示する</div><div class="note">既読のサーバー同期は準備中です</div></div><div id="swReadReceipt" class="sw on"></div></div>
         </div>
 
         <button type="button" class="ds-item" data-inline="inline-devices">
@@ -1373,12 +1373,12 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
       <div class="ds-group" style="padding:14px">
         <div class="sys-status-row" style="margin-bottom:10px">
           <span class="sys-status-dot"></span>
-          <span>認証 / データベース / ストレージ / リアルタイム通信: 正常稼働中</span>
+          <span id="sysStatusTxt">接続状態を確認中</span>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center">
           <div>
-            <div style="font-weight:700;font-size:13.5px">現在のバージョン：<span id="appVersionLbl">v3.2.0</span></div>
-            <div class="note" id="appUpdateStatusLbl">最新状態です</div>
+            <div style="font-weight:700;font-size:13.5px">現在のバージョン：<span id="appVersionLbl">v3.3.0</span></div>
+            <div class="note" id="appUpdateStatusLbl">v3.3.0</div>
           </div>
           <button id="btnCheckUpdateApply" class="refresh" type="button">更新確認・適用</button>
         </div>
@@ -1387,7 +1387,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
           <div style="font-weight:700;font-size:13.5px;margin-bottom:6px">📩 運営お問い合わせ（kr.official.jp@gmail.com）</div>
           <input id="inqSubjectIn" class="in" placeholder="件名（例：不具合の報告・要望など）">
           <textarea id="inqBodyIn" style="margin-top:6px" placeholder="お問い合わせ内容をご記入ください..."></textarea>
-          <button id="btnSendInquiryMsg" class="primary" type="button">運営へ送信する</button>
+          <button id="btnSendInquiryMsg" class="primary" type="button">メールアプリで送る</button>
           <div id="inqMsg" class="msg"></div>
         </div>
 
@@ -1395,18 +1395,19 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
       </div>
 
       <div id="dsAdminBlock" class="hidden">
-        <div class="ds-sec-title">運営監視（管理者専用）</div>
+        <div class="ds-sec-title">端末内アカウント確認（管理者専用）</div>
         <div class="ds-group" style="padding:14px">
-          <div style="font-weight:800;font-size:14px;margin-bottom:8px">👑 運営監視パネル（登録メールアドレス一覧）</div>
-          <input id="admNoticeIn" class="in" placeholder="全ユーザーへのお知らせ">
-          <button id="btnAdmSendNotice" class="primary" type="button">お知らせ配信</button>
+          <div style="font-weight:800;font-size:14px;margin-bottom:8px">👑 この端末で使ったアカウント</div>
+          <div class="note" style="margin-bottom:8px">全ユーザー一覧やログイン履歴ではありません。</div>
+          <input id="admNoticeIn" class="in" placeholder="全体お知らせは準備中です" disabled>
+          <button id="btnAdmSendNotice" class="primary" type="button" disabled>お知らせ配信（準備中）</button>
           <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08)">
             <div style="font-weight:700;font-size:13px;margin-bottom:6px">🔑 管理者パスワード変更</div>
-            <input id="admNewPassIn" type="password" class="in" placeholder="新しいパスワード（6文字以上）">
+            <input id="admNewPassIn" type="password" class="in" placeholder="新しいパスワード（8文字以上・英字と数字）">
             <button id="btnAdmPassChange" class="refresh" type="button" style="margin-top:8px">パスワードを更新</button>
           </div>
           <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08)">
-            <div style="font-weight:700;font-size:13px;margin-bottom:6px">📜 登録メールアドレス・アカウント一覧</div>
+            <div style="font-weight:700;font-size:13px;margin-bottom:6px">📜 この端末のアカウントと通知履歴</div>
             <div id="admUsersBox"></div>
           </div>
           <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08)">
@@ -1514,7 +1515,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
 <div class="modal hidden" id="groupModal">
   <div class="card">
     <h2 style="margin-top:0">👥 グループチャット</h2>
-    <div class="note" style="margin-bottom:6px">※1人ではグループを作成できません。招待する友だちを1人以上選択してください。</div>
+    <div class="note" style="margin-bottom:6px">※1人ではグループを作成できません。招待する友だちを1人以上選択してください。現在グループはこの端末内だけに保存されます。</div>
     <input id="grpNameIn" class="in" placeholder="グループ名">
     <input id="grpMonoIn" class="in" style="margin-top:8px" maxlength="2" placeholder="モノグラム文字（例: N）">
     <div style="display:flex;gap:10px;margin-top:10px;align-items:center">
@@ -1629,7 +1630,2334 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
 </div>
 
 <script>
-const DEFAULT_APP_VERSION = "v3.2.0";
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(col * cellSize, row * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript UTF8 Support (optional)
+//
+// Copyright (c) 2011 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+!function(qrcode) {
+
+  //---------------------------------------------------------------------
+  // overwrite qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+
+}(qrcode);
+
+</script>
+<script>
+const DEFAULT_APP_VERSION = "v3.3.0";
 let APP_VERSION = DEFAULT_APP_VERSION;
 const SUPABASE_URL = "https://wnfcdvcxmcknngszqgby.supabase.co";
 const SUPABASE_KEY = "sb_publishable_lwUdAZRr69ZFUQxPVPVGgA_l9Z9eSLL";
@@ -1653,21 +3981,83 @@ let viewStack = ["home"];
 let settingsReturnView = "profile";
 let appInitialized = false;
 let pendingMfaFactorId = null;
+let pendingMfaUser = null;
+let showAppInProgressFor = null;
+let presenceTimer = null;
 let enrollFactorId = null;
 
 let replyTargetMsg = null;
 let longPressTargetIdx = -1;
 
-let prof = JSON.parse(localStorage.getItem("novi_prof_cache") || "null") || {
-  username: "NOVIユーザー",
-  novi_id: "",
-  bio: "よろしくお願いします！",
-  avatar_url: "",
-  cover_url: "",
-  aura: "",
-  acc: "",
-  bgm: ""
-};
+const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+}[ch]));
+
+const ACCOUNT_SCOPED_KEYS = new Set([
+  "novi_prof_cache", "novi_prefs", "novi_pin_hash", "novi_friends_dir",
+  "novi_notifs", "novi_posts", "novi_capsules", "novi_memos",
+  "novi_shared_memos", "novi_cal_events", "novi_friend_mgmt",
+  "novi_chats", "novi_now_state", "novi_alarm_cfg"
+]);
+
+function storageKey(key) {
+  return ACCOUNT_SCOPED_KEYS.has(key) ? `novi_acct:${me || "guest"}:${key}` : key;
+}
+function lsGet(key) {
+  try { return localStorage.getItem(storageKey(key)); } catch (_) { return null; }
+}
+function lsSet(key, value) {
+  try { localStorage.setItem(storageKey(key), value); return true; } catch (_) { return false; }
+}
+function lsRemove(key) {
+  try { localStorage.removeItem(storageKey(key)); } catch (_) {}
+}
+function readJson(key, fallback) {
+  const raw = lsGet(key);
+  if (!raw) return fallback;
+  try { return JSON.parse(raw); } catch (_) { return fallback; }
+}
+function writeJson(key, value) {
+  return lsSet(key, JSON.stringify(value));
+}
+function clearAccountLocalData(userId) {
+  if (!userId) return;
+  ACCOUNT_SCOPED_KEYS.forEach((key) => {
+    try { localStorage.removeItem(`novi_acct:${userId}:${key}`); } catch (_) {}
+  });
+  try { indexedDB.deleteDatabase(`novi_chat_videos_v1_${userId}`); } catch (_) {}
+}
+function makeQrDataUrl(text) {
+  if (typeof qrcode !== "function") return "";
+  const qr = qrcode(0, "M");
+  qr.addData(String(text || ""));
+  qr.make();
+  return qr.createDataURL(6, 12);
+}
+function safeCssUrl(url) {
+  if (!url) return "";
+  const u = String(url).trim();
+  if (!/^(data:image\/|blob:|https:\/\/)/i.test(u)) return "";
+  return `url("${u.replace(/["\\\n\r]/g, "")}")`;
+}
+function isStrongPassword(password) {
+  return typeof password === "string" && password.length >= 8 && /[A-Za-z]/.test(password) && /\d/.test(password);
+}
+function blankProfile() {
+  return {
+    username: "NOVIユーザー",
+    novi_id: "",
+    bio: "よろしくお願いします！",
+    avatar_url: "",
+    cover_url: "",
+    aura: "",
+    acc: "",
+    bgm: ""
+  };
+}
+
+
+let prof = { ...blankProfile(), ...readJson("novi_prof_cache", {}) };
 
 /* =========================================================
    ネイティブ通知ブリッジ（Android「メッセージ」「通話」チャンネル連携）
@@ -1698,12 +4088,12 @@ async function syncVersionAutomatically() {
       if (data?.version) detected = String(data.version);
     }
   } catch (_) {}
-  if (!detected) detected = localStorage.getItem("novi_synced_version") || DEFAULT_APP_VERSION;
+  if (!detected) detected = lsGet("novi_synced_version") || DEFAULT_APP_VERSION;
   const norm = detected.startsWith("v") ? detected : "v" + detected;
   APP_VERSION = norm;
-  localStorage.setItem("novi_synced_version", norm);
+  lsSet("novi_synced_version", norm);
   if ($("appVersionLbl")) $("appVersionLbl").textContent = APP_VERSION;
-  if ($("appUpdateStatusLbl")) $("appUpdateStatusLbl").textContent = "最新状態です";
+  if ($("appUpdateStatusLbl")) $("appUpdateStatusLbl").textContent = APP_VERSION;
 }
 
 const BUILTIN_NOTIF_SOUNDS = [
@@ -1759,7 +4149,8 @@ const DEFAULT_TYPO = {
   typoLine: 1.5
 };
 
-let prefs = JSON.parse(localStorage.getItem("novi_prefs") || "null") || {
+function defaultPrefs() {
+  return {
   online: true,
   allowIdSearch: true,
   showTyping: true,
@@ -1779,20 +4170,26 @@ let prefs = JSON.parse(localStorage.getItem("novi_prefs") || "null") || {
   animSpeed: 1,
   lang: "ja",
   batChar: "luna",
-  accent: "#3B82F6",
-  bg: "#08090D",
-  card: "#121520",
-  glow: "#60A5FA"
-};
-prefs.online = prefs.online !== false;
-prefs.allowIdSearch = prefs.allowIdSearch !== false;
-prefs.showTyping = prefs.showTyping !== false;
-prefs.readReceipt = prefs.readReceipt !== false;
-prefs.lang = "ja";
-if (!prefs.soundCfg) prefs.soundCfg = JSON.parse(JSON.stringify(DEFAULT_SOUND_PREFS));
-if (!prefs.soundCfg.categorySounds) prefs.soundCfg.categorySounds = { ...DEFAULT_SOUND_PREFS.categorySounds };
-if (!prefs.soundCfg.customAudioMap) prefs.soundCfg.customAudioMap = {};
-if (!Array.isArray(prefs.favFonts)) prefs.favFonts = ["default", "maru", "pop"];
+    accent: "#3B82F6",
+    bg: "#08090D",
+    card: "#121520",
+    glow: "#60A5FA"
+  };
+}
+function normalizePrefs(input) {
+  const p = { ...defaultPrefs(), ...(input || {}) };
+  p.online = p.online !== false;
+  p.allowIdSearch = p.allowIdSearch !== false;
+  p.showTyping = p.showTyping !== false;
+  p.readReceipt = p.readReceipt !== false;
+  p.lang = "ja";
+  if (!p.soundCfg) p.soundCfg = JSON.parse(JSON.stringify(DEFAULT_SOUND_PREFS));
+  if (!p.soundCfg.categorySounds) p.soundCfg.categorySounds = { ...DEFAULT_SOUND_PREFS.categorySounds };
+  if (!p.soundCfg.customAudioMap) p.soundCfg.customAudioMap = {};
+  if (!Array.isArray(p.favFonts)) p.favFonts = ["default", "maru", "pop"];
+  return p;
+}
+let prefs = normalizePrefs(readJson("novi_prefs", {}));
 
 let chat = {
   id: null,
@@ -1888,7 +4285,7 @@ function renderSoundCustomizationUI() {
       sel.onchange = () => {
         cfg.categorySounds[cat.key] = sel.value;
         if (cat.key === "message") cfg.msgSound = sel.value;
-        localStorage.setItem("novi_prefs", JSON.stringify(prefs));
+        lsSet("novi_prefs", JSON.stringify(prefs));
       };
 
       const prevBtn = mk("button", "refresh", "▶");
@@ -1992,7 +4389,7 @@ function renderFontRadioList() {
       if (next.has(f.id)) next.delete(f.id);
       else next.add(f.id);
       prefs.favFonts = Array.from(next);
-      localStorage.setItem("novi_prefs", JSON.stringify(prefs));
+      lsSet("novi_prefs", JSON.stringify(prefs));
       renderFontRadioList();
     };
 
@@ -2177,7 +4574,7 @@ function renderPinDots() {
   dots.forEach((d, i) => d.classList.toggle("on", i < pinBuf.length));
 }
 function checkLockScreen() {
-  const hash = localStorage.getItem("novi_pin_hash");
+  const hash = lsGet("novi_pin_hash");
   if (!hash || pinUnlocked) {
     $("lockScreen")?.classList.add("hidden");
     return;
@@ -2192,7 +4589,7 @@ function checkLockScreen() {
    ========================================================= */
 function openVideoDb() {
   return new Promise((resolve, reject) => {
-    const req = indexedDB.open("novi_chat_videos_v1", 1);
+    const req = indexedDB.open(`novi_chat_videos_v1_${me || "guest"}`, 1);
     req.onupgradeneeded = () => {
       if (!req.result.objectStoreNames.contains("videos")) {
         req.result.createObjectStore("videos", { keyPath: "id" });
@@ -2404,7 +4801,7 @@ function applyVisualPrefs() {
   syncAllSwitches();
   renderOnlinePresenceUI();
   syncAndroidNotificationChannel();
-  localStorage.setItem("novi_prefs", JSON.stringify(prefs));
+  lsSet("novi_prefs", JSON.stringify(prefs));
 }
 
 let particleRaf = null;
@@ -2462,11 +4859,11 @@ function withCacheBust(url) {
 }
 
 function getFriendsDirectory() {
-  return JSON.parse(localStorage.getItem("novi_friends_dir") || "{}");
+  return readJson("novi_friends_dir", {});
 }
 
 function saveFriendsDirectory(dir) {
-  localStorage.setItem("novi_friends_dir", JSON.stringify(dir));
+  lsSet("novi_friends_dir", JSON.stringify(dir));
 }
 
 function isFriendPeer(peerId, peerUid = "") {
@@ -2487,6 +4884,7 @@ function applySyncedPeerProfile(updated) {
     dir[key].username = updated.username || dir[key].username;
     dir[key].avatar_url = updated.avatar_url || dir[key].avatar_url;
     dir[key].online_status = updated.online_status;
+    if (updated.last_active) dir[key].last_active = updated.last_active;
     saveFriendsDirectory(dir);
   }
 
@@ -2521,28 +4919,37 @@ async function syncAllProfilesFromServer() {
     const dir = getFriendsDirectory();
     const ids = Object.keys(dir);
     if (!ids.length) return;
-    const { data } = await sb.from("profiles").select("user_id, novi_id, username, avatar_url, online_status").in("novi_id", ids);
+    const { data } = await sb.from("profiles").select("user_id, novi_id, username, avatar_url, online_status, last_active").in("novi_id", ids);
     if (Array.isArray(data)) {
       data.forEach((row) => applySyncedPeerProfile(row));
     }
   } catch (_) {}
 }
 
-function handleIncomingFriendRequestPayload(payload) {
-  if (!payload || payload.fromUid === me) return;
-  const myIdClean = String(prof.novi_id || "").trim().toLowerCase();
-  const targetIdClean = String(payload.targetNoviId || "").trim().toLowerCase();
-  const targetUid = payload.targetUid || "";
+async function handleIncomingFriendRequestPayload(payload) {
+  if (!payload || !payload.fromUid || payload.fromUid === me) return;
+  if (payload.targetUid && payload.targetUid !== me) return;
+  if (!payload.targetUid) {
+    const myIdClean = String(prof.novi_id || "").trim().toLowerCase();
+    const targetIdClean = String(payload.targetNoviId || "").trim().toLowerCase();
+    if (!myIdClean || targetIdClean !== myIdClean) return;
+  }
+  if (isFriendPeer(payload.fromNoviId, payload.fromUid)) return;
 
-  const isForMe =
-    (targetUid && targetUid === me) ||
-    (myIdClean && targetIdClean && targetIdClean === myIdClean);
-
-  if (!isForMe) return;
+  // Broadcast alone can be spoofed, so require the DB request row when available.
+  if (sb && me) {
+    try {
+      const { data, error } = await sb.from("friend_requests")
+        .select("from_user, to_user")
+        .eq("from_user", payload.fromUid)
+        .eq("to_user", me)
+        .maybeSingle();
+      if (error || !data) return;
+    } catch (_) { return; }
+  }
 
   const st = getFriendState();
-  st.pendingIn = st.pendingIn || [];
-  const exists = st.pendingIn.some((x) => x.noviId === payload.fromNoviId && x.fromUid === payload.fromUid);
+  const exists = st.pendingIn.some((x) => x.fromUid === payload.fromUid);
   if (!exists) {
     st.pendingIn.unshift({
       id: "req_" + Date.now().toString(36),
@@ -2552,8 +4959,75 @@ function handleIncomingFriendRequestPayload(payload) {
       avatar_url: payload.fromAvatar || ""
     });
     saveFriendState(st);
+    triggerInAppNotification("friend_request", `🤝 ${payload.fromName || payload.fromNoviId} からフレンド申請が届きました`);
   }
-  triggerInAppNotification("friend_request", `🤝 ${payload.fromName || payload.fromNoviId} からフレンド申請が届きました`);
+  renderFriendManageLists();
+}
+
+async function loadPendingFriendRequestsFromDb() {
+  if (!sb || !me) return;
+  try {
+    const { data, error } = await sb.from("friend_requests")
+      .select("from_user, to_user")
+      .eq("to_user", me);
+    if (error || !Array.isArray(data) || !data.length) return;
+    const st = getFriendState();
+    let changed = false;
+    for (const row of data) {
+      if (!row.from_user || row.from_user === me) continue;
+      if (isFriendPeer("", row.from_user)) continue;
+      if (st.pendingIn.some((x) => x.fromUid === row.from_user)) continue;
+      const { data: sender } = await sb.from("profiles")
+        .select("user_id, novi_id, username, avatar_url")
+        .eq("user_id", row.from_user)
+        .maybeSingle();
+      if (!sender?.novi_id) continue;
+      st.pendingIn.unshift({
+        id: "req_" + row.from_user.slice(0, 8),
+        fromUid: row.from_user,
+        noviId: sender.novi_id,
+        name: sender.username || sender.novi_id,
+        avatar_url: sender.avatar_url || ""
+      });
+      changed = true;
+    }
+    if (changed) {
+      saveFriendState(st);
+      renderFriendManageLists();
+    }
+  } catch (_) {}
+}
+
+function handleIncomingFriendAcceptPayload(payload) {
+  if (!payload || payload.targetUid !== me || !payload.fromUid || payload.fromUid === me) return;
+  const st = getFriendState();
+  const wasPending = st.pendingOut.some((x) => x.toUid === payload.fromUid);
+  if (!wasPending && !isFriendPeer(payload.fromNoviId, payload.fromUid)) return;
+  const dir = getFriendsDirectory();
+  if (payload.fromNoviId) {
+    dir[payload.fromNoviId] = {
+      user_id: payload.fromUid,
+      novi_id: payload.fromNoviId,
+      username: payload.fromName || payload.fromNoviId,
+      avatar_url: payload.fromAvatar || "",
+      online_status: payload.online_status === true,
+      last_active: payload.last_active || ""
+    };
+    saveFriendsDirectory(dir);
+  }
+  st.pendingOut = st.pendingOut.filter((x) => x.toUid !== payload.fromUid);
+  saveFriendState(st);
+  triggerInAppNotification("friend_request", `🤝 ${payload.fromName || payload.fromNoviId} とフレンドになりました`);
+  renderFriendList();
+  renderChatList();
+  renderFriendManageLists();
+}
+
+function handleIncomingFriendRejectPayload(payload) {
+  if (!payload || payload.targetUid !== me || !payload.fromUid) return;
+  const st = getFriendState();
+  st.pendingOut = st.pendingOut.filter((x) => x.toUid !== payload.fromUid);
+  saveFriendState(st);
   renderFriendManageLists();
 }
 
@@ -2571,7 +5045,7 @@ function initGlobalRealtimeProfileSync() {
           prof.avatar_url = payload.new.avatar_url || prof.avatar_url;
           prof.cover_url = payload.new.cover_url || prof.cover_url;
           profileCacheBuster = Date.now();
-          localStorage.setItem("novi_prof_cache", JSON.stringify(prof));
+          lsSet("novi_prof_cache", JSON.stringify(prof));
           renderProfile();
           if (chat.id) renderChatMessages();
         } else {
@@ -2586,28 +5060,66 @@ function initGlobalRealtimeProfileSync() {
     .on("broadcast", { event: "friend_req" }, ({ payload }) => {
       handleIncomingFriendRequestPayload(payload);
     })
+    .on("broadcast", { event: "friend_accept" }, ({ payload }) => {
+      handleIncomingFriendAcceptPayload(payload);
+    })
+    .on("broadcast", { event: "friend_reject" }, ({ payload }) => {
+      handleIncomingFriendRejectPayload(payload);
+    })
     .subscribe();
 
   if (messageSyncChannel) sb.removeChannel(messageSyncChannel);
   messageSyncChannel = sb.channel("novi-messages-sync")
     .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages" }, (payload) => {
       const row = payload?.new;
-      if (!row || row.sender === me) return;
+      if (!row) return;
+      const mine = row.sender === me;
+      const peerUid = mine ? null : row.sender;
+      if (!mine && !isFriendPeer("", peerUid)) return;
       const store = getChatStore();
-      const targetRoom = Object.values(store).find((r) => !r.isGroup && (r.convId === row.conversation_id || r.peerUid === row.sender));
-      if (targetRoom) {
-        const d = new Date(row.created_at || Date.now());
-        const tStr = `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
-        targetRoom.messages = targetRoom.messages || [];
-        targetRoom.messages.push({ mine: false, text: row.content, time: tStr, read: chat.id === targetRoom.id });
-        saveChatStore(store);
-        if (chat.id === targetRoom.id) {
-          chat.messages = targetRoom.messages;
-          renderChatMessages();
-        }
-        renderChatList();
-        renderFriendList();
-        triggerInAppNotification("message", `💬 ${targetRoom.name}: ${row.content}`);
+      let targetRoom = Object.values(store).find((r) =>
+        !r.isGroup && (r.convId === row.conversation_id || (!mine && r.peerUid === row.sender))
+      );
+      if (!targetRoom && !mine) {
+        const dir = getFriendsDirectory();
+        const friend = Object.values(dir).find((f) => f.user_id === row.sender);
+        if (!friend) return;
+        const rid = "room_" + friend.novi_id;
+        targetRoom = store[rid] || {
+          id: rid,
+          peerId: friend.novi_id,
+          peerUid: friend.user_id,
+          name: friend.username || friend.novi_id,
+          avatar_url: friend.avatar_url || "",
+          isGroup: false,
+          convId: row.conversation_id,
+          messages: []
+        };
+        store[rid] = targetRoom;
+      }
+      if (!targetRoom) return;
+      targetRoom.messages = targetRoom.messages || [];
+      if (row.id && targetRoom.messages.some((m) => m.dbId === row.id)) return;
+      const d = new Date(row.created_at || Date.now());
+      const tStr = `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+      const isOpen = chat.id === targetRoom.id && document.visibilityState === "visible";
+      targetRoom.messages.push({
+        dbId: row.id || null,
+        mine,
+        text: row.content,
+        time: tStr,
+        read: mine ? false : isOpen
+      });
+      saveChatStore(store);
+      if (chat.id === targetRoom.id) {
+        chat.messages = targetRoom.messages;
+        renderChatMessages();
+      }
+      renderChatList();
+      renderFriendList();
+      if (!mine && !isOpen) {
+        const preview = String(row.content || "").startsWith("data:image") ? "📷 写真" : String(row.content || "");
+        triggerInAppNotification("message", `💬 ${targetRoom.name}: ${preview}`);
       }
     })
     .subscribe();
@@ -2639,8 +5151,12 @@ function setAppActivePresence(active) {
 
 document.addEventListener("visibilitychange", () => {
   const vis = document.visibilityState === "visible";
+  if (!vis) pinUnlocked = false;
   setAppActivePresence(vis);
-  if (vis) syncAllProfilesFromServer();
+  if (vis) {
+    syncAllProfilesFromServer();
+    if (me && !$("app")?.classList.contains("hidden")) checkLockScreen();
+  }
 });
 window.addEventListener("pagehide", () => setAppActivePresence(false));
 window.addEventListener("beforeunload", () => setAppActivePresence(false));
@@ -2721,59 +5237,156 @@ function showAuthMsg(txt, type = "err") {
   el.textContent = txt;
 }
 
+function stopPresenceHeartbeat() {
+  if (presenceTimer) { clearInterval(presenceTimer); presenceTimer = null; }
+}
+function startPresenceHeartbeat() {
+  stopPresenceHeartbeat();
+  presenceTimer = setInterval(() => {
+    if (me && document.visibilityState === "visible") setAppActivePresence(true);
+  }, 30000);
+}
+function cleanupRealtimeChannels() {
+  if (!sb) return;
+  [profileSyncChannel, friendReqChannel, messageSyncChannel, callChannel, shakeChan].forEach((ch) => {
+    if (ch) { try { sb.removeChannel(ch); } catch (_) {} }
+  });
+  profileSyncChannel = null;
+  friendReqChannel = null;
+  messageSyncChannel = null;
+  callChannel = null;
+  shakeChan = null;
+  shakeOn = false;
+}
+function resetAccountStateForUser(user) {
+  const meta = user?.user_metadata || {};
+  prof = { ...blankProfile(), ...readJson("novi_prof_cache", {}) };
+  prefs = normalizePrefs(readJson("novi_prefs", {}));
+  nowState = { ...defaultNowState(), ...readJson("novi_now_state", {}) };
+  chat = { id: null, peerId: null, peerUid: null, name: "", avatar_url: "", isGroup: false, messages: [] };
+  replyTargetMsg = null;
+  pinUnlocked = false;
+  pinBuf = "";
+  if (!prof.username || prof.username === "NOVIユーザー") {
+    prof.username = meta.display_name || meta.full_name || (currentUserEmail ? currentUserEmail.split("@")[0] : "NOVIユーザー");
+  }
+  const candidateId = String(prof.novi_id || meta.novi_id || (currentUserEmail ? currentUserEmail.split("@")[0] : "") || "")
+    .toLowerCase().replace(/[^a-z0-9_]/g, "");
+  prof.novi_id = /^[a-z0-9_]{3,20}$/.test(candidateId) ? candidateId : "user_" + String(me || "").replace(/-/g, "").slice(0, 8);
+  applyVisualPrefs();
+  renderNowStatusBar();
+}
+async function ensureAuthGate(user) {
+  if (!user) return false;
+  const provider = user.app_metadata?.provider || "";
+  if (provider === "email" && user.email && !user.email_confirmed_at && !user.confirmed_at) {
+    showAuth();
+    showAuthMsg("メール確認が完了していません。確認メール内のリンクを開いてからログインしてください");
+    try { await sb?.auth.signOut(); } catch (_) {}
+    return false;
+  }
+  if (sb?.auth?.mfa?.getAuthenticatorAssuranceLevel) {
+    const { data: aal, error } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (error) {
+      showAuth();
+      showAuthMsg("認証状態を確認できませんでした。もう一度ログインしてください");
+      return false;
+    }
+    if (aal?.nextLevel === "aal2" && aal?.currentLevel !== "aal2") {
+      pendingMfaUser = user;
+      const { data: factors } = await sb.auth.mfa.listFactors();
+      pendingMfaFactorId = (factors?.totp || []).find((f) => f.status === "verified")?.id || factors?.totp?.[0]?.id || null;
+      appInitialized = false;
+      $("auth")?.classList.add("hidden");
+      $("app")?.classList.add("hidden");
+      $("mfa")?.classList.remove("hidden");
+      return false;
+    }
+  }
+  pendingMfaUser = null;
+  pendingMfaFactorId = null;
+  return true;
+}
+async function needsMfaStepUp() {
+  if (!sb?.auth?.mfa?.getAuthenticatorAssuranceLevel) return false;
+  const { data: aal, error } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (error) return true;
+  return aal?.nextLevel === "aal2" && aal?.currentLevel !== "aal2";
+}
+function getMultiAccounts() {
+  const list = readJson("novi_multi_accs", []);
+  const cleaned = (Array.isArray(list) ? list : []).map((acc) => ({
+    id: acc?.id || "",
+    email: acc?.email || "",
+    name: acc?.name || acc?.email || "NOVIユーザー"
+  })).filter((acc) => acc.id);
+  if (JSON.stringify(list) !== JSON.stringify(cleaned)) {
+    lsSet("novi_multi_accs", JSON.stringify(cleaned));
+  }
+  return cleaned;
+}
+
 function showAuth() {
   setAppActivePresence(false);
+  stopPresenceHeartbeat();
+  cleanupRealtimeChannels();
+  cleanupCallMedia();
   appInitialized = false;
   me = null;
+  currentUserEmail = "";
+  prof = blankProfile();
+  prefs = normalizePrefs(readJson("novi_prefs", {}));
+  nowState = { ...defaultNowState(), ...readJson("novi_now_state", {}) };
+  chat = { id: null, peerId: null, peerUid: null, name: "", avatar_url: "", isGroup: false, messages: [] };
+  pinUnlocked = false;
+  pinBuf = "";
   document.body.classList.remove("in-chat");
   document.body.classList.remove("in-settings");
   $("app")?.classList.add("hidden");
   $("mfa")?.classList.add("hidden");
   $("auth")?.classList.remove("hidden");
-  $("btnCancelAddAcc")?.classList.toggle("hidden", !localStorage.getItem("novi_adding_acc"));
+  $("btnCancelAddAcc")?.classList.toggle("hidden", !lsGet("novi_adding_acc"));
 }
 
 function saveMultiAccount(session) {
   if (!session?.user?.id) return;
-  const list = JSON.parse(localStorage.getItem("novi_multi_accs") || "[]");
+  const list = getMultiAccounts();
   const entry = {
     id: session.user.id,
     email: session.user.email || "",
-    name: prof.username || session.user.email || "NOVIユーザー",
-    refresh_token: session.refresh_token || "",
-    access_token: session.access_token || ""
+    name: prof.username || session.user.email || "NOVIユーザー"
   };
   const next = [entry, ...list.filter((x) => x.id !== entry.id)].slice(0, 10);
-  localStorage.setItem("novi_multi_accs", JSON.stringify(next));
+  lsSet("novi_multi_accs", JSON.stringify(next));
 }
 
 function renderMultiAccList() {
   const box = $("multiAccList");
   if (!box) return;
-  const list = JSON.parse(localStorage.getItem("novi_multi_accs") || "[]");
+  const list = getMultiAccounts();
   box.innerHTML = "";
   if (!list.length) {
     box.innerHTML = `<div class="note">保存されたアカウントはありません</div>`;
     return;
   }
+  const note = mk("div", "note", "安全のため、切り替え時は再ログインが必要です。");
+  note.style.marginBottom = "8px";
+  box.appendChild(note);
   list.forEach((acc) => {
     const row = mk("div", "acc-item");
     const isCur = acc.id === me;
-    row.innerHTML = `<div><strong>${acc.name}</strong><div class="note">${acc.email}</div></div>`;
+    row.innerHTML = `<div><strong>${esc(acc.name)}</strong><div class="note">${esc(acc.email)}</div></div>`;
     if (isCur) {
       row.appendChild(mk("span", "note", "使用中"));
-    } else if (acc.refresh_token && acc.access_token) {
-      const b = mk("button", "refresh", "切替");
+    } else {
+      const b = mk("button", "refresh", "ログイン");
       b.type = "button";
-      b.onclick = async () => {
-        if (!sb) return;
-        const { data, error } = await sb.auth.setSession({
-          access_token: acc.access_token,
-          refresh_token: acc.refresh_token
-        });
-        if (error || !data?.session) return alert("切り替えに失敗しました");
-        appInitialized = false;
-        showApp(data.session.user);
+      b.onclick = () => {
+        lsSet("novi_adding_acc", "1");
+        if ($("aEmail")) $("aEmail").value = acc.email || "";
+        if ($("aPass")) $("aPass").value = "";
+        showAuth();
+        showAuthMsg("切り替えるアカウントでログインしてください", "ok");
       };
       row.appendChild(b);
     }
@@ -2814,55 +5427,66 @@ async function refreshTotpStatusUI() {
 }
 
 async function showApp(user) {
-  const alreadyOpen = appInitialized && me === user.id && !$("app")?.classList.contains("hidden");
-  $("auth")?.classList.add("hidden");
-  $("mfa")?.classList.add("hidden");
-  $("app")?.classList.remove("hidden");
-  localStorage.removeItem("novi_adding_acc");
-  if (alreadyOpen) return;
-
-  appInitialized = true;
-  me = user.id;
-  currentUserEmail = user.email || "";
-  if ($("secCurEmail")) $("secCurEmail").textContent = currentUserEmail || "未設定";
-
-  const meta = user.user_metadata || {};
-  if (!prof.username || prof.username === "NOVIユーザー") {
-    prof.username = meta.display_name || meta.full_name || (currentUserEmail ? currentUserEmail.split("@")[0] : "NOVIユーザー");
-  }
-  if (!prof.novi_id) {
-    prof.novi_id = (meta.novi_id || (currentUserEmail ? currentUserEmail.split("@")[0] : "user_" + me.slice(0, 6)))
-      .toLowerCase()
-      .replace(/[^a-z0-9_]/g, "");
-  }
-
+  if (!user?.id) return;
+  if (showAppInProgressFor === user.id) return;
+  showAppInProgressFor = user.id;
   try {
-    const { data: sessData } = await sb.auth.getSession();
-    if (sessData?.session) saveMultiAccount(sessData.session);
-    else saveMultiAccount({ user });
-  } catch (_) {
-    saveMultiAccount({ user });
-  }
+    const alreadyOpen = appInitialized && me === user.id && !$("app")?.classList.contains("hidden");
+    if (alreadyOpen) return;
+    if (!(await ensureAuthGate(user))) return;
 
-  await loadProfileFromDB();
-  renderProfile();
-  renderQrCard();
-  refreshLinkedProvidersDisplay();
-  refreshTotpStatusUI();
-  viewStack = ["home"];
-  renderViewOnly("home");
-  setAppActivePresence(document.visibilityState === "visible");
-  checkLockScreen();
-  restoreAlarmIfSaved();
-  initCallSignaling();
-  initGlobalRealtimeProfileSync();
-  syncAllProfilesFromServer();
+    appInitialized = true;
+    me = user.id;
+    currentUserEmail = user.email || "";
+    resetAccountStateForUser(user);
+    $("auth")?.classList.add("hidden");
+    $("mfa")?.classList.add("hidden");
+    $("app")?.classList.remove("hidden");
+    lsRemove("novi_adding_acc");
+    if ($("secCurEmail")) $("secCurEmail").textContent = currentUserEmail || "未設定";
+
+    const profileExists = await loadProfileFromDB();
+    if (!profileExists && sb) {
+      const { error } = await sb.from("profiles").upsert({
+        user_id: me,
+        username: prof.username,
+        novi_id: prof.novi_id,
+        bio: prof.bio,
+        avatar_url: prof.avatar_url || "",
+        cover_url: prof.cover_url || ""
+      }, { onConflict: "user_id" });
+      if (error) {
+        triggerInAppNotification("system", "プロフィールをサーバーに保存できませんでした。IDの重複や権限設定を確認してください。");
+      } else {
+        lsSet("novi_prof_cache", JSON.stringify(prof));
+      }
+    }
+    saveMultiAccount({ user });
+    renderProfile();
+    renderQrCard();
+    refreshLinkedProvidersDisplay();
+    refreshTotpStatusUI();
+    viewStack = ["home"];
+    renderViewOnly("home");
+    setAppActivePresence(document.visibilityState === "visible");
+    startPresenceHeartbeat();
+    checkLockScreen();
+    restoreAlarmIfSaved();
+    initCallSignaling();
+    initGlobalRealtimeProfileSync();
+    syncAllProfilesFromServer();
+    loadPendingFriendRequestsFromDb();
+    checkSystemStatus();
+  } finally {
+    if (showAppInProgressFor === user.id) showAppInProgressFor = null;
+  }
 }
 
 async function loadProfileFromDB() {
-  if (!sb || !me) return;
+  if (!sb || !me) return false;
   try {
-    const { data } = await sb.from("profiles").select("*").eq("user_id", me).maybeSingle();
+    const { data, error } = await sb.from("profiles").select("*").eq("user_id", me).maybeSingle();
+    if (error) return false;
     if (data) {
       prof.username = data.username || prof.username;
       prof.novi_id = data.novi_id || prof.novi_id;
@@ -2870,9 +5494,26 @@ async function loadProfileFromDB() {
       prof.avatar_url = data.avatar_url || prof.avatar_url;
       prof.cover_url = data.cover_url || prof.cover_url;
       profileCacheBuster = Date.now();
-      localStorage.setItem("novi_prof_cache", JSON.stringify(prof));
+      lsSet("novi_prof_cache", JSON.stringify(prof));
+      return true;
     }
   } catch (_) {}
+  return false;
+}
+
+async function checkSystemStatus() {
+  const el = $("sysStatusTxt");
+  if (!el) return;
+  if (!sb || !me) {
+    el.textContent = "接続状態：未確認";
+    return;
+  }
+  try {
+    const { error } = await sb.from("profiles").select("user_id", { head: true }).limit(1);
+    el.textContent = error ? "データベース接続：要確認" : "データベース接続：確認済み";
+  } catch (_) {
+    el.textContent = "データベース接続：要確認";
+  }
 }
 
 /* =========================================================
@@ -2906,6 +5547,15 @@ function renderNowPlayingWidget(rawStr) {
   return card;
 }
 
+function updateInsights() {
+  if ($("insMoods")) $("insMoods").textContent = String(getLocalPosts().length);
+  if ($("insReacts")) $("insReacts").textContent = String(Object.keys(getFriendsDirectory()).length);
+  if ($("insMoments")) {
+    const memos = readJson("novi_memos", []);
+    $("insMoments").textContent = String(Array.isArray(memos) ? memos.length : 0);
+  }
+}
+
 function renderProfile() {
   if ($("pName")) $("pName").textContent = prof.username || "NOVIユーザー";
   if ($("pId")) $("pId").textContent = "@" + (prof.novi_id || "novi_user");
@@ -2913,8 +5563,9 @@ function renderProfile() {
 
   const av = $("pAvatar");
   if (av) {
-    if (prof.avatar_url) {
-      av.style.backgroundImage = `url(${withCacheBust(prof.avatar_url)})`;
+    const avatarCss = prof.avatar_url ? safeCssUrl(withCacheBust(prof.avatar_url)) : "";
+    if (avatarCss) {
+      av.style.backgroundImage = avatarCss;
       av.textContent = "";
     } else {
       av.style.backgroundImage = "";
@@ -2923,7 +5574,7 @@ function renderProfile() {
   }
 
   const cv = $("pCover");
-  if (cv) cv.style.backgroundImage = prof.cover_url ? `url(${withCacheBust(prof.cover_url)})` : "";
+  if (cv) cv.style.backgroundImage = prof.cover_url ? safeCssUrl(withCacheBust(prof.cover_url)) : "";
 
   const wrap = $("pAvWrap");
   if (wrap) wrap.className = "av-wrap" + (prof.aura ? " " + prof.aura : "");
@@ -2942,6 +5593,7 @@ function renderProfile() {
   document.querySelectorAll("#auraChips button").forEach((b) => b.classList.toggle("on", b.dataset.aura === (prof.aura || "")));
   document.querySelectorAll("#accChips button").forEach((b) => b.classList.toggle("on", b.dataset.acc === (prof.acc || "")));
   renderOnlinePresenceUI();
+  updateInsights();
 }
 
 /* =========================================================
@@ -2957,13 +5609,16 @@ const NOW_PRESETS = [
   "✨ 暇してる！"
 ];
 
-let nowState = JSON.parse(localStorage.getItem("novi_now_state") || "null") || {
-  text: "🎧 音楽聴いてる",
-  shareBatt: true,
-  shareLoc: false,
-  battLevel: null,
-  locLabel: ""
-};
+function defaultNowState() {
+  return {
+    text: "🎧 音楽聴いてる",
+    shareBatt: true,
+    shareLoc: false,
+    battLevel: null,
+    locLabel: ""
+  };
+}
+let nowState = { ...defaultNowState(), ...readJson("novi_now_state", {}) };
 
 async function refreshNowTelemetry() {
   if (navigator.getBattery) {
@@ -3032,7 +5687,7 @@ function updateAlarmPreviewHint() {
 }
 
 function tickSavedAlarm() {
-  const raw = localStorage.getItem("novi_alarm_cfg");
+  const raw = lsGet("novi_alarm_cfg");
   if (!raw) return;
   const cfg = JSON.parse(raw);
   const now = new Date();
@@ -3075,7 +5730,7 @@ function tickSavedAlarm() {
 }
 
 function restoreAlarmIfSaved() {
-  const raw = localStorage.getItem("novi_alarm_cfg");
+  const raw = lsGet("novi_alarm_cfg");
   if (!raw) return;
   try {
     const cfg = JSON.parse(raw);
@@ -3197,16 +5852,16 @@ function renderChekiCanvas() {
 const MOODS = ["😊 うれしい", "😴 ねむい", "🔥 やる気", "🎧 音楽中", "💭 まったり", "🥺 ぴえん"];
 
 function pushNotif(text) {
-  const list = JSON.parse(localStorage.getItem("novi_notifs") || "[]");
+  const list = readJson("novi_notifs", []);
   list.unshift({ text, time: new Date().toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" }) });
-  localStorage.setItem("novi_notifs", JSON.stringify(list.slice(0, 40)));
+  lsSet("novi_notifs", JSON.stringify(list.slice(0, 40)));
   renderNotifs();
 }
 
 function renderNotifs() {
   const box = $("notifList");
   if (!box) return;
-  const list = JSON.parse(localStorage.getItem("novi_notifs") || "[]");
+  const list = readJson("novi_notifs", []);
   box.innerHTML = "";
   if (!list.length) {
     box.innerHTML = `<div class="card"><div class="note">新しい通知はありません</div></div>`;
@@ -3214,13 +5869,13 @@ function renderNotifs() {
   }
   list.forEach((n) => {
     const c = mk("div", "ncard");
-    c.innerHTML = `<div style="font-size:13px">${n.text}</div><div class="note" style="margin-top:4px">${n.time}</div>`;
+    c.innerHTML = `<div style="font-size:13px">${esc(n.text)}</div><div class="note" style="margin-top:4px">${esc(n.time)}</div>`;
     box.appendChild(c);
   });
 }
 
 function getLocalPosts() {
-  return JSON.parse(localStorage.getItem("novi_posts") || "[]");
+  return readJson("novi_posts", []);
 }
 
 function loadFeed() {
@@ -3240,11 +5895,11 @@ function loadFeed() {
     const displayAuthor = p.userId === me ? prof.username : p.user;
     c.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <strong>${displayAuthor}</strong>
-        <span class="chip sm2 on">${p.mood}</span>
+        <strong>${esc(displayAuthor)}</strong>
+        <span class="chip sm2 on">${esc(p.mood)}</span>
       </div>
-      <div style="margin-top:8px;font-size:14px">${p.text || ""}</div>
-      <div class="note" style="margin-top:6px;font-size:11px">${p.time}</div>
+      <div style="margin-top:8px;font-size:14px">${esc(p.text || "")}</div>
+      <div class="note" style="margin-top:6px;font-size:11px">${esc(p.time)}</div>
     `;
     list.appendChild(c);
   });
@@ -3253,7 +5908,7 @@ function loadFeed() {
 function renderCapsules() {
   const box = $("capsuleList");
   if (!box) return;
-  const list = JSON.parse(localStorage.getItem("novi_capsules") || "[]");
+  const list = readJson("novi_capsules", []);
   box.innerHTML = "";
   const now = Date.now();
   if (!list.length) {
@@ -3263,7 +5918,7 @@ function renderCapsules() {
   list.forEach((cItem, idx) => {
     const open = now >= cItem.unlockAt;
     const card = mk("div", "wcard");
-    card.innerHTML = `<strong>${cItem.title || "未来の自分へ"}</strong><div class="note">${open ? "🎉 開封可能！" : "🔒 封印中"}</div>`;
+    card.innerHTML = `<strong>${esc(cItem.title || "未来の自分へ")}</strong><div class="note">${open ? "🎉 開封可能！" : "🔒 封印中"}</div>`;
     if (open) {
       const b = mk("div", "", cItem.body);
       b.style.marginTop = "8px";
@@ -3275,7 +5930,7 @@ function renderCapsules() {
     del.style.marginTop = "8px";
     del.onclick = () => {
       list.splice(idx, 1);
-      localStorage.setItem("novi_capsules", JSON.stringify(list));
+      lsSet("novi_capsules", JSON.stringify(list));
       renderCapsules();
     };
     card.appendChild(del);
@@ -3286,7 +5941,7 @@ function renderCapsules() {
 function renderMemos() {
   const list = $("memoList");
   if (!list) return;
-  const memos = JSON.parse(localStorage.getItem("novi_memos") || "[]");
+  const memos = readJson("novi_memos", []);
   if ($("insMoments")) $("insMoments").textContent = String(memos.length);
   list.innerHTML = "";
   if (memos.length === 0) {
@@ -3296,27 +5951,27 @@ function renderMemos() {
   memos.forEach((m, idx) => {
     const c = mk("div", "wcard");
     const chkHtml = (m.checks || []).map((ch, ci) =>
-      `<div class="chk-row ${ch.done ? "done" : ""}"><input type="checkbox" data-ci="${ci}" ${ch.done ? "checked" : ""}><span>${ch.text}</span></div>`
+      `<div class="chk-row ${ch.done ? "done" : ""}"><input type="checkbox" data-ci="${ci}" ${ch.done ? "checked" : ""}><span>${esc(ch.text)}</span></div>`
     ).join("");
     c.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-        <strong>${m.pinned ? "📌 " : ""}${m.title || "無題のメモ"}</strong>
+        <strong>${m.pinned ? "📌 " : ""}${esc(m.title || "無題のメモ")}</strong>
         <button type="button" class="refresh" data-del="${idx}">削除</button>
       </div>
-      <div class="note" style="margin-top:4px">${m.tag || ""} ${m.date ? "・📅 " + m.date : ""}</div>
-      <div style="margin-top:6px;font-size:13px;white-space:pre-wrap">${m.body || ""}</div>
+      <div class="note" style="margin-top:4px">${esc(m.tag || "")} ${m.date ? "・📅 " + esc(m.date) : ""}</div>
+      <div style="margin-top:6px;font-size:13px;white-space:pre-wrap">${esc(m.body || "")}</div>
       ${chkHtml ? `<div style="margin-top:6px">${chkHtml}</div>` : ""}
     `;
     c.querySelectorAll("input[type=checkbox]").forEach((cb) => {
       cb.onchange = () => {
         m.checks[Number(cb.dataset.ci)].done = cb.checked;
-        localStorage.setItem("novi_memos", JSON.stringify(memos));
+        lsSet("novi_memos", JSON.stringify(memos));
         renderMemos();
       };
     });
     c.querySelector("button[data-del]").onclick = () => {
       memos.splice(idx, 1);
-      localStorage.setItem("novi_memos", JSON.stringify(memos));
+      lsSet("novi_memos", JSON.stringify(memos));
       renderMemos();
     };
     list.appendChild(c);
@@ -3330,7 +5985,7 @@ function renderSmDraftChecks() {
   box.innerHTML = "";
   smDraftChecks.forEach((t, i) => {
     const r = mk("div", "chk-row");
-    r.innerHTML = `<span>☑️ ${t}</span>`;
+    r.innerHTML = `<span>☑️ ${esc(t)}</span>`;
     const del = mk("button", "refresh", "✕");
     del.type = "button";
     del.style.padding = "2px 8px";
@@ -3353,7 +6008,7 @@ function renderSharedMemoFriends() {
   peers.forEach((p) => {
     const lbl = document.createElement("label");
     lbl.className = "trow";
-    lbl.innerHTML = `<span>${p.username} (@${p.novi_id})</span><input type="checkbox" value="${p.username}">`;
+    lbl.innerHTML = `<span>${esc(p.username)} (@${esc(p.novi_id)})</span><input type="checkbox" value="${esc(p.username)}">`;
     box.appendChild(lbl);
   });
 }
@@ -3361,7 +6016,7 @@ function renderSharedMemoFriends() {
 function renderSharedMemos() {
   const box = $("sharedMemoList");
   if (!box) return;
-  const list = JSON.parse(localStorage.getItem("novi_shared_memos") || "[]");
+  const list = readJson("novi_shared_memos", []);
   box.innerHTML = "";
   if (!list.length) {
     box.innerHTML = `<div class="card"><div class="note">共有メモはまだありません</div></div>`;
@@ -3370,24 +6025,24 @@ function renderSharedMemos() {
   list.forEach((s, idx) => {
     const c = mk("div", "wcard");
     const chkHtml = (s.checks || []).map((ch, ci) =>
-      `<div class="chk-row ${ch.done ? "done" : ""}"><input type="checkbox" data-ci="${ci}" ${ch.done ? "checked" : ""}><span>${ch.text}</span></div>`
+      `<div class="chk-row ${ch.done ? "done" : ""}"><input type="checkbox" data-ci="${ci}" ${ch.done ? "checked" : ""}><span>${esc(ch.text)}</span></div>`
     ).join("");
     c.innerHTML = `
-      <div style="display:flex;justify-content:space-between"><strong>🤝 ${s.title}</strong><button type="button" class="refresh" data-del="${idx}">削除</button></div>
-      ${s.body ? `<div style="margin-top:6px;font-size:13px">${s.body}</div>` : ""}
-      ${s.members?.length ? `<div class="note" style="margin-top:4px">共有先：${s.members.join(", ")}</div>` : ""}
+      <div style="display:flex;justify-content:space-between"><strong>🤝 ${esc(s.title)}</strong><button type="button" class="refresh" data-del="${idx}">削除</button></div>
+      ${s.body ? `<div style="margin-top:6px;font-size:13px">${esc(s.body)}</div>` : ""}
+      ${s.members?.length ? `<div class="note" style="margin-top:4px">共有先：${esc(s.members.join(", "))}</div>` : ""}
       ${chkHtml ? `<div style="margin-top:6px">${chkHtml}</div>` : ""}
     `;
     c.querySelectorAll("input[type=checkbox]").forEach((cb) => {
       cb.onchange = () => {
         s.checks[Number(cb.dataset.ci)].done = cb.checked;
-        localStorage.setItem("novi_shared_memos", JSON.stringify(list));
+        lsSet("novi_shared_memos", JSON.stringify(list));
         renderSharedMemos();
       };
     });
     c.querySelector("button[data-del]").onclick = () => {
       list.splice(idx, 1);
-      localStorage.setItem("novi_shared_memos", JSON.stringify(list));
+      lsSet("novi_shared_memos", JSON.stringify(list));
       renderSharedMemos();
     };
     box.appendChild(c);
@@ -3409,7 +6064,7 @@ function renderCalendar() {
 
   const firstDow = new Date(calYear, calMonth, 1).getDay();
   const lastDay = new Date(calYear, calMonth + 1, 0).getDate();
-  const events = JSON.parse(localStorage.getItem("novi_cal_events") || "[]");
+  const events = readJson("novi_cal_events", []);
   const evByDate = {};
   events.forEach((e) => {
     if (!evByDate[e.date]) evByDate[e.date] = [];
@@ -3426,7 +6081,7 @@ function renderCalendar() {
     const dayList = evByDate[ds] || [];
     dayList.slice(0, 2).forEach((ev) => {
       const pill = mk("div", "cal-cell-pill", ev.title);
-      pill.style.background = ev.color || "#1F4D3A";
+      pill.style.background = /^#[0-9a-fA-F]{6}$/.test(ev.color || "") ? ev.color : "#1F4D3A";
       btn.appendChild(pill);
     });
 
@@ -3450,10 +6105,10 @@ function renderCalendar() {
         left.style.flex = "1";
         left.style.minWidth = "0";
         left.innerHTML = `<div style="display:flex;align-items:center;gap:6px">
-            <span class="cal-lbl-dot" style="background:${ev.color || "#1F4D3A"}"></span>
-            <strong>${ev.time ? ev.time + " " : ""}${ev.title}</strong>
+            <span class="cal-lbl-dot" style="background:${/^#[0-9a-fA-F]{6}$/.test(ev.color || "") ? ev.color : "#1F4D3A"}"></span>
+            <strong>${ev.time ? esc(ev.time) + " " : ""}${esc(ev.title)}</strong>
           </div>
-          <div class="note" style="margin-top:2px">ラベル：${ev.labelName || "予定"}</div>`;
+          <div class="note" style="margin-top:2px">ラベル：${esc(ev.labelName || "予定")}</div>`;
 
         const editBtn = mk("button", "refresh", "ラベル変更");
         editBtn.type = "button";
@@ -3462,13 +6117,13 @@ function renderCalendar() {
           if (nextName === null) return;
           const nextCol = prompt("新しいラベル色（#RRGGBB）を入力", ev.color || "#1F4D3A");
           if (nextCol === null) return;
-          const all = JSON.parse(localStorage.getItem("novi_cal_events") || "[]");
+          const all = readJson("novi_cal_events", []);
           if (all[ev.origIdx]) {
             all[ev.origIdx].labelName = nextName.trim() || "予定";
             if (/^#[0-9a-fA-F]{6}$/.test(nextCol.trim())) {
               all[ev.origIdx].color = nextCol.trim();
             }
-            localStorage.setItem("novi_cal_events", JSON.stringify(all));
+            lsSet("novi_cal_events", JSON.stringify(all));
             renderCalendar();
           }
         };
@@ -3477,9 +6132,9 @@ function renderCalendar() {
         delBtn.type = "button";
         delBtn.style.color = "var(--danger)";
         delBtn.onclick = () => {
-          const all = JSON.parse(localStorage.getItem("novi_cal_events") || "[]");
+          const all = readJson("novi_cal_events", []);
           all.splice(ev.origIdx, 1);
-          localStorage.setItem("novi_cal_events", JSON.stringify(all));
+          lsSet("novi_cal_events", JSON.stringify(all));
           renderCalendar();
         };
 
@@ -3499,22 +6154,40 @@ function renderCalendar() {
    FRIEND LIST & CHAT LIST UI（別管理・全トーク表示・グループオンライン人数）
    ========================================================= */
 function getFriendState() {
-  return JSON.parse(localStorage.getItem("novi_friend_mgmt") || "null") || {
-    pendingIn: [],
-    blocked: []
+  const st = readJson("novi_friend_mgmt", null) || {};
+  return {
+    pendingIn: Array.isArray(st.pendingIn) ? st.pendingIn : [],
+    pendingOut: Array.isArray(st.pendingOut) ? st.pendingOut : [],
+    blocked: Array.isArray(st.blocked) ? st.blocked : []
   };
 }
 
 function saveFriendState(st) {
-  localStorage.setItem("novi_friend_mgmt", JSON.stringify(st));
+  lsSet("novi_friend_mgmt", JSON.stringify(st));
+}
+
+function isPeerOnline(peer) {
+  if (!peer || peer.online_status !== true || !peer.last_active) return false;
+  const last = new Date(peer.last_active).getTime();
+  return Number.isFinite(last) && Date.now() - last < 90000;
+}
+
+function updateChatHeaderStatus() {
+  if (!$("chSub") || !chat.id) return;
+  if (chat.isGroup) {
+    const rm = getChatStore()[chat.id];
+    $("chSub").textContent = `${getGroupOnlineCount(rm?.members || [])}人がオンライン中（この端末内）`;
+    return;
+  }
+  const peer = getFriendsDirectory()[chat.peerId];
+  $("chSub").textContent = isPeerOnline(peer) ? "● オンライン" : "○ オフライン";
 }
 
 function getGroupOnlineCount(members = []) {
   const dir = getFriendsDirectory();
   let count = isEffectivelyOnline() ? 1 : 0;
   members.forEach((mId) => {
-    const f = dir[mId];
-    if (f && f.online_status === true) count++;
+    if (isPeerOnline(dir[mId])) count++;
   });
   return count;
 }
@@ -3536,13 +6209,13 @@ function renderFriendList() {
   friends.forEach((f) => {
     const room = store["room_" + f.novi_id];
     const unreadCount = room ? (room.messages || []).filter((m) => !m.mine && !m.read).length : 0;
-    const isOnline = f.online_status === true;
+    const isOnline = isPeerOnline(f);
 
     const row = mk("div", "friend-row-card");
     const avWrap = mk("div", "friend-av-wrap");
     const av = mk("div", "friend-av");
     if (f.avatar_url) {
-      av.style.backgroundImage = `url(${withCacheBust(f.avatar_url)})`;
+      av.style.backgroundImage = safeCssUrl(withCacheBust(f.avatar_url));
     } else {
       av.textContent = (f.username || f.novi_id || "F").slice(0, 1).toUpperCase();
     }
@@ -3596,7 +6269,7 @@ function renderChatList() {
       isGroup: false,
       name: f.username || f.novi_id,
       avatar_url: f.avatar_url || "",
-      online: f.online_status === true,
+      online: isPeerOnline(f),
       messages: store[rid]?.messages || []
     });
   });
@@ -3619,7 +6292,7 @@ function renderChatList() {
         isGroup: false,
         name: room.name || room.peerId,
         avatar_url: room.avatar_url || "",
-        online: true,
+        online: isPeerOnline(dir[room.peerId]),
         messages: room.messages || []
       });
     }
@@ -3654,10 +6327,10 @@ function renderChatList() {
     const avWrap = mk("div", "friend-av-wrap");
     const av = mk("div", "friend-av");
     if (item.isGroup) {
-      if (item.photo) av.style.backgroundImage = `url(${withCacheBust(item.photo)})`;
+      if (item.photo) av.style.backgroundImage = safeCssUrl(withCacheBust(item.photo));
       else av.textContent = item.mono || item.badge || "👥";
     } else if (item.avatar_url) {
-      av.style.backgroundImage = `url(${withCacheBust(item.avatar_url)})`;
+      av.style.backgroundImage = safeCssUrl(withCacheBust(item.avatar_url));
     } else {
       av.textContent = (item.name || "U").slice(0, 1).toUpperCase();
     }
@@ -3715,33 +6388,85 @@ function renderFriendManageLists() {
 
   if (reqBox) {
     reqBox.innerHTML = "";
-    if (!st.pendingIn || !st.pendingIn.length) {
+    if (!st.pendingIn.length && !st.pendingOut.length) {
       reqBox.textContent = "届いているフレンド申請はありません";
-    } else {
-      st.pendingIn.forEach((rq, idx) => {
-        const row = mk("div", "acc-item");
-        row.innerHTML = `<div><strong>${rq.name}</strong><div class="note">@${rq.noviId}</div></div>`;
-        const okBtn = mk("button", "refresh", "承認");
-        okBtn.type = "button";
-        okBtn.onclick = () => {
-          dir[rq.noviId] = {
-            user_id: rq.fromUid || "",
-            novi_id: rq.noviId,
-            username: rq.name,
-            avatar_url: rq.avatar_url || "",
-            online_status: true
-          };
-          saveFriendsDirectory(dir);
-          st.pendingIn.splice(idx, 1);
-          saveFriendState(st);
-          renderFriendList();
-          renderChatList();
-          renderFriendManageLists();
-        };
-        row.appendChild(okBtn);
-        reqBox.appendChild(row);
-      });
     }
+    st.pendingIn.forEach((rq) => {
+      const row = mk("div", "acc-item");
+      row.innerHTML = `<div><strong>${esc(rq.name)}</strong><div class="note">@${esc(rq.noviId)}</div></div>`;
+      const actions = mk("div", "");
+      actions.style.display = "flex";
+      actions.style.gap = "6px";
+      const okBtn = mk("button", "refresh", "承認");
+      okBtn.type = "button";
+      okBtn.onclick = async () => {
+        const latestDir = getFriendsDirectory();
+        latestDir[rq.noviId] = {
+          user_id: rq.fromUid || "",
+          novi_id: rq.noviId,
+          username: rq.name,
+          avatar_url: rq.avatar_url || "",
+          online_status: false,
+          last_active: ""
+        };
+        saveFriendsDirectory(latestDir);
+        const latestSt = getFriendState();
+        latestSt.pendingIn = latestSt.pendingIn.filter((x) => x.fromUid !== rq.fromUid);
+        saveFriendState(latestSt);
+        if (sb && me && rq.fromUid) {
+          try {
+            await sb.from("friend_requests").update({ status: "accepted" })
+              .eq("from_user", rq.fromUid).eq("to_user", me);
+          } catch (_) {}
+        }
+        friendReqChannel?.send({
+          type: "broadcast",
+          event: "friend_accept",
+          payload: {
+            targetUid: rq.fromUid,
+            fromUid: me || "",
+            fromNoviId: prof.novi_id || "",
+            fromName: prof.username || "NOVIユーザー",
+            fromAvatar: prof.avatar_url || "",
+            online_status: isEffectivelyOnline(),
+            last_active: new Date().toISOString()
+          }
+        });
+        syncAllProfilesFromServer();
+        renderFriendList();
+        renderChatList();
+        renderFriendManageLists();
+      };
+      const ngBtn = mk("button", "danger-btn", "拒否");
+      ngBtn.type = "button";
+      ngBtn.style.width = "auto";
+      ngBtn.style.padding = "7px 12px";
+      ngBtn.onclick = async () => {
+        const latestSt = getFriendState();
+        latestSt.pendingIn = latestSt.pendingIn.filter((x) => x.fromUid !== rq.fromUid);
+        saveFriendState(latestSt);
+        if (sb && me && rq.fromUid) {
+          try {
+            await sb.from("friend_requests").delete()
+              .eq("from_user", rq.fromUid).eq("to_user", me);
+          } catch (_) {}
+        }
+        friendReqChannel?.send({
+          type: "broadcast",
+          event: "friend_reject",
+          payload: { targetUid: rq.fromUid, fromUid: me || "" }
+        });
+        renderFriendManageLists();
+      };
+      actions.append(okBtn, ngBtn);
+      row.appendChild(actions);
+      reqBox.appendChild(row);
+    });
+    st.pendingOut.forEach((rq) => {
+      const row = mk("div", "acc-item");
+      row.innerHTML = `<div><strong>${esc(rq.name || rq.noviId)}</strong><div class="note">@${esc(rq.noviId)} ・ 承認待ち</div></div>`;
+      reqBox.appendChild(row);
+    });
   }
 
   if (mgBox) {
@@ -3752,17 +6477,18 @@ function renderFriendManageLists() {
     } else {
       peers.forEach((p) => {
         const row = mk("div", "acc-item");
-        row.innerHTML = `<div><strong>${p.username}</strong><div class="note">@${p.novi_id}</div></div>`;
+        row.innerHTML = `<div><strong>${esc(p.username)}</strong><div class="note">@${esc(p.novi_id)}</div></div>`;
         const delBtn = mk("button", "danger-btn", "消す");
         delBtn.type = "button";
         delBtn.style.width = "auto";
         delBtn.style.padding = "7px 14px";
         delBtn.onclick = () => {
-          delete dir[p.novi_id];
-          saveFriendsDirectory(dir);
-          const s = getChatStore();
-          delete s["room_" + p.novi_id];
-          saveChatStore(s);
+          const latestDir = getFriendsDirectory();
+          delete latestDir[p.novi_id];
+          saveFriendsDirectory(latestDir);
+          const store = getChatStore();
+          delete store["room_" + p.novi_id];
+          saveChatStore(store);
           renderFriendList();
           renderChatList();
           renderFriendManageLists();
@@ -3831,7 +6557,7 @@ function openGroupModal(existing) {
         const card = mk("div", "grp-horiz-member" + (isSel ? " selected" : ""));
         const av = mk("div", "grp-horiz-av");
         if (f.avatar_url) {
-          av.style.backgroundImage = `url(${withCacheBust(f.avatar_url)})`;
+          av.style.backgroundImage = safeCssUrl(withCacheBust(f.avatar_url));
         } else {
           av.textContent = (f.username || f.novi_id || "F").slice(0, 1).toUpperCase();
         }
@@ -3868,7 +6594,7 @@ function formatCallDuration(sec) {
 }
 
 function getChatStore() {
-  const raw = JSON.parse(localStorage.getItem("novi_chats") || "{}");
+  const raw = readJson("novi_chats", {});
   delete raw.demo_room;
   Object.keys(raw).forEach((k) => {
     if (raw[k]?.peerId === "novi_bot") delete raw[k];
@@ -3877,7 +6603,7 @@ function getChatStore() {
 }
 
 function saveChatStore(store) {
-  localStorage.setItem("novi_chats", JSON.stringify(store));
+  lsSet("novi_chats", JSON.stringify(store));
 }
 
 function setChatReply(msgObj) {
@@ -3965,8 +6691,9 @@ function attachChatRowGestures(row, msgObj, idx) {
 
 function renderAvatarBadge(el, url, fallback) {
   if (!el) return;
-  if (url) {
-    el.style.backgroundImage = `url(${withCacheBust(url)})`;
+  const cssUrl = url ? safeCssUrl(withCacheBust(url)) : "";
+  if (cssUrl) {
+    el.style.backgroundImage = cssUrl;
     el.textContent = "";
   } else {
     el.style.backgroundImage = "";
@@ -4028,14 +6755,7 @@ async function openChatRoom(roomId) {
 
   if ($("chName")) $("chName").textContent = chat.name;
   renderHeaderPeerAvatar();
-  if ($("chSub")) {
-    if (chat.isGroup) {
-      const onCnt = getGroupOnlineCount(room.members || []);
-      $("chSub").textContent = `${onCnt}人がオンライン中`;
-    } else {
-      $("chSub").textContent = isEffectivelyOnline() ? "● オンライン" : "○ オフライン";
-    }
-  }
+  updateChatHeaderStatus();
   $("chGrpManage")?.classList.toggle("hidden", !chat.isGroup);
   setChatReply(null);
   go("chat");
@@ -4059,15 +6779,17 @@ async function openChatRoom(roomId) {
           const synced = dbMsgs.map((m) => {
             const d = new Date(m.created_at || Date.now());
             return {
+              dbId: m.id || null,
               mine: m.sender === me,
               text: m.content,
               time: `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`,
-              read: true
+              read: m.sender !== me
             };
           });
           const s3 = getChatStore();
           if (s3[chat.id]) {
-            const localOnly = (s3[chat.id].messages || []).filter((lm) => !synced.some((sm) => sm.text === lm.text && sm.time === lm.time));
+            const syncedIds = new Set(synced.map((sm) => sm.dbId).filter(Boolean));
+            const localOnly = (s3[chat.id].messages || []).filter((lm) => !lm.dbId || !syncedIds.has(lm.dbId));
             s3[chat.id].messages = [...synced, ...localOnly];
             saveChatStore(s3);
             chat.messages = s3[chat.id].messages;
@@ -4134,7 +6856,7 @@ function renderChatMessages() {
         }).catch(() => {});
       } else if (audMatch) {
         const au = document.createElement("audio");
-        au.src = audMatch[1];
+        if (/^(data:audio\/|blob:|https:\/\/)/i.test(audMatch[1])) au.src = audMatch[1];
         au.controls = true;
         bub.appendChild(au);
       } else if (t.startsWith("data:image")) {
@@ -4154,7 +6876,7 @@ function renderChatMessages() {
 
     const meta = mk("div", "msg-meta");
     const showRead = !m.unsent && m.mine && prefs.readReceipt && m.read === true;
-    meta.innerHTML = (showRead ? '<span class="read-tag">既読</span>' : "") + (m.time || "");
+    meta.innerHTML = (m.failed ? '<span class="read-tag" style="color:var(--danger)">送信失敗</span>' : showRead ? '<span class="read-tag">既読</span>' : "") + esc(m.time || "");
 
     row.append(av, bub, meta);
     box.appendChild(row);
@@ -4181,7 +6903,14 @@ async function appendChatMessage(text, mine = true) {
     ? (String(replyTargetMsg.text || "").startsWith("data:image") ? "📷 写真" : String(replyTargetMsg.text || "").slice(0, 36))
     : null;
 
-  const msgObj = { mine, text, time: timeStr, read: false, replyToText: replySummary };
+  const msgObj = {
+    localId: (crypto.randomUUID ? crypto.randomUUID() : "local_" + Date.now().toString(36)),
+    mine,
+    text,
+    time: timeStr,
+    read: false,
+    replyToText: replySummary
+  };
   store[chat.id].messages.push(msgObj);
   saveChatStore(store);
   chat.messages = store[chat.id].messages;
@@ -4189,23 +6918,29 @@ async function appendChatMessage(text, mine = true) {
   renderChatMessages();
   renderChatList();
 
-  if (mine && !chat.isGroup && sb && me && chat.peerUid) {
-    try {
-      const convId = store[chat.id].convId || await ensureSupabaseConversationId(chat.peerUid);
-      if (convId) {
-        store[chat.id].convId = convId;
-        saveChatStore(store);
-        await sb.from("messages").insert({
-          conversation_id: convId,
-          sender: me,
-          content: text
-        });
-      }
-    } catch (_) {}
-  }
-
-  if (mine && !String(text || "").startsWith("[NOVI_CALL]:")) {
-    sendNativeChannelNotification("message", prof.username || "NOVI", text);
+  if (mine && !chat.isGroup) {
+    let sent = false;
+    if (sb && me && chat.peerUid) {
+      try {
+        const convId = store[chat.id].convId || await ensureSupabaseConversationId(chat.peerUid);
+        if (convId) {
+          store[chat.id].convId = convId;
+          const { data, error } = await sb.from("messages")
+            .insert({ conversation_id: convId, sender: me, content: text })
+            .select("id")
+            .maybeSingle();
+          if (!error) {
+            sent = true;
+            if (data?.id) msgObj.dbId = data.id;
+          }
+        }
+      } catch (_) {}
+    }
+    if (!sent) msgObj.failed = true;
+    saveChatStore(store);
+    chat.messages = store[chat.id].messages;
+    renderChatMessages();
+    renderChatList();
   }
 }
 
@@ -4216,6 +6951,8 @@ let callChannel = null, pc = null, callStream = null, screenStream = null;
 let callInterval = null, callRingTimeout = null, ringtoneLoopTimer = null;
 let callSeconds = 0, callWasConnected = false;
 let currentCallIsVideo = false, callRole = null, isMuted = false;
+let callPeerUid = null, callPeerName = "", pendingIncomingCall = null;
+let pendingIceCandidates = [], remoteDescriptionSet = false;
 
 function stopIncomingRingtoneLoop() {
   if (ringtoneLoopTimer) {
@@ -4229,7 +6966,6 @@ function startIncomingRingtoneLoop(isVideo) {
   if (prefs.dnd) return;
   const ringId = isVideo ? prefs.soundCfg?.videoRingtone : prefs.soundCfg?.voiceRingtone;
   if (!ringId || ringId === "none") return;
-
   const playOnce = () => {
     playSoundById(ringId, true);
     if (prefs.notifVib && navigator.vibrate) {
@@ -4250,9 +6986,75 @@ function cleanupCallMedia() {
   clearCallTimers();
   if (callStream) { callStream.getTracks().forEach((t) => t.stop()); callStream = null; }
   if (screenStream) { screenStream.getTracks().forEach((t) => t.stop()); screenStream = null; }
-  if (pc) { pc.close(); pc = null; }
+  if (pc) { try { pc.close(); } catch (_) {} pc = null; }
+  pendingIncomingCall = null;
+  pendingIceCandidates = [];
+  remoteDescriptionSet = false;
+  isMuted = false;
+  if ($("btnToggleMute")) $("btnToggleMute").textContent = "🎙️ ミュート";
   $("callLocalVid")?.classList.add("hidden");
   $("callRemoteVid")?.classList.add("hidden");
+  $("incomingCallModal")?.classList.add("hidden");
+}
+
+function sendCallSignal(payload) {
+  if (!callChannel || !payload?.to) return;
+  callChannel.send({ type: "broadcast", event: "signal", payload: { ...payload, from: me } });
+}
+
+function startCallTimer() {
+  if (callInterval) return;
+  callWasConnected = true;
+  if (callRingTimeout) { clearTimeout(callRingTimeout); callRingTimeout = null; }
+  if ($("callTimer")) $("callTimer").textContent = `通話中 ${formatCallDuration(callSeconds)}`;
+  callInterval = setInterval(() => {
+    callSeconds++;
+    if ($("callTimer")) $("callTimer").textContent = `通話中 ${formatCallDuration(callSeconds)}`;
+  }, 1000);
+}
+
+function createPeerConnection(isVideo) {
+  const peer = new RTCPeerConnection({
+    iceServers: [
+      { urls: "stun:stun.l.google.com:19302" },
+      { urls: "stun:stun1.l.google.com:19302" }
+    ]
+  });
+  peer.onicecandidate = (ev) => {
+    if (ev.candidate && callPeerUid) {
+      sendCallSignal({ type: "ice", to: callPeerUid, candidate: ev.candidate.toJSON() });
+    }
+  };
+  peer.ontrack = (ev) => {
+    const remote = $("callRemoteVid");
+    if (remote && ev.streams?.[0]) {
+      remote.srcObject = ev.streams[0];
+      if (isVideo) remote.classList.remove("hidden");
+      remote.play?.().catch(() => {});
+    }
+  };
+  peer.onconnectionstatechange = () => {
+    if (peer.connectionState === "connected") startCallTimer();
+    if (peer.connectionState === "failed") {
+      if ($("callTimer")) $("callTimer").textContent = "接続できませんでした（回線によっては中継サーバーが必要です）";
+    }
+  };
+  return peer;
+}
+
+async function flushPendingIceCandidates() {
+  if (!pc || !remoteDescriptionSet) return;
+  const queued = pendingIceCandidates;
+  pendingIceCandidates = [];
+  for (const candidate of queued) {
+    try { await pc.addIceCandidate(candidate); } catch (_) {}
+  }
+}
+
+function appendCallLogIfCurrentChat(text, mine = true) {
+  if (chat.id && !chat.isGroup && chat.peerUid && chat.peerUid === callPeerUid) {
+    appendChatMessage(text, mine);
+  }
 }
 
 function initCallSignaling() {
@@ -4260,23 +7062,63 @@ function initCallSignaling() {
   if (callChannel) sb.removeChannel(callChannel);
   callChannel = sb.channel("novi-calls", { config: { broadcast: { self: false } } });
   callChannel
-    .on("broadcast", { event: "signal" }, ({ payload }) => {
-      if (!payload || payload.to !== me) return;
+    .on("broadcast", { event: "signal" }, async ({ payload }) => {
+      if (!payload || payload.to !== me || !payload.from || payload.from === me) return;
       if (payload.type === "offer") {
+        if (!isFriendPeer(payload.callerNoviId || "", payload.from)) return;
+        if (pc || pendingIncomingCall) {
+          sendCallSignal({ type: "busy", to: payload.from });
+          return;
+        }
+        pendingIncomingCall = payload;
+        callPeerUid = payload.from;
+        callPeerName = payload.callerName || "友だち";
         currentCallIsVideo = !!payload.isVideo;
-        const callerTxt = payload.callerName || "友だち";
+        callRole = "callee";
+        callWasConnected = false;
+        callSeconds = 0;
         const kindTxt = payload.isVideo ? "ビデオ通話" : "音声通話";
-        if ($("incCallerName")) $("incCallerName").textContent = callerTxt;
+        if ($("incCallerName")) $("incCallerName").textContent = callPeerName;
         if ($("incCallType")) $("incCallType").textContent = `${kindTxt}の着信があります`;
         $("incomingCallModal")?.classList.remove("hidden");
         startIncomingRingtoneLoop(currentCallIsVideo);
-        sendNativeChannelNotification("call", `📞 ${kindTxt}着信`, `${callerTxt} から着信中`);
-        pushNotif(`📞 ${callerTxt} から${kindTxt}の着信`);
-      } else if (payload.type === "hangup") {
-        stopIncomingRingtoneLoop();
-        $("incomingCallModal")?.classList.add("hidden");
+        sendNativeChannelNotification("call", `📞 ${kindTxt}着信`, `${callPeerName} から着信中`);
+        pushNotif(`📞 ${callPeerName} から${kindTxt}の着信`);
+        clearCallTimers();
+        startIncomingRingtoneLoop(currentCallIsVideo);
+        callRingTimeout = setTimeout(() => {
+          if (pendingIncomingCall) {
+            sendCallSignal({ type: "missed", to: callPeerUid });
+            cleanupCallMedia();
+            callRole = null;
+            callPeerUid = null;
+          }
+        }, 30000);
+      } else if (payload.type === "answer") {
+        if (!pc || payload.from !== callPeerUid || !payload.sdp) return;
+        try {
+          await pc.setRemoteDescription(payload.sdp);
+          remoteDescriptionSet = true;
+          await flushPendingIceCandidates();
+          if ($("callTimer") && !callWasConnected) $("callTimer").textContent = "接続中...";
+        } catch (_) {}
+      } else if (payload.type === "ice") {
+        if (payload.from !== callPeerUid || !payload.candidate) return;
+        if (pc && remoteDescriptionSet) {
+          try { await pc.addIceCandidate(payload.candidate); } catch (_) {}
+        } else {
+          pendingIceCandidates.push(payload.candidate);
+        }
+      } else if (["hangup", "reject", "cancel", "busy", "missed"].includes(payload.type)) {
+        if (callPeerUid && payload.from !== callPeerUid) return;
+        const wasCaller = callRole === "caller";
+        const isVid = currentCallIsVideo ? "1" : "0";
         cleanupCallMedia();
         $("callOverlay")?.classList.add("hidden");
+        if (wasCaller && payload.type === "reject") appendCallLogIfCurrentChat(`[NOVI_CALL]:rejected||${isVid}`, true);
+        if (wasCaller && (payload.type === "busy" || payload.type === "missed")) appendCallLogIfCurrentChat(`[NOVI_CALL]:missed||${isVid}`, true);
+        callRole = null;
+        callPeerUid = null;
       }
     })
     .subscribe();
@@ -4284,65 +7126,135 @@ function initCallSignaling() {
 
 async function startCall(isVideo) {
   if (!chat.id) return;
-  if (!chat.isGroup && !isFriendPeer(chat.peerId, chat.peerUid)) {
+  if (chat.isGroup) {
+    alert("グループ通話は準備中です");
+    return;
+  }
+  if (!isFriendPeer(chat.peerId, chat.peerUid)) {
     alert("フレンドになると通話できます");
     return;
   }
+  if (!chat.peerUid) {
+    alert("相手のアカウント情報が不足しているため通話できません");
+    return;
+  }
+  if (pc || pendingIncomingCall) {
+    alert("すでに通話中です");
+    return;
+  }
   callRole = "caller";
+  callPeerUid = chat.peerUid;
+  callPeerName = chat.name || "相手";
   callWasConnected = false;
   callSeconds = 0;
   currentCallIsVideo = !!isVideo;
+  pendingIceCandidates = [];
+  remoteDescriptionSet = false;
 
   if ($("callTypeBadge")) $("callTypeBadge").textContent = isVideo ? "ビデオ通話" : "音声通話";
-  if ($("callPeerName")) $("callPeerName").textContent = chat.name || "相手";
+  if ($("callPeerName")) $("callPeerName").textContent = callPeerName;
   if ($("callTimer")) $("callTimer").textContent = "呼び出し中...";
   $("callOverlay")?.classList.remove("hidden");
 
   try {
-    callStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: isVideo });
+    callStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: !!isVideo });
     if (isVideo && $("callLocalVid")) {
       $("callLocalVid").srcObject = callStream;
       $("callLocalVid").classList.remove("hidden");
     }
-    pc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] });
+    pc = createPeerConnection(!!isVideo);
     callStream.getTracks().forEach((tr) => pc.addTrack(tr, callStream));
-    pc.ontrack = (ev) => {
-      if (isVideo && $("callRemoteVid")) {
-        $("callRemoteVid").srcObject = ev.streams[0];
-        $("callRemoteVid").classList.remove("hidden");
-      }
-    };
-  } catch (_) {}
-
-  callChannel?.send({
-    type: "broadcast",
-    event: "signal",
-    payload: { type: "offer", to: chat.peerId, from: me, callerName: prof.username, isVideo }
-  });
+    const offer = await pc.createOffer();
+    await pc.setLocalDescription(offer);
+    sendCallSignal({
+      type: "offer",
+      to: callPeerUid,
+      callerName: prof.username || "NOVIユーザー",
+      callerNoviId: prof.novi_id || "",
+      isVideo: !!isVideo,
+      sdp: pc.localDescription
+    });
+  } catch (_) {
+    cleanupCallMedia();
+    $("callOverlay")?.classList.add("hidden");
+    callRole = null;
+    callPeerUid = null;
+    alert("マイク／カメラを使えませんでした。権限を確認してください");
+    return;
+  }
 
   clearCallTimers();
   callRingTimeout = setTimeout(() => {
     if (!callWasConnected && callRole === "caller") {
+      sendCallSignal({ type: "cancel", to: callPeerUid });
+      appendCallLogIfCurrentChat(`[NOVI_CALL]:missed||${isVideo ? "1" : "0"}`, true);
       cleanupCallMedia();
       $("callOverlay")?.classList.add("hidden");
-      appendChatMessage(`[NOVI_CALL]:missed||${isVideo ? "1" : "0"}`, true);
       callRole = null;
+      callPeerUid = null;
     }
   }, 30000);
+}
+
+async function acceptIncomingCall() {
+  const incoming = pendingIncomingCall;
+  if (!incoming?.sdp) return;
+  stopIncomingRingtoneLoop();
+  $("incomingCallModal")?.classList.add("hidden");
+  if ($("callTypeBadge")) $("callTypeBadge").textContent = currentCallIsVideo ? "ビデオ通話" : "音声通話";
+  if ($("callPeerName")) $("callPeerName").textContent = callPeerName || "相手";
+  if ($("callTimer")) $("callTimer").textContent = "接続中...";
+  $("callOverlay")?.classList.remove("hidden");
+  try {
+    callStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: currentCallIsVideo });
+    if (currentCallIsVideo && $("callLocalVid")) {
+      $("callLocalVid").srcObject = callStream;
+      $("callLocalVid").classList.remove("hidden");
+    }
+    pc = createPeerConnection(currentCallIsVideo);
+    callStream.getTracks().forEach((tr) => pc.addTrack(tr, callStream));
+    await pc.setRemoteDescription(incoming.sdp);
+    remoteDescriptionSet = true;
+    await flushPendingIceCandidates();
+    const answer = await pc.createAnswer();
+    await pc.setLocalDescription(answer);
+    pendingIncomingCall = null;
+    sendCallSignal({ type: "answer", to: callPeerUid, sdp: pc.localDescription });
+  } catch (_) {
+    sendCallSignal({ type: "reject", to: callPeerUid });
+    cleanupCallMedia();
+    $("callOverlay")?.classList.add("hidden");
+    callRole = null;
+    callPeerUid = null;
+    alert("マイク／カメラを使えませんでした。権限を確認してください");
+  }
+}
+
+function rejectIncomingCall() {
+  const peerUid = callPeerUid;
+  const isVid = currentCallIsVideo ? "1" : "0";
+  if (peerUid) sendCallSignal({ type: "reject", to: peerUid });
+  appendCallLogIfCurrentChat(`[NOVI_CALL]:rejected||${isVid}`, false);
+  cleanupCallMedia();
+  $("callOverlay")?.classList.add("hidden");
+  callRole = null;
+  callPeerUid = null;
 }
 
 function endCall() {
   const wasConn = callWasConnected;
   const dur = formatCallDuration(callSeconds);
   const isVid = currentCallIsVideo ? "1" : "0";
+  const peerUid = callPeerUid;
+  const wasCaller = callRole === "caller";
+  if (peerUid) sendCallSignal({ type: wasConn ? "hangup" : "cancel", to: peerUid });
+  if (wasCaller) {
+    appendCallLogIfCurrentChat(wasConn ? `[NOVI_CALL]:ended|${dur}|${isVid}` : `[NOVI_CALL]:canceled||${isVid}`, true);
+  }
   cleanupCallMedia();
   $("callOverlay")?.classList.add("hidden");
-  callChannel?.send({ type: "broadcast", event: "signal", payload: { type: "hangup", to: chat.peerId, from: me } });
-
-  if (callRole === "caller") {
-    appendChatMessage(wasConn ? `[NOVI_CALL]:ended|${dur}|${isVid}` : `[NOVI_CALL]:canceled||${isVid}`, true);
-  }
   callRole = null;
+  callPeerUid = null;
 }
 
 /* =========================================================
@@ -4355,10 +7267,9 @@ function renderQrCard(forceNew = false) {
   if (forceNew) myQrNonce = Date.now().toString(36);
   const uidPart = me || "guest";
   const idVal = prof.novi_id || uidPart.slice(0, 8);
-  const uniquePayload = `NOVI_UID:${uidPart}|NOVI_ID:${idVal}|v:${myQrNonce}`;
-  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(uniquePayload)}`;
-  if ($("myQrImg")) $("myQrImg").src = qrUrl;
-  if ($("myQrText")) $("myQrText").textContent = `@${idVal}（あなた専用QR）`;
+  const uniquePayload = `NOVI_UID:${uidPart}|NOVI_ID:${idVal}`;
+  if ($("myQrImg")) $("myQrImg").src = makeQrDataUrl(uniquePayload);
+  if ($("myQrText")) $("myQrText").textContent = `@${idVal}`;
 }
 
 async function sendFriendRequestToId(rawId) {
@@ -4369,58 +7280,86 @@ async function sendFriendRequestToId(rawId) {
   const idMatch = q.match(/NOVI_ID:([^|&]+)/i);
   if (idMatch) q = idMatch[1].trim();
   q = q.split("&")[0].toLowerCase().replace(/^@/, "");
-  if (!q) return;
-
-  let fetchedProf = null;
-  if (sb) {
-    try {
-      const { data } = await sb.from("profiles").select("user_id, novi_id, username, avatar_url, online_status").eq("novi_id", q).maybeSingle();
-      if (data) {
-        fetchedProf = data;
-        if (!targetUid) targetUid = data.user_id || "";
-      }
-      if (me && targetUid && targetUid !== me) {
-        await sb.from("friend_requests").insert({ from_user: me, to_user: targetUid });
-      }
-    } catch (_) {}
-  }
-
-  if (friendReqChannel) {
-    friendReqChannel.send({
-      type: "broadcast",
-      event: "friend_req",
-      payload: {
-        targetNoviId: q,
-        targetUid,
-        fromUid: me || "",
-        fromNoviId: prof.novi_id || (me ? me.slice(0, 8) : "user"),
-        fromName: prof.username || "NOVIユーザー",
-        fromAvatar: prof.avatar_url || ""
-      }
-    });
-  }
-
-  const dir = getFriendsDirectory();
-  dir[q] = {
-    user_id: targetUid,
-    novi_id: q,
-    username: fetchedProf?.username || q,
-    avatar_url: fetchedProf?.avatar_url || "",
-    online_status: fetchedProf?.online_status ?? true
+  const setResult = (ok, text) => {
+    if ($("searchUserRes")) {
+      $("searchUserRes").className = "msg " + (ok ? "ok" : "err");
+      $("searchUserRes").textContent = text;
+    }
   };
-  saveFriendsDirectory(dir);
-
-  if ($("searchUserRes")) {
-    $("searchUserRes").className = "msg ok";
-    $("searchUserRes").textContent = `@${q} にフレンド申請を送信し、トーク一覧に追加しました`;
+  if (!/^[a-z0-9_]{3,20}$/.test(q)) {
+    setResult(false, "IDの形式が正しくありません");
+    return;
   }
+  if (!sb || !me) {
+    setResult(false, "ログイン状態を確認してください");
+    return;
+  }
+  if (q === String(prof.novi_id || "").toLowerCase()) {
+    setResult(false, "自分自身には申請できません");
+    return;
+  }
+  if (isFriendPeer(q, targetUid)) {
+    setResult(true, `@${q} はすでにフレンドです`);
+    return;
+  }
+  const st = getFriendState();
+  if (st.pendingOut.some((x) => x.noviId === q)) {
+    setResult(true, `@${q} への申請は承認待ちです`);
+    return;
+  }
+
+  const { data: fetchedProf, error: lookupErr } = await sb.from("profiles")
+    .select("user_id, novi_id, username, avatar_url, online_status, last_active")
+    .eq("novi_id", q)
+    .maybeSingle();
+  if (lookupErr || !fetchedProf?.user_id) {
+    setResult(false, `@${q} が見つかりませんでした`);
+    return;
+  }
+  if (targetUid && targetUid !== fetchedProf.user_id) {
+    setResult(false, "QRコードの情報が一致しませんでした");
+    return;
+  }
+  targetUid = fetchedProf.user_id;
+  if (targetUid === me) {
+    setResult(false, "自分自身には申請できません");
+    return;
+  }
+
+  const { error: insertErr } = await sb.from("friend_requests")
+    .insert({ from_user: me, to_user: targetUid });
+  if (insertErr) {
+    setResult(false, "申請を送れませんでした：" + insertErr.message);
+    return;
+  }
+
+  st.pendingOut.unshift({
+    toUid: targetUid,
+    noviId: q,
+    name: fetchedProf.username || q,
+    avatar_url: fetchedProf.avatar_url || ""
+  });
+  saveFriendState(st);
+
+  friendReqChannel?.send({
+    type: "broadcast",
+    event: "friend_req",
+    payload: {
+      targetNoviId: q,
+      targetUid,
+      fromUid: me,
+      fromNoviId: prof.novi_id || "",
+      fromName: prof.username || "NOVIユーザー",
+      fromAvatar: prof.avatar_url || ""
+    }
+  });
+
+  setResult(true, `@${q} にフレンド申請を送りました。相手が承認するとトークに追加されます`);
   pushNotif(`🤝 @${q} にフレンド申請を送信しました`);
-  renderFriendList();
-  renderChatList();
   renderFriendManageLists();
 }
 
-let shakeOn = false, shakeChan = null;
+let shakeOn = false, shakeChan = null, shakeMotionBound = false;
 function toggleShake() {
   shakeOn = !shakeOn;
   if ($("btnToggleShake")) $("btnToggleShake").textContent = shakeOn ? "停止" : "開始";
@@ -4432,9 +7371,9 @@ function toggleShake() {
   if (sb) {
     shakeChan = sb.channel("novi-shake", { config: { broadcast: { self: false } } });
     shakeChan.on("broadcast", { event: "ping" }, ({ payload }) => {
-      if (!payload || payload.uid === me) return;
+      if (!payload || !payload.uid || payload.uid === me || !/^[a-z0-9_]{3,20}$/.test(String(payload.noviId || ""))) return;
       if ($("shakePeers")) {
-        $("shakePeers").innerHTML = `<div>📡 <strong>${payload.name}</strong> (@${payload.noviId}) を発見！</div>`;
+        $("shakePeers").innerHTML = `<div>📡 <strong>${esc(payload.name)}</strong> (@${esc(payload.noviId)}) を発見！</div>`;
         const b = mk("button", "refresh", "フレンド申請");
         b.type = "button";
         b.style.marginTop = "6px";
@@ -4449,32 +7388,39 @@ function toggleShake() {
     payload: { uid: me, name: prof.username, noviId: prof.novi_id || (me ? me.slice(0, 8) : "user") }
   });
   ping();
-  window.addEventListener("devicemotion", (e) => {
-    if (!shakeOn) return;
-    const a = e.accelerationIncludingGravity;
-    if (!a) return;
-    if (Math.abs(a.x || 0) + Math.abs(a.y || 0) + Math.abs(a.z || 0) > 26) {
-      if (navigator.vibrate) navigator.vibrate(35);
-      ping();
-    }
-  });
+  if (!shakeMotionBound) {
+    shakeMotionBound = true;
+    window.addEventListener("devicemotion", (e) => {
+      if (!shakeOn || !shakeChan) return;
+      const a = e.accelerationIncludingGravity;
+      if (!a) return;
+      if (Math.abs(a.x || 0) + Math.abs(a.y || 0) + Math.abs(a.z || 0) > 26) {
+        if (navigator.vibrate) navigator.vibrate(35);
+        shakeChan.send({
+          type: "broadcast",
+          event: "ping",
+          payload: { uid: me, name: prof.username, noviId: prof.novi_id || "" }
+        });
+      }
+    });
+  }
 }
 
 function renderAdminPanel() {
   if (String(currentUserEmail || "").trim().toLowerCase() !== ADMIN_EMAIL.toLowerCase()) return;
   const box = $("admUsersBox");
   if (!box) return;
-  const accs = JSON.parse(localStorage.getItem("novi_multi_accs") || "[]");
-  const notifs = JSON.parse(localStorage.getItem("novi_notifs") || "[]");
-  box.innerHTML = `<div class="note">登録アカウント数：${accs.length} / 履歴件数：${notifs.length}件</div>`;
+  const accs = getMultiAccounts();
+  const notifs = readJson("novi_notifs", []);
+  box.innerHTML = `<div class="note">この端末のアカウント数：${accs.length} / 通知履歴：${notifs.length}件</div>`;
   accs.forEach((a) => {
     const r = mk("div", "acc-item");
-    r.innerHTML = `<div><strong>${a.name || "NOVIユーザー"}</strong><div class="note">登録メールアドレス: ${a.email || "未設定"}</div></div>`;
+    r.innerHTML = `<div><strong>${esc(a.name || "NOVIユーザー")}</strong><div class="note">メールアドレス: ${esc(a.email || "未設定")}</div></div>`;
     box.appendChild(r);
   });
   notifs.slice(0, 10).forEach((n) => {
     const r = mk("div", "acc-item");
-    r.innerHTML = `<span class="note">${n.time} - ${n.text}</span>`;
+    r.innerHTML = `<span class="note">${esc(n.time)} - ${esc(n.text)}</span>`;
     box.appendChild(r);
   });
 }
@@ -4579,7 +7525,7 @@ function init() {
           renderPinDots();
           if (pinBuf.length === 4) {
             const h = await sha256(pinBuf);
-            if (h === localStorage.getItem("novi_pin_hash")) {
+            if (h === lsGet("novi_pin_hash")) {
               pinUnlocked = true;
               $("lockScreen")?.classList.add("hidden");
             } else {
@@ -4609,12 +7555,12 @@ function init() {
         if (ev === "TOKEN_REFRESHED") return;
         if (session && session.user) {
           showApp(session.user);
-        } else if (!localStorage.getItem("novi_adding_acc")) {
+        } else if (!lsGet("novi_adding_acc")) {
           showAuth();
         }
       });
       sb.auth.getSession().then(({ data }) => {
-        if (data?.session?.user && !localStorage.getItem("novi_adding_acc")) {
+        if (data?.session?.user && !lsGet("novi_adding_acc")) {
           showApp(data.session.user);
         } else {
           showAuth();
@@ -4648,6 +7594,9 @@ function init() {
         if (authMode === "signup") {
           const loginId = ($("aLoginId")?.value || "").trim().toLowerCase().replace(/^@/, "");
           const displayName = ($("aName")?.value || "").trim() || loginId || raw.split("@")[0];
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw)) return showAuthMsg("有効なメールアドレスを入力してください");
+          if (!/^[a-z0-9_]{3,20}$/.test(loginId)) return showAuthMsg("ログインIDは半角英数字と_で3〜20文字にしてください");
+          if (!isStrongPassword(password)) return showAuthMsg("パスワードは8文字以上で、英字と数字の両方を含めてください");
           const { data, error } = await sb.auth.signUp({
             email: raw,
             password,
@@ -4655,7 +7604,7 @@ function init() {
           });
           if (error) return showAuthMsg("登録失敗：" + error.message);
           if (data?.user && data?.session) showApp(data.user);
-          else showAuthMsg("確認メールを送信しました", "ok");
+          else showAuthMsg("確認メールを送信しました。メール内のリンクを開いてからログインしてください", "ok");
         } else {
           let emailToUse = raw;
           if (!raw.includes("@")) {
@@ -4666,14 +7615,6 @@ function init() {
           const { data, error } = await sb.auth.signInWithPassword({ email: emailToUse, password });
           if (error) return showAuthMsg("ログイン失敗：" + error.message);
 
-          const { data: aal } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
-          if (aal?.nextLevel === "aal2" && aal?.currentLevel !== "aal2") {
-            const { data: factors } = await sb.auth.mfa.listFactors();
-            pendingMfaFactorId = factors?.totp?.[0]?.id || null;
-            $("auth")?.classList.add("hidden");
-            $("mfa")?.classList.remove("hidden");
-            return;
-          }
           if (data?.user) showApp(data.user);
         }
       };
@@ -4722,10 +7663,17 @@ function init() {
       if (error) return showAuthMsg("連携ログイン失敗：" + error.message);
       if (data?.url) location.href = data.url;
     };
+    const linkOAuth = async (provider) => {
+      if (!sb || !me) return alert("ログイン状態を確認してください");
+      if (typeof sb.auth.linkIdentity !== "function") return alert("この環境ではアカウント連携に対応していません");
+      const { data, error } = await sb.auth.linkIdentity({ provider, options: { redirectTo: OAUTH_REDIRECT } });
+      if (error) return alert("連携失敗：" + error.message);
+      if (data?.url) location.href = data.url;
+    };
     if ($("btnGoogle")) $("btnGoogle").onclick = () => signInOAuth("google");
     if ($("btnDiscord")) $("btnDiscord").onclick = () => signInOAuth("discord");
-    if ($("btnLinkGoogle")) $("btnLinkGoogle").onclick = () => signInOAuth("google");
-    if ($("btnLinkDiscord")) $("btnLinkDiscord").onclick = () => signInOAuth("discord");
+    if ($("btnLinkGoogle")) $("btnLinkGoogle").onclick = () => linkOAuth("google");
+    if ($("btnLinkDiscord")) $("btnLinkDiscord").onclick = () => linkOAuth("discord");
 
     if ($("btnEnrollTotp")) {
       $("btnEnrollTotp").onclick = async () => {
@@ -4738,7 +7686,7 @@ function init() {
         enrollFactorId = data.id;
         const uri = data.totp?.uri || "";
         if ($("totpQrImg") && uri) {
-          $("totpQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(uri)}`;
+          $("totpQrImg").src = makeQrDataUrl(uri);
         }
         if ($("totpSecretTxt")) $("totpSecretTxt").textContent = "キー：" + (data.totp?.secret || "");
         $("totpSetupArea")?.classList.remove("hidden");
@@ -4766,8 +7714,17 @@ function init() {
     if ($("btnAccUpdateEmail")) {
       $("btnAccUpdateEmail").onclick = async () => {
         const nextMail = ($("accNewEmailIn")?.value || "").trim();
-        if (!nextMail.includes("@")) return alert("有効なメールアドレスを入力してください");
-        if (!sb) return;
+        const curPass = ($("accCurPassIn")?.value || "").trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(nextMail)) return alert("有効なメールアドレスを入力してください");
+        if (!curPass) return alert("現在のパスワードを入力してください");
+        if (!sb || !currentUserEmail) return alert("ログイン状態を確認してください");
+        const { error: reauthErr } = await sb.auth.signInWithPassword({ email: currentUserEmail, password: curPass });
+        if (reauthErr) return alert("現在のパスワードが正しくありません");
+        if (await needsMfaStepUp()) {
+          const { data: userData } = await sb.auth.getUser();
+          if (userData?.user) await ensureAuthGate(userData.user);
+          return alert("2段階認証を完了してから、もう一度実行してください");
+        }
         const { error } = await sb.auth.updateUser({ email: nextMail });
         if ($("accEmailMsg")) {
           $("accEmailMsg").className = "msg " + (error ? "err" : "ok");
@@ -4778,12 +7735,18 @@ function init() {
 
     const updateAccountPasswordWithCurrent = async (curPass, newPass) => {
       if (!curPass) return alert("現在のパスワードを入力してください");
-      if (!newPass || newPass.length < 6) return alert("新しいパスワードは6文字以上にしてください");
+      if (!isStrongPassword(newPass)) return alert("新しいパスワードは8文字以上で、英字と数字の両方を含めてください");
       if (!sb || !currentUserEmail) return alert("ログイン状態を確認してください");
 
       const { error: authErr } = await sb.auth.signInWithPassword({ email: currentUserEmail, password: curPass });
       if (authErr) {
         if ($("accPassMsg")) { $("accPassMsg").className = "msg err"; $("accPassMsg").textContent = "現在のパスワードが正しくありません"; }
+        return;
+      }
+      if (await needsMfaStepUp()) {
+        const { data: userData } = await sb.auth.getUser();
+        if (userData?.user) await ensureAuthGate(userData.user);
+        alert("2段階認証を完了してから、もう一度実行してください");
         return;
       }
 
@@ -4808,7 +7771,7 @@ function init() {
     if ($("btnAdmPassChange")) {
       $("btnAdmPassChange").onclick = async () => {
         const np = ($("admNewPassIn")?.value || "").trim();
-        if (!np || np.length < 6) return alert("新しいパスワードは6文字以上にしてください");
+        if (!isStrongPassword(np)) return alert("新しいパスワードは8文字以上で、英字と数字の両方を含めてください");
         if (!sb) return;
         const { error } = await sb.auth.updateUser({ password: np });
         if ($("admNewPassIn")) $("admNewPassIn").value = "";
@@ -4823,20 +7786,35 @@ function init() {
         if (msgEl) { msgEl.className = "msg err"; msgEl.textContent = "設定しているパスワードを入力してください"; }
         return;
       }
-      if (!currentUserEmail) {
-        if (msgEl) { msgEl.className = "msg err"; msgEl.textContent = "メールアドレスが確認できません"; }
+      if (!currentUserEmail || !me) {
+        if (msgEl) { msgEl.className = "msg err"; msgEl.textContent = "ログイン状態を確認できません"; }
         return;
       }
-      if (sb) {
-        const { error: reauthErr } = await sb.auth.signInWithPassword({ email: currentUserEmail, password: pw });
-        if (reauthErr) {
-          if (msgEl) { msgEl.className = "msg err"; msgEl.textContent = "パスワードが一致しません"; }
-          return;
-        }
-        try { await sb.rpc("delete_my_account"); } catch (_) {}
-        try { await sb.auth.signOut(); } catch (_) {}
+      if (!sb) {
+        if (msgEl) { msgEl.className = "msg err"; msgEl.textContent = "通信クライアント未初期化です"; }
+        return;
       }
-      localStorage.removeItem("novi_prof_cache");
+      const deletingUserId = me;
+      const { error: reauthErr } = await sb.auth.signInWithPassword({ email: currentUserEmail, password: pw });
+      if (reauthErr) {
+        if (msgEl) { msgEl.className = "msg err"; msgEl.textContent = "パスワードが一致しません"; }
+        return;
+      }
+      if (await needsMfaStepUp()) {
+        const { data: userData } = await sb.auth.getUser();
+        if (userData?.user) await ensureAuthGate(userData.user);
+        alert("2段階認証を完了してから、もう一度実行してください");
+        return;
+      }
+      const { error: deleteErr } = await sb.rpc("delete_my_account");
+      if (deleteErr) {
+        if (msgEl) { msgEl.className = "msg err"; msgEl.textContent = "削除できませんでした：" + deleteErr.message; }
+        return;
+      }
+      clearAccountLocalData(deletingUserId);
+      const remaining = getMultiAccounts().filter((acc) => acc.id !== deletingUserId);
+      lsSet("novi_multi_accs", JSON.stringify(remaining));
+      try { await sb.auth.signOut(); } catch (_) {}
       showAuth();
       alert("アカウントを削除しました");
     };
@@ -4848,19 +7826,19 @@ function init() {
       $("selMsgSound").onchange = (e) => {
         prefs.soundCfg.msgSound = e.target.value;
         prefs.soundCfg.categorySounds.message = e.target.value;
-        localStorage.setItem("novi_prefs", JSON.stringify(prefs));
+        lsSet("novi_prefs", JSON.stringify(prefs));
       };
     }
     if ($("selVoiceRingtone")) {
       $("selVoiceRingtone").onchange = (e) => {
         prefs.soundCfg.voiceRingtone = e.target.value;
-        localStorage.setItem("novi_prefs", JSON.stringify(prefs));
+        lsSet("novi_prefs", JSON.stringify(prefs));
       };
     }
     if ($("selVideoRingtone")) {
       $("selVideoRingtone").onchange = (e) => {
         prefs.soundCfg.videoRingtone = e.target.value;
-        localStorage.setItem("novi_prefs", JSON.stringify(prefs));
+        lsSet("novi_prefs", JSON.stringify(prefs));
       };
     }
 
@@ -4900,7 +7878,7 @@ function init() {
           } else if (pendingAudioSlot === "video") {
             prefs.soundCfg.videoRingtone = customVal;
           }
-          localStorage.setItem("novi_prefs", JSON.stringify(prefs));
+          lsSet("novi_prefs", JSON.stringify(prefs));
           renderSoundCustomizationUI();
         };
         reader.readAsDataURL(file);
@@ -4910,7 +7888,7 @@ function init() {
     if ($("btnResetSounds")) {
       $("btnResetSounds").onclick = () => {
         prefs.soundCfg = JSON.parse(JSON.stringify(DEFAULT_SOUND_PREFS));
-        localStorage.setItem("novi_prefs", JSON.stringify(prefs));
+        lsSet("novi_prefs", JSON.stringify(prefs));
         renderSoundCustomizationUI();
         alert("通知音・着信音を初期設定に戻しました");
       };
@@ -5064,12 +8042,12 @@ function init() {
       $("btnSavePasscode").onclick = async () => {
         const v = ($("passcodeIn")?.value || "").trim();
         if (!v) {
-          localStorage.removeItem("novi_pin_hash");
+          lsRemove("novi_pin_hash");
           alert("パスコードロックを解除しました");
           return;
         }
         if (!/^\d{4}$/.test(v)) return alert("4桁の数字を入力してください");
-        localStorage.setItem("novi_pin_hash", await sha256(v));
+        lsSet("novi_pin_hash", await sha256(v));
         pinUnlocked = true;
         alert("4桁パスコードを保存しました");
       };
@@ -5077,13 +8055,13 @@ function init() {
 
     if ($("btnAddAccount")) {
       $("btnAddAccount").onclick = () => {
-        localStorage.setItem("novi_adding_acc", "1");
+        lsSet("novi_adding_acc", "1");
         showAuth();
       };
     }
     if ($("btnCancelAddAcc")) {
       $("btnCancelAddAcc").onclick = async () => {
-        localStorage.removeItem("novi_adding_acc");
+        lsRemove("novi_adding_acc");
         const { data } = await sb?.auth.getSession();
         if (data?.session?.user) showApp(data.session.user);
       };
@@ -5091,7 +8069,7 @@ function init() {
 
     const doLogout = async () => {
       setAppActivePresence(false);
-      localStorage.removeItem("novi_adding_acc");
+      lsRemove("novi_adding_acc");
       await sb?.auth.signOut();
       showAuth();
     };
@@ -5099,16 +8077,14 @@ function init() {
 
     if ($("btnCheckUpdateApply")) {
       $("btnCheckUpdateApply").onclick = async () => {
-        if ($("appUpdateStatusLbl")) $("appUpdateStatusLbl").textContent = "最新バージョンを確認・適用中...";
+        if ($("appUpdateStatusLbl")) $("appUpdateStatusLbl").textContent = "最新版を読み込み直します...";
         try {
           if ("caches" in window) {
             const keys = await caches.keys();
             await Promise.all(keys.map((k) => caches.delete(k)));
           }
         } catch (_) {}
-        await syncVersionAutomatically();
-        applyVisualPrefs();
-        if ($("appUpdateStatusLbl")) $("appUpdateStatusLbl").textContent = `${APP_VERSION} に適用済みです`;
+        location.reload();
       };
     }
 
@@ -5121,10 +8097,10 @@ function init() {
           return;
         }
         const fullText = `送信者：${prof.username} (${currentUserEmail || "未ログイン"})\n\n${body}`;
-        triggerInAppNotification("system", `📩 お問い合わせ送信：${subj}`);
+        triggerInAppNotification("system", `📩 お問い合わせメール作成：${subj}`);
         if ($("inqMsg")) {
           $("inqMsg").className = "msg ok";
-          $("inqMsg").textContent = "お問い合わせ内容を記録し、メール送信画面を開きました";
+          $("inqMsg").textContent = "メールアプリを開きました。送信はメールアプリ側で完了してください";
         }
         if ($("inqSubjectIn")) $("inqSubjectIn").value = "";
         if ($("inqBodyIn")) $("inqBodyIn").value = "";
@@ -5149,7 +8125,7 @@ function init() {
         triggerInAppNotification("system", "📢 運営からのお知らせ：" + txt);
         if ($("admNoticeIn")) $("admNoticeIn").value = "";
         renderAdminPanel();
-        alert("お知らせを配信しました");
+        alert("全体お知らせは準備中です");
       };
     }
 
@@ -5209,7 +8185,7 @@ function init() {
         if (cropEditor.target === "avatar") prof.avatar_url = dataUrl;
         else prof.cover_url = dataUrl;
         profileCacheBuster = Date.now();
-        localStorage.setItem("novi_prof_cache", JSON.stringify(prof));
+        lsSet("novi_prof_cache", JSON.stringify(prof));
         renderProfile();
         if (chat.id) renderChatMessages();
         $("profCropModal")?.classList.add("hidden");
@@ -5225,23 +8201,41 @@ function init() {
 
     if ($("eSave")) {
       $("eSave").onclick = async () => {
-        prof.username = ($("eName")?.value || "").trim() || "NOVIユーザー";
-        prof.novi_id = ($("eId")?.value || "").trim().toLowerCase().replace(/[^a-z0-9_]/g, "");
-        prof.bio = ($("eBio")?.value || "").trim();
-        prof.bgm = ($("eBgm")?.value || "").trim();
+        const nextName = ($("eName")?.value || "").trim() || "NOVIユーザー";
+        const nextId = ($("eId")?.value || "").trim().toLowerCase().replace(/^@/, "");
+        const nextBio = ($("eBio")?.value || "").trim();
+        const nextBgm = ($("eBgm")?.value || "").trim();
+        if (!/^[a-z0-9_]{3,20}$/.test(nextId)) {
+          if ($("eMsg")) { $("eMsg").className = "msg err"; $("eMsg").textContent = "IDは半角英数字と_で3〜20文字にしてください"; }
+          return;
+        }
+        if (sb && me && nextId !== prof.novi_id) {
+          const { data: existing, error: checkErr } = await sb
+            .from("profiles").select("user_id").eq("novi_id", nextId).maybeSingle();
+          if (!checkErr && existing && existing.user_id !== me) {
+            if ($("eMsg")) { $("eMsg").className = "msg err"; $("eMsg").textContent = "そのIDはすでに使われています"; }
+            return;
+          }
+        }
+        prof.username = nextName;
+        prof.novi_id = nextId;
+        prof.bio = nextBio;
+        prof.bgm = nextBgm;
         profileCacheBuster = Date.now();
-        localStorage.setItem("novi_prof_cache", JSON.stringify(prof));
+        lsSet("novi_prof_cache", JSON.stringify(prof));
         if (sb && me) {
-          try {
-            await sb.from("profiles").upsert({
-              user_id: me,
-              username: prof.username,
-              novi_id: prof.novi_id,
-              bio: prof.bio,
-              avatar_url: prof.avatar_url,
-              cover_url: prof.cover_url
-            }, { onConflict: "user_id" });
-          } catch (_) {}
+          const { error } = await sb.from("profiles").upsert({
+            user_id: me,
+            username: prof.username,
+            novi_id: prof.novi_id,
+            bio: prof.bio,
+            avatar_url: prof.avatar_url,
+            cover_url: prof.cover_url
+          }, { onConflict: "user_id" });
+          if (error) {
+            if ($("eMsg")) { $("eMsg").className = "msg err"; $("eMsg").textContent = "サーバーに保存できませんでした：" + error.message; }
+            return;
+          }
         }
         renderProfile();
         renderQrCard();
@@ -5287,7 +8281,7 @@ function init() {
         nowState.text = ($("nowCustomText")?.value || "").trim() || "✨ オンライン";
         nowState.shareBatt = !!$("swShareBatt")?.classList.contains("on");
         nowState.shareLoc = !!$("swShareLoc")?.classList.contains("on");
-        localStorage.setItem("novi_now_state", JSON.stringify(nowState));
+        lsSet("novi_now_state", JSON.stringify(nowState));
         await refreshNowTelemetry();
         $("nowStatusModal")?.classList.add("hidden");
       };
@@ -5319,7 +8313,7 @@ function init() {
           text,
           time: `${d.getHours()}:${String(d.getMinutes()).padStart(2, "0")}`
         });
-        localStorage.setItem("novi_posts", JSON.stringify(posts.slice(0, 50)));
+        lsSet("novi_posts", JSON.stringify(posts.slice(0, 50)));
         if ($("moodText")) $("moodText").value = "";
         loadFeed();
       };
@@ -5397,7 +8391,7 @@ function init() {
         const prep = Math.max(0, parseInt($("alarmPrep")?.value || "0", 10));
         const label = ($("alarmLabel")?.value || "").trim();
         if (!target) return alert("出発時刻を入力してください");
-        localStorage.setItem("novi_alarm_cfg", JSON.stringify({ target, travel, prep, label }));
+        lsSet("novi_alarm_cfg", JSON.stringify({ target, travel, prep, label }));
         alarmRung = false;
         if (alarmTickTimer) clearInterval(alarmTickTimer);
         tickSavedAlarm();
@@ -5410,7 +8404,7 @@ function init() {
 
     if ($("btnStopAlarm")) {
       $("btnStopAlarm").onclick = () => {
-        localStorage.removeItem("novi_alarm_cfg");
+        lsRemove("novi_alarm_cfg");
         if (alarmTickTimer) { clearInterval(alarmTickTimer); alarmTickTimer = null; }
         $("alarmLiveBox")?.classList.add("hidden");
         $("btnStopAlarm")?.classList.add("hidden");
@@ -5425,9 +8419,9 @@ function init() {
         if (!body) return alert("メッセージを入力してください");
         const unlock = new Date();
         unlock.setFullYear(unlock.getFullYear() + yrs);
-        const list = JSON.parse(localStorage.getItem("novi_capsules") || "[]");
+        const list = readJson("novi_capsules", []);
         list.unshift({ title, body, unlockAt: unlock.getTime() });
-        localStorage.setItem("novi_capsules", JSON.stringify(list));
+        lsSet("novi_capsules", JSON.stringify(list));
         if ($("capTitle")) $("capTitle").value = "";
         if ($("capBody")) $("capBody").value = "";
         renderCapsules();
@@ -5456,9 +8450,9 @@ function init() {
           .filter(Boolean)
           .map((text) => ({ text, done: false }));
         if (!title && !body && !checks.length) return;
-        const memos = JSON.parse(localStorage.getItem("novi_memos") || "[]");
+        const memos = readJson("novi_memos", []);
         memos.unshift({ title, body, tag, pinned, date, checks });
-        localStorage.setItem("novi_memos", JSON.stringify(memos));
+        lsSet("novi_memos", JSON.stringify(memos));
         if ($("memoTitle")) $("memoTitle").value = "";
         if ($("memoBody")) $("memoBody").value = "";
         if ($("memoChecklistIn")) $("memoChecklistIn").value = "";
@@ -5494,9 +8488,9 @@ function init() {
         const checks = smDraftChecks.map((text) => ({ text, done: false }));
         const members = Array.from(document.querySelectorAll("#smFriendBox input[type=checkbox]:checked")).map((cb) => cb.value);
         if (!body && !checks.length) return;
-        const list = JSON.parse(localStorage.getItem("novi_shared_memos") || "[]");
+        const list = readJson("novi_shared_memos", []);
         list.unshift({ title, body, checks, members });
-        localStorage.setItem("novi_shared_memos", JSON.stringify(list));
+        lsSet("novi_shared_memos", JSON.stringify(list));
         $("smClearBtn")?.click();
         renderSharedMemos();
       };
@@ -5542,9 +8536,9 @@ function init() {
         let labelName = ($("calLabelNameIn")?.value || "").trim() || calSelLabelName || "予定";
         if (color === "#1F4D3A" && greenName) labelName = greenName;
         if (!title) return;
-        const evs = JSON.parse(localStorage.getItem("novi_cal_events") || "[]");
+        const evs = readJson("novi_cal_events", []);
         evs.push({ date: calSelDate, title, time, color, labelName });
-        localStorage.setItem("novi_cal_events", JSON.stringify(evs));
+        lsSet("novi_cal_events", JSON.stringify(evs));
         if ($("calEvTitle")) $("calEvTitle").value = "";
         renderCalendar();
       };
@@ -5568,13 +8562,6 @@ function init() {
       $("btnSearchUser").onclick = () => {
         const q = ($("searchIdIn")?.value || "").trim();
         if (!q) return;
-        if (!prefs.allowIdSearch) {
-          if ($("searchUserRes")) {
-            $("searchUserRes").className = "msg err";
-            $("searchUserRes").textContent = "ID検索がオフになっています（設定＞データ＆プライバシーから変更できます）";
-          }
-          return;
-        }
         sendFriendRequestToId(q);
       };
     }
@@ -5626,7 +8613,7 @@ function init() {
     if ($("btnToggleShake")) $("btnToggleShake").onclick = toggleShake;
     if ($("btnClearNotifs")) {
       $("btnClearNotifs").onclick = () => {
-        localStorage.removeItem("novi_notifs");
+        lsRemove("novi_notifs");
         renderNotifs();
       };
     }
@@ -5686,33 +8673,8 @@ function init() {
     }
 
     if ($("chBack")) $("chBack").onclick = () => handleBackStep();
-    let typingResetTimer = null;
     if ($("chInput")) {
-      $("chInput").oninput = () => {
-        if (!prefs.showTyping || !$("chSub")) return;
-        const hasTxt = ($("chInput").value || "").trim().length > 0;
-        if (hasTxt) {
-          $("chSub").textContent = "入力中･･･";
-          clearTimeout(typingResetTimer);
-          typingResetTimer = setTimeout(() => {
-            if ($("chSub")) {
-              if (chat.isGroup) {
-                const rm = getChatStore()[chat.id];
-                $("chSub").textContent = `${getGroupOnlineCount(rm?.members || [])}人がオンライン中`;
-              } else {
-                $("chSub").textContent = isEffectivelyOnline() ? "● オンライン" : "○ オフライン";
-              }
-            }
-          }, 1600);
-        } else if ($("chSub")) {
-          if (chat.isGroup) {
-            const rm = getChatStore()[chat.id];
-            $("chSub").textContent = `${getGroupOnlineCount(rm?.members || [])}人がオンライン中`;
-          } else {
-            $("chSub").textContent = isEffectivelyOnline() ? "● オンライン" : "○ オフライン";
-          }
-        }
-      };
+      $("chInput").oninput = () => updateChatHeaderStatus();
       $("chInput").onkeydown = (e) => {
         if (e.key === "Enter") $("chSend")?.click();
       };
@@ -5732,8 +8694,7 @@ function init() {
     if ($("lpReportBtn")) {
       $("lpReportBtn").onclick = () => {
         $("msgLongPressModal")?.classList.add("hidden");
-        triggerInAppNotification("system", "⚠️ メッセージを通報しました");
-        alert("運営へ通報を受け付けました");
+        alert("通報機能は準備中です。まだ運営には送信されません");
       };
     }
     if ($("lpReplyBtn")) {
@@ -5896,10 +8857,23 @@ function init() {
     if ($("chCallVideo")) $("chCallVideo").onclick = () => startCall(true);
     if ($("chShareScreen")) {
       $("chShareScreen").onclick = async () => {
+        if (!pc || !currentCallIsVideo || !callWasConnected) {
+          alert("画面共有はビデオ通話中に使えます");
+          return;
+        }
         try {
           screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true });
-          const sender = pc?.getSenders()?.find((s) => s.track && s.track.kind === "video");
-          if (sender) await sender.replaceTrack(screenStream.getVideoTracks()[0]);
+          const screenTrack = screenStream.getVideoTracks()[0];
+          const sender = pc.getSenders().find((s) => s.track && s.track.kind === "video");
+          if (!sender || !screenTrack) return;
+          await sender.replaceTrack(screenTrack);
+          screenTrack.onended = async () => {
+            const cameraTrack = callStream?.getVideoTracks()?.[0];
+            if (cameraTrack) {
+              try { await sender.replaceTrack(cameraTrack); } catch (_) {}
+            }
+            if (screenStream) { screenStream.getTracks().forEach((t) => t.stop()); screenStream = null; }
+          };
         } catch (_) {}
       };
     }
@@ -5907,30 +8881,15 @@ function init() {
       $("btnToggleMute").onclick = () => {
         isMuted = !isMuted;
         callStream?.getAudioTracks()?.forEach((t) => { t.enabled = !isMuted; });
+        $("btnToggleMute").textContent = isMuted ? "🎙️ ミュート中" : "🎙️ ミュート";
       };
     }
     if ($("btnEndCall")) $("btnEndCall").onclick = endCall;
     if ($("incRejectBtn")) {
-      $("incRejectBtn").onclick = () => {
-        stopIncomingRingtoneLoop();
-        $("incomingCallModal")?.classList.add("hidden");
-        appendChatMessage(`[NOVI_CALL]:rejected||${currentCallIsVideo ? "1" : "0"}`, false);
-      };
+      $("incRejectBtn").onclick = () => rejectIncomingCall();
     }
     if ($("incAcceptBtn")) {
-      $("incAcceptBtn").onclick = () => {
-        stopIncomingRingtoneLoop();
-        $("incomingCallModal")?.classList.add("hidden");
-        callWasConnected = true;
-        callSeconds = 0;
-        if ($("callTimer")) $("callTimer").textContent = "通話中 00:00";
-        $("callOverlay")?.classList.remove("hidden");
-        clearCallTimers();
-        callInterval = setInterval(() => {
-          callSeconds++;
-          if ($("callTimer")) $("callTimer").textContent = `通話中 ${formatCallDuration(callSeconds)}`;
-        }, 1000);
-      };
+      $("incAcceptBtn").onclick = () => acceptIncomingCall();
     }
   } catch (err) {
     console.error("NOVI init error:", err);
