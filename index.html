@@ -1377,8 +1377,8 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center">
           <div>
-            <div style="font-weight:700;font-size:13.5px">現在のバージョン：<span id="appVersionLbl">v3.3.6</span></div>
-            <div class="note" id="appUpdateStatusLbl">v3.3.6</div>
+            <div style="font-weight:700;font-size:13.5px">現在のバージョン：<span id="appVersionLbl">v3.3.7</span></div>
+            <div class="note" id="appUpdateStatusLbl">v3.3.7</div>
           </div>
           <button id="btnCheckUpdateApply" class="refresh" type="button">更新確認・適用</button>
         </div>
@@ -1515,7 +1515,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
 <div class="modal hidden" id="groupModal">
   <div class="card">
     <h2 style="margin-top:0">👥 グループチャット</h2>
-    <div class="note" style="margin-bottom:6px">※1人ではグループを作成できません。招待する友だちを1人以上選択してください。現在グループはこの端末内だけに保存されます。</div>
+    <div class="note" style="margin-bottom:6px">※1人ではグループを作成できません。招待する友だちを1人以上選択してください。</div>
     <input id="grpNameIn" class="in" placeholder="グループ名">
     <input id="grpMonoIn" class="in" style="margin-top:8px" maxlength="2" placeholder="モノグラム文字（例: N）">
     <div style="display:flex;gap:10px;margin-top:10px;align-items:center">
@@ -3957,7 +3957,7 @@ var qrcode = function() {
 
 </script>
 <script>
-const DEFAULT_APP_VERSION = "v3.3.6";
+const DEFAULT_APP_VERSION = "v3.3.7";
 let APP_VERSION = DEFAULT_APP_VERSION;
 const SUPABASE_URL = "https://wnfcdvcxmcknngszqgby.supabase.co";
 const SUPABASE_KEY = "sb_publishable_lwUdAZRr69ZFUQxPVPVGgA_l9Z9eSLL";
@@ -5037,7 +5037,10 @@ function sendTypingSignal() {
   const now = Date.now();
   if (now - lastTypingSentAt < 2000) return;
   lastTypingSentAt = now;
-  sendUserSignal(`novi-friend:${chat.peerUid}`, "typing", { fromUid: me, targetUid: chat.peerUid });
+  sb.from("call_signals").insert({
+    from_user: me, to_user: chat.peerUid, type: "typing",
+    payload: { type: "typing", from: me, to: chat.peerUid }
+  }).then(() => {}, () => {});
 }
 let friendSyncInFlight = false;
 let messageDbSyncInFlight = false;
@@ -7388,9 +7391,19 @@ function cleanupCallMedia() {
   $("incomingCallModal")?.classList.add("hidden");
 }
 
-function sendCallSignal(payload) {
-  if (!payload?.to) return Promise.resolve(false);
-  return sendUserSignal(`novi-call:${payload.to}`, "signal", { ...payload, from: me });
+async function sendCallSignal(payload) {
+  if (!payload?.to || !sb || !me) return false;
+  try {
+    const { error } = await sb.from("call_signals").insert({
+      from_user: me,
+      to_user: payload.to,
+      type: payload.type,
+      payload: { ...payload, from: me }
+    });
+    return !error;
+  } catch (_) {
+    return false;
+  }
 }
 
 function startCallTimer() {
@@ -7448,14 +7461,9 @@ function appendCallLogIfCurrentChat(text, mine = true) {
   }
 }
 
-let callSignalingRetry = 0;
-async function initCallSignaling() {
-  if (!sb || !me) return;
-  await ensureRealtimeAuth();
-  if (callChannel) sb.removeChannel(callChannel);
-  callChannel = privateBroadcastChannel(`novi-call:${me}`);
-  callChannel
-    .on("broadcast", { event: "signal" }, async ({ payload }) => {
+let callSignalTimer = null;
+let callSignalPollInFlight = false;
+async function processCallSignal(payload) {
       if (!payload || payload.to !== me || !payload.from || payload.from === me) return;
       if (payload.type === "offer") {
         if (!isFriendPeer(payload.callerNoviId || "", payload.from)) return;
@@ -7513,14 +7521,43 @@ async function initCallSignaling() {
         callRole = null;
         callPeerUid = null;
       }
-    })
-    .subscribe((status) => {
-      if (status === "SUBSCRIBED") callSignalingRetry = 0;
-      if ((status === "CHANNEL_ERROR" || status === "TIMED_OUT") && me && callSignalingRetry < 3) {
-        callSignalingRetry++;
-        setTimeout(() => { if (me) initCallSignaling(); }, 1200 * callSignalingRetry);
+}
+async function pollCallSignals() {
+  if (!sb || !me || callSignalPollInFlight) return;
+  callSignalPollInFlight = true;
+  try {
+    const { data, error } = await sb.from("call_signals")
+      .select("id, payload, created_at")
+      .eq("to_user", me)
+      .order("created_at", { ascending: true })
+      .limit(50);
+    if (error || !Array.isArray(data) || !data.length) return;
+    const ids = data.map((x) => x.id).filter(Boolean);
+    if (ids.length) {
+      await sb.from("call_signals").delete().in("id", ids);
+    }
+    for (const row of data) {
+      const payload = row.payload || {};
+      if (payload.type === "typing") {
+        if (payload.from && payload.to === me) {
+          peerTypingUntil.set(payload.from, Date.now() + 3500);
+          updateChatHeaderStatus();
+          setTimeout(updateChatHeaderStatus, 3600);
+        }
+        continue;
       }
-    });
+      await processCallSignal(payload);
+    }
+  } catch (_) {
+  } finally {
+    callSignalPollInFlight = false;
+  }
+}
+function initCallSignaling() {
+  if (!sb || !me) return;
+  if (callSignalTimer) clearInterval(callSignalTimer);
+  pollCallSignals();
+  callSignalTimer = setInterval(pollCallSignals, 800);
 }
 
 async function startCall(isVideo) {
