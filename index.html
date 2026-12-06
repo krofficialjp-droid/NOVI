@@ -1629,7 +1629,8 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
 </div>
 
 <script>
-const APP_VERSION = "v3.2.0";
+const DEFAULT_APP_VERSION = "v3.2.0";
+let APP_VERSION = DEFAULT_APP_VERSION;
 const SUPABASE_URL = "https://wnfcdvcxmcknngszqgby.supabase.co";
 const SUPABASE_KEY = "sb_publishable_lwUdAZRr69ZFUQxPVPVGgA_l9Z9eSLL";
 const ADMIN_EMAIL = "kr.official.jp@gmail.com";
@@ -1667,6 +1668,43 @@ let prof = JSON.parse(localStorage.getItem("novi_prof_cache") || "null") || {
   acc: "",
   bgm: ""
 };
+
+/* =========================================================
+   ネイティブ通知ブリッジ（Android「メッセージ」「通話」チャンネル連携）
+   ========================================================= */
+function sendNativeChannelNotification(channelType, title, body) {
+  if (prefs.dnd) return;
+  try {
+    if (window.ReactNativeWebView && typeof window.ReactNativeWebView.postMessage === "function") {
+      window.ReactNativeWebView.postMessage(JSON.stringify({
+        type: "NOTIFY",
+        channel: channelType === "call" ? "call" : "message",
+        title: title || (channelType === "call" ? "通話着信" : "NOVI メッセージ"),
+        body: prefs.notifPreview ? (body || "") : "新しい通知があります"
+      }));
+    }
+  } catch (_) {}
+}
+
+/* =========================================================
+   バージョン自動反映（version.json / appVer クエリ連動）
+   ========================================================= */
+async function syncVersionAutomatically() {
+  let detected = new URLSearchParams(location.search).get("appVer") || "";
+  try {
+    const res = await fetch("./version.json?_=" + Date.now(), { cache: "no-store" });
+    if (res.ok) {
+      const data = await res.json();
+      if (data?.version) detected = String(data.version);
+    }
+  } catch (_) {}
+  if (!detected) detected = localStorage.getItem("novi_synced_version") || DEFAULT_APP_VERSION;
+  const norm = detected.startsWith("v") ? detected : "v" + detected;
+  APP_VERSION = norm;
+  localStorage.setItem("novi_synced_version", norm);
+  if ($("appVersionLbl")) $("appVersionLbl").textContent = APP_VERSION;
+  if ($("appUpdateStatusLbl")) $("appUpdateStatusLbl").textContent = "最新状態です";
+}
 
 const BUILTIN_NOTIF_SOUNDS = [
   { id: "none", name: "なし（サイレント）", freqs: [] },
@@ -1759,6 +1797,7 @@ if (!Array.isArray(prefs.favFonts)) prefs.favFonts = ["default", "maru", "pop"];
 let chat = {
   id: null,
   peerId: null,
+  peerUid: null,
   name: "",
   avatar_url: "",
   isGroup: false,
@@ -2078,9 +2117,15 @@ function syncAndroidNotificationChannel() {
   try {
     if (window.cordova?.plugins?.notification?.local?.createChannel) {
       window.cordova.plugins.notification.local.createChannel({
-        id: "novi_messages",
-        name: "NOVI メッセージ・お知らせ",
+        id: "novi-messages",
+        name: "メッセージ",
         importance: 4,
+        vibration: !!prefs.notifVib
+      });
+      window.cordova.plugins.notification.local.createChannel({
+        id: "novi-calls",
+        name: "通話",
+        importance: 5,
         vibration: !!prefs.notifVib
       });
     }
@@ -2182,9 +2227,6 @@ async function loadLocalVideoBlob(id) {
 
 /* =========================================================
    NOVI — SYSTEM BACK NAVIGATION GUARD
-   ・1回押しても2回・3回連続で押してもスマホ本体のホーム画面に戻らない
-   ・最上位画面ではアプリを終了しない
-   ・通常の画面内移動はそのまま動く
    ========================================================= */
 function renderViewOnly(view) {
   curView = view;
@@ -2234,11 +2276,13 @@ function go(view, fromExplicitNav = false) {
     settingsReturnView = curView;
   }
   renderViewOnly(view);
+  pushAppHistoryGuard();
 }
 
 function handleBackStep() {
   if ($("photoViewerModal") && !$("photoViewerModal").classList.contains("hidden")) {
     $("photoViewerModal").classList.add("hidden");
+    pushAppHistoryGuard();
     return true;
   }
 
@@ -2247,6 +2291,7 @@ function handleBackStep() {
   );
   if (openModals.length > 0) {
     openModals[openModals.length - 1].classList.add("hidden");
+    pushAppHistoryGuard();
     return true;
   }
 
@@ -2254,16 +2299,18 @@ function handleBackStep() {
     viewStack.pop();
     const prev = viewStack[viewStack.length - 1];
     renderViewOnly(prev);
+    pushAppHistoryGuard();
     return true;
   }
 
+  pushAppHistoryGuard();
   return true;
 }
 
 function pushAppHistoryGuard() {
   try {
     if (window.history && typeof history.pushState === "function") {
-      history.pushState({ noviStayGuard: true, ts: Date.now() }, "", location.href);
+      history.pushState({ noviStayGuard: true, ts: Date.now() + Math.random() }, "", location.href);
     }
   } catch (_) {}
 }
@@ -2274,22 +2321,22 @@ window.handleAppBackAction = function () {
 };
 
 (function initNavigationGuard() {
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 8; i++) {
     pushAppHistoryGuard();
   }
 
-  window.addEventListener("popstate", () => {
-    pushAppHistoryGuard();
+  const onBackTrigger = (e) => {
+    if (e && typeof e.preventDefault === "function") e.preventDefault();
+    if (e && typeof e.stopPropagation === "function") e.stopPropagation();
     handleBackStep();
-  });
+  };
 
+  window.addEventListener("popstate", onBackTrigger);
+  document.addEventListener("backbutton", onBackTrigger, false);
   document.addEventListener("deviceready", () => {
-    document.addEventListener("backbutton", (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      pushAppHistoryGuard();
-      handleBackStep();
-    }, false);
+    document.removeEventListener("backbutton", onBackTrigger, false);
+    document.addEventListener("backbutton", onBackTrigger, false);
+    pushAppHistoryGuard();
   }, false);
 })();
 
@@ -2404,6 +2451,7 @@ function initBgCanvas() {
    ========================================================= */
 let profileSyncChannel = null;
 let friendReqChannel = null;
+let messageSyncChannel = null;
 let profileCacheBuster = Date.now();
 
 function withCacheBust(url) {
@@ -2419,6 +2467,15 @@ function getFriendsDirectory() {
 
 function saveFriendsDirectory(dir) {
   localStorage.setItem("novi_friends_dir", JSON.stringify(dir));
+}
+
+function isFriendPeer(peerId, peerUid = "") {
+  const dir = getFriendsDirectory();
+  if (peerId && dir[peerId]) return true;
+  if (peerUid) {
+    return Object.values(dir).some((f) => f.user_id && f.user_id === peerUid);
+  }
+  return false;
 }
 
 function applySyncedPeerProfile(updated) {
@@ -2531,6 +2588,30 @@ function initGlobalRealtimeProfileSync() {
     })
     .subscribe();
 
+  if (messageSyncChannel) sb.removeChannel(messageSyncChannel);
+  messageSyncChannel = sb.channel("novi-messages-sync")
+    .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages" }, (payload) => {
+      const row = payload?.new;
+      if (!row || row.sender === me) return;
+      const store = getChatStore();
+      const targetRoom = Object.values(store).find((r) => !r.isGroup && (r.convId === row.conversation_id || r.peerUid === row.sender));
+      if (targetRoom) {
+        const d = new Date(row.created_at || Date.now());
+        const tStr = `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+        targetRoom.messages = targetRoom.messages || [];
+        targetRoom.messages.push({ mine: false, text: row.content, time: tStr, read: chat.id === targetRoom.id });
+        saveChatStore(store);
+        if (chat.id === targetRoom.id) {
+          chat.messages = targetRoom.messages;
+          renderChatMessages();
+        }
+        renderChatList();
+        renderFriendList();
+        triggerInAppNotification("message", `💬 ${targetRoom.name}: ${row.content}`);
+      }
+    })
+    .subscribe();
+
   window.addEventListener("online", () => {
     syncAllProfilesFromServer();
   });
@@ -2599,6 +2680,8 @@ function triggerInAppNotification(categoryKey, rawBody) {
       : (prefs.soundCfg?.categorySounds?.[categoryKey] || prefs.soundCfg?.msgSound);
     playSoundById(soundId, false);
   }
+
+  sendNativeChannelNotification("message", "NOVI", displayBody);
 
   if ("Notification" in window && Notification.permission === "granted" && document.visibilityState !== "visible") {
     try { new Notification("NOVI", { body: displayBody }); } catch (_) {}
@@ -3692,7 +3775,7 @@ function renderFriendManageLists() {
 }
 
 /* =========================================================
-   グループ作成（1人では作れない制限）・チャット
+   グループ作成（1人では作れない制限）・チャット＆メッセージ保存
    ========================================================= */
 const GRP_BADGES = ["🌌", "👑", "🎧", "🎮", "📚", "🔥", "✨", "💎"];
 let grpEditId = null;
@@ -3897,7 +3980,28 @@ function renderHeaderPeerAvatar() {
   renderAvatarBadge(hdrAv, chat.avatar_url, chat.name);
 }
 
-function openChatRoom(roomId) {
+async function ensureSupabaseConversationId(peerUid) {
+  if (!sb || !me || !peerUid) return null;
+  try {
+    const { data: existing } = await sb
+      .from("conversations")
+      .select("id")
+      .or(`and(user_a.eq.${me},user_b.eq.${peerUid}),and(user_a.eq.${peerUid},user_b.eq.${me})`)
+      .maybeSingle();
+    if (existing?.id) return existing.id;
+
+    const { data: created } = await sb
+      .from("conversations")
+      .insert({ user_a: me, user_b: peerUid })
+      .select("id")
+      .maybeSingle();
+    return created?.id || null;
+  } catch (_) {
+    return null;
+  }
+}
+
+async function openChatRoom(roomId) {
   const store = getChatStore();
   const room = store[roomId];
   if (!room) return;
@@ -3916,6 +4020,7 @@ function openChatRoom(roomId) {
 
   chat.id = room.id;
   chat.peerId = room.peerId;
+  chat.peerUid = friendMeta?.user_id || room.peerUid || null;
   chat.name = friendMeta?.username || room.name;
   chat.avatar_url = friendMeta?.avatar_url || room.avatar_url || "";
   chat.isGroup = !!room.isGroup;
@@ -3935,6 +4040,43 @@ function openChatRoom(roomId) {
   setChatReply(null);
   go("chat");
   renderChatMessages();
+
+  if (!chat.isGroup && sb && me && chat.peerUid) {
+    const convId = await ensureSupabaseConversationId(chat.peerUid);
+    if (convId) {
+      const s2 = getChatStore();
+      if (s2[chat.id]) {
+        s2[chat.id].convId = convId;
+        saveChatStore(s2);
+      }
+      try {
+        const { data: dbMsgs } = await sb
+          .from("messages")
+          .select("id, sender, content, created_at")
+          .eq("conversation_id", convId)
+          .order("created_at", { ascending: true });
+        if (Array.isArray(dbMsgs) && dbMsgs.length) {
+          const synced = dbMsgs.map((m) => {
+            const d = new Date(m.created_at || Date.now());
+            return {
+              mine: m.sender === me,
+              text: m.content,
+              time: `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`,
+              read: true
+            };
+          });
+          const s3 = getChatStore();
+          if (s3[chat.id]) {
+            const localOnly = (s3[chat.id].messages || []).filter((lm) => !synced.some((sm) => sm.text === lm.text && sm.time === lm.time));
+            s3[chat.id].messages = [...synced, ...localOnly];
+            saveChatStore(s3);
+            chat.messages = s3[chat.id].messages;
+            renderChatMessages();
+          }
+        }
+      } catch (_) {}
+    }
+  }
 }
 
 function renderChatMessages() {
@@ -4023,8 +4165,13 @@ function renderChatMessages() {
   });
 }
 
-function appendChatMessage(text, mine = true) {
+async function appendChatMessage(text, mine = true) {
   if (!chat.id) return;
+  if (mine && !chat.isGroup && !isFriendPeer(chat.peerId, chat.peerUid)) {
+    alert("フレンドになるとメッセージを送受信できます");
+    return;
+  }
+
   const now = new Date();
   const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
   const store = getChatStore();
@@ -4040,10 +4187,30 @@ function appendChatMessage(text, mine = true) {
   chat.messages = store[chat.id].messages;
   setChatReply(null);
   renderChatMessages();
+  renderChatList();
+
+  if (mine && !chat.isGroup && sb && me && chat.peerUid) {
+    try {
+      const convId = store[chat.id].convId || await ensureSupabaseConversationId(chat.peerUid);
+      if (convId) {
+        store[chat.id].convId = convId;
+        saveChatStore(store);
+        await sb.from("messages").insert({
+          conversation_id: convId,
+          sender: me,
+          content: text
+        });
+      }
+    } catch (_) {}
+  }
+
+  if (mine && !String(text || "").startsWith("[NOVI_CALL]:")) {
+    sendNativeChannelNotification("message", prof.username || "NOVI", text);
+  }
 }
 
 /* =========================================================
-   WebRTC通話＆画面共有
+   WebRTC通話＆画面共有（通話チャンネル通知連携）
    ========================================================= */
 let callChannel = null, pc = null, callStream = null, screenStream = null;
 let callInterval = null, callRingTimeout = null, ringtoneLoopTimer = null;
@@ -4097,11 +4264,14 @@ function initCallSignaling() {
       if (!payload || payload.to !== me) return;
       if (payload.type === "offer") {
         currentCallIsVideo = !!payload.isVideo;
-        if ($("incCallerName")) $("incCallerName").textContent = payload.callerName || "友だち";
-        if ($("incCallType")) $("incCallType").textContent = payload.isVideo ? "ビデオ通話の着信があります" : "音声通話の着信があります";
+        const callerTxt = payload.callerName || "友だち";
+        const kindTxt = payload.isVideo ? "ビデオ通話" : "音声通話";
+        if ($("incCallerName")) $("incCallerName").textContent = callerTxt;
+        if ($("incCallType")) $("incCallType").textContent = `${kindTxt}の着信があります`;
         $("incomingCallModal")?.classList.remove("hidden");
         startIncomingRingtoneLoop(currentCallIsVideo);
-        pushNotif(`📞 ${payload.callerName || "友だち"} から${payload.isVideo ? "ビデオ通話" : "音声通話"}の着信`);
+        sendNativeChannelNotification("call", `📞 ${kindTxt}着信`, `${callerTxt} から着信中`);
+        pushNotif(`📞 ${callerTxt} から${kindTxt}の着信`);
       } else if (payload.type === "hangup") {
         stopIncomingRingtoneLoop();
         $("incomingCallModal")?.classList.add("hidden");
@@ -4114,6 +4284,10 @@ function initCallSignaling() {
 
 async function startCall(isVideo) {
   if (!chat.id) return;
+  if (!chat.isGroup && !isFriendPeer(chat.peerId, chat.peerUid)) {
+    alert("フレンドになると通話できます");
+    return;
+  }
   callRole = "caller";
   callWasConnected = false;
   callSeconds = 0;
@@ -4380,6 +4554,7 @@ function initBottomNavLongPressSlide() {
    ========================================================= */
 function init() {
   try {
+    syncVersionAutomatically();
     applyVisualPrefs();
     initBgCanvas();
     initBatteryWatch();
@@ -4932,6 +5107,7 @@ function init() {
             await Promise.all(keys.map((k) => caches.delete(k)));
           }
         } catch (_) {}
+        await syncVersionAutomatically();
         applyVisualPrefs();
         if ($("appUpdateStatusLbl")) $("appUpdateStatusLbl").textContent = `${APP_VERSION} に適用済みです`;
       };
@@ -5579,6 +5755,7 @@ function init() {
           saveChatStore(store);
           chat.messages = store[chat.id].messages;
           renderChatMessages();
+          renderChatList();
         }
       };
     }
