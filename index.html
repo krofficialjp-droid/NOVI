@@ -1377,8 +1377,8 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
         </div>
         <div style="display:flex;justify-content:space-between;align-items:center">
           <div>
-            <div style="font-weight:700;font-size:13.5px">現在のバージョン：<span id="appVersionLbl">v3.3.7</span></div>
-            <div class="note" id="appUpdateStatusLbl">v3.3.7</div>
+            <div style="font-weight:700;font-size:13.5px">現在のバージョン：<span id="appVersionLbl">v3.3.8</span></div>
+            <div class="note" id="appUpdateStatusLbl">v3.3.8</div>
           </div>
           <button id="btnCheckUpdateApply" class="refresh" type="button">更新確認・適用</button>
         </div>
@@ -3957,7 +3957,7 @@ var qrcode = function() {
 
 </script>
 <script>
-const DEFAULT_APP_VERSION = "v3.3.7";
+const DEFAULT_APP_VERSION = "v3.3.8";
 let APP_VERSION = DEFAULT_APP_VERSION;
 const SUPABASE_URL = "https://wnfcdvcxmcknngszqgby.supabase.co";
 const SUPABASE_KEY = "sb_publishable_lwUdAZRr69ZFUQxPVPVGgA_l9Z9eSLL";
@@ -9086,7 +9086,25 @@ function init() {
         const mono = ($("grpMonoIn")?.value || "").trim();
         const store = getChatStore();
         const dir = getFriendsDirectory();
-        const memberUids = members.map((id) => dir[id]?.user_id).filter(Boolean);
+        let memberUids = members.map((id) => dir[id]?.user_id).filter(Boolean);
+        if (sb && memberUids.length !== members.length) {
+          const { data: memberProfiles } = await sb.from("profiles")
+            .select("user_id, novi_id, username, avatar_url, online_status, last_active")
+            .in("novi_id", members);
+          if (Array.isArray(memberProfiles)) {
+            memberProfiles.forEach((peer) => {
+              dir[peer.novi_id] = {
+                user_id: peer.user_id, novi_id: peer.novi_id,
+                username: peer.username || peer.novi_id,
+                avatar_url: peer.avatar_url || "",
+                online_status: peer.online_status === true,
+                last_active: peer.last_active || ""
+              };
+            });
+            saveFriendsDirectory(dir);
+            memberUids = members.map((id) => dir[id]?.user_id).filter(Boolean);
+          }
+        }
         let serverGroupId = grpEditId ? store[grpEditId]?.serverGroupId : null;
         if (!sb || !me || memberUids.length !== members.length) {
           if ($("grpErrMsg")) $("grpErrMsg").textContent = "サーバーに保存できませんでした。ログイン状態とフレンド情報を確認してください。";
