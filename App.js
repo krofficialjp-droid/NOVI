@@ -1,5 +1,5 @@
-import React, { useRef, useState } from "react";
-import { StyleSheet, View, Text, TouchableOpacity } from "react-native";
+import React, { useEffect, useRef, useState } from "react";
+import { StyleSheet, View, Text, TouchableOpacity, BackHandler } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { WebView } from "react-native-webview";
 
@@ -8,6 +8,35 @@ const NOVI_URL = "https://novi-social.vercel.app/";
 export default function App() {
   const webViewRef = useRef(null);
   const [hasError, setHasError] = useState(false);
+
+  useEffect(() => {
+    const onBackPress = () => {
+      if (hasError) {
+        setHasError(false);
+        webViewRef.current?.reload();
+        return true;
+      }
+      if (webViewRef.current) {
+        webViewRef.current.injectJavaScript(`
+          (function() {
+            try {
+              if (typeof window.handleAppBackAction === "function") {
+                window.handleAppBackAction();
+              } else if (window.history && window.history.length > 1) {
+                window.history.back();
+              }
+            } catch (_) {}
+          })();
+          true;
+        `);
+        return true;
+      }
+      return true;
+    };
+
+    const sub = BackHandler.addEventListener("hardwareBackPress", onBackPress);
+    return () => sub.remove();
+  }, [hasError]);
 
   return (
     <View style={styles.container}>
