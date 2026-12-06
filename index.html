@@ -1466,7 +1466,7 @@ nav button svg { width: 20px; height: 20px; stroke: currentColor; fill: none; st
 
   <button id="fabCreate" class="create" type="button">＋</button>
 
-  <!-- 下部ナビゲーション（友だち画面を削除しトーク一覧へ統合） -->
+  <!-- 下部ナビゲーション（友だち画面を整理しトーク一覧へ統合） -->
   <nav id="bottomNav">
     <button type="button" class="on" data-v="home">
       <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -4205,6 +4205,9 @@ async function sendFriendRequestToId(rawId) {
         fetchedProf = data;
         if (!targetUid) targetUid = data.user_id || "";
       }
+      if (me && targetUid && targetUid !== me) {
+        await sb.from("friend_requests").insert({ from_user: me, to_user: targetUid });
+      }
     } catch (_) {}
   }
 
@@ -5763,4 +5766,3 @@ window.addEventListener("DOMContentLoaded", init);
 </script>
 </body>
 </html>
-さ
